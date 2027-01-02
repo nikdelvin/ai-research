@@ -319,6 +319,7 @@ export interface GuideChapterEntry {
   readonly href: string
   readonly isFlagship: boolean
   readonly lensSlugs: readonly string[]
+  readonly keywords?: string
 }
 
 export const GUIDE_ENTRY: GuideEntry = {
@@ -415,115 +416,6 @@ export const GUIDE_CHAPTERS: readonly GuideChapterEntry[] = [
   }
 ] as const
 
-export interface GuideRuEntry {
-  readonly href: '/ru/guide'
-  readonly title: string
-  readonly shortTitle: string
-  readonly ringLabel: string
-  readonly paper: string
-  readonly status: 'live'
-  readonly hook: string
-}
-
-export interface GuideRuChapterEntry {
-  readonly id: string
-  readonly number: string
-  readonly title: string
-  readonly shortTitle: string
-  readonly lenses: readonly string[]
-  readonly flagship?: boolean
-  readonly keywords: string
-}
-
-export const GUIDE_RU_ENTRY: GuideRuEntry = {
-  href: '/ru/guide',
-  title: 'Исполнительный гид и синтез исследований',
-  shortTitle: 'Гид (RU)',
-  ringLabel: 'Гид · 9 гл.',
-  paper: 'Все 13 работ',
-  status: 'live',
-  hook: 'Понятный русский синтез всех 15 линз: прогресс ИИ, физические ограничения, разбор пузыря и стратегия на 2026→2031 годы.'
-}
-
-export const GUIDE_CHAPTERS_RU: readonly GuideRuChapterEntry[] = [
-  {
-    id: 'ch-1',
-    number: '01',
-    title: 'Как на самом деле развивался ИИ (2017–2026) — без хайпа',
-    shortTitle: 'Прогресс ИИ и данные',
-    lenses: ['01', '02', '03', '04', '05'],
-    keywords: 'прогресс ии масштабирование eci стоимость токенов дефляция данные stackoverflow слоп scaling laws'
-  },
-  {
-    id: 'ch-2',
-    number: '02',
-    title: 'Физические стены',
-    shortTitle: 'Физические стены',
-    lenses: ['06'],
-    keywords: 'электричество электросети очереди дата-центры spof asml tsmc редкоземельные китай чипы grid'
-  },
-  {
-    id: 'ch-3',
-    number: '03',
-    title: 'Главный вопрос: ИИ — это пузырь? Когда и как он может лопнуть?',
-    shortTitle: 'Разбор пузыря',
-    lenses: ['06', '07', '14'],
-    flagship: true,
-    keywords:
-      'пузырь крах capex gdp shiller cape gpu амортизация аренда spv частный кредит 2001 2008 sipri оборона трипвайры bubble'
-  },
-  {
-    id: 'ch-4',
-    number: '04',
-    title: 'Человеческий мозг против машин (почему ИИ пишет код, но путается в белье)',
-    shortTitle: 'Мозг и робототехника',
-    lenses: ['08', '10'],
-    keywords:
-      'обратный закон моравека мозг пропускная способность когнитивная разгрузка rct роботы гуманоиды optimus ifr'
-  },
-  {
-    id: 'ch-5',
-    number: '05',
-    title: 'Люди, стимулы и равновесия власти',
-    shortTitle: 'Люди и власть',
-    lenses: ['09', '11'],
-    keywords: 'лидеры основатели граф связей смена позиций эволюционные стимулы голдватер power equilibria'
-  },
-  {
-    id: 'ch-6',
-    number: '06',
-    title: 'Самые жёсткие блокеры, возможные прорывы и сценарии 2027–2040+',
-    shortTitle: 'Блокеры и будущее',
-    lenses: ['07', '14'],
-    keywords: '13 блокеров безопасность prompt injection режимы 2030 2040 прогнозы brier futures'
-  },
-  {
-    id: 'ch-7',
-    number: '07',
-    title: '75 лет истории софта и встряска рынка SaaS в эпоху ИИ',
-    shortTitle: 'История ПО и SaaS',
-    lenses: ['12', '13'],
-    keywords: 'выживаемость софта владение drm законы долгожительства saas ndr cac насыщение micro-saas'
-  },
-  {
-    id: 'ch-8',
-    number: '08',
-    title: 'Что строить сегодня, чтобы выйти на пик через 4–5 лет (2026 → 2030/2031)',
-    shortTitle: 'Стратегия 2026–2031',
-    lenses: ['12', '13', '14'],
-    flagship: true,
-    keywords: 'стартап продукт стратегия архетипы рвы обертки build avoid 2030 playbook'
-  },
-  {
-    id: 'ch-9',
-    number: '09',
-    title: 'Как мы проверяли это исследование (доверие и метод)',
-    shortTitle: 'Доверие и метод',
-    lenses: ['15'],
-    keywords: 'fair конвейер zero-pii prisma sha-256 аудит контрдоказательства метод'
-  }
-] as const
-
 export const getAdjacentLenses = (href: string): { readonly prev: AdjacentLink; readonly next: AdjacentLink } => {
   if (href === '/') {
     const first = LENSES[0]
@@ -542,7 +434,7 @@ export const getAdjacentLenses = (href: string): { readonly prev: AdjacentLink; 
     }
   }
 
-  if (href === '/guide' || href === '/ru/guide') {
+  if (href === '/guide' || /^\/[a-z]{2}(?:-[a-z]{2})?\/guide$/.test(href)) {
     const first = LENSES[0]
     return {
       prev: {

@@ -7,6 +7,7 @@ import {
   PLAYGROUND_ROOT,
   type SliceBudgetManifest
 } from '../src/data/builders/shared.ts'
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../src/i18n/locales.ts'
 import { normalizeBasePath } from '../src/lib/base-path.ts'
 import { FORBIDDEN_PATTERNS } from '../src/lib/build-hygiene.ts'
 
@@ -38,11 +39,22 @@ const main = (): void => {
     throw new Error(`Built directory missing: ${DIST_DIR}. Run "astro build" first.`)
   }
 
+  const localizedRoutePaths = SUPPORTED_LOCALES.filter((loc) => loc.code !== DEFAULT_LOCALE).flatMap((loc) =>
+    (loc.readyRoutes as readonly string[])
+      .filter((route) => route !== '*')
+      .map((route) => {
+        const clean = route.replace(/^\/+|\/+$/g, '')
+        return clean.length === 0
+          ? join(DIST_DIR, loc.code, 'index.html')
+          : join(DIST_DIR, loc.code, clean, 'index.html')
+      })
+  )
+
   const requiredHtml = [
     join(DIST_DIR, 'index.html'),
     join(DIST_DIR, 'guide', 'index.html'),
-    join(DIST_DIR, 'ru', 'guide', 'index.html'),
-    ...LENSES.map((lens) => join(DIST_DIR, 'lens', lens.slug, 'index.html'))
+    ...LENSES.map((lens) => join(DIST_DIR, 'lens', lens.slug, 'index.html')),
+    ...localizedRoutePaths
   ]
   for (const htmlPath of requiredHtml) {
     if (!existsSync(htmlPath)) {
@@ -76,9 +88,6 @@ const main = (): void => {
     if (!existsSync(join(GENERATED_DATA_DIR, 'guide.json'))) {
       errors.push('Missing generated Executive Guide slice: apps/playground/src/data/generated/guide.json')
     }
-    if (!existsSync(join(GENERATED_DATA_DIR, 'guide-ru.json'))) {
-      errors.push('Missing generated Russian Executive Guide slice: apps/playground/src/data/generated/guide-ru.json')
-    }
     if (!existsSync(join(GENERATED_DATA_DIR, 'methodology.json'))) {
       errors.push('Missing generated Lens 15 slice: apps/playground/src/data/generated/methodology.json')
     }
@@ -87,9 +96,9 @@ const main = (): void => {
       errors.push('Missing slice-budget.json manifest')
     } else {
       const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8')) as SliceBudgetManifest
-      if (manifest.slices.length < 28) {
+      if (manifest.slices.length < 27) {
         errors.push(
-          `Expected >= 28 tracked slices/shards (19 core + 6 timeline + 3 synthesis), got ${manifest.slices.length}`
+          `Expected >= 27 tracked slices/shards (18 core + 6 timeline + 3 synthesis), got ${manifest.slices.length}`
         )
       }
       for (const slice of manifest.slices) {
@@ -183,6 +192,12 @@ const main = (): void => {
     }
 
     if (rel.endsWith('.html')) {
+      if (/\{\{[a-zA-Z0-9_]+\}\}/.test(content)) {
+        errors.push(`Uninterpolated i18n template variable "{{...}}" detected in apps/playground/dist/${rel}`)
+      }
+      if (/\[(?:src|lens|link|kbd):[^\]]+\]/.test(content)) {
+        errors.push(`Unrendered inline i18n token detected in apps/playground/dist/${rel}`)
+      }
       for (const match of content.matchAll(/<link\b[^>]*>/gi)) {
         const tag = match[0]
         const hrefMatch = tag.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
@@ -229,7 +244,7 @@ const main = (): void => {
   }
 
   console.log(
-    `verify-build PASSED (base=${basePath}): ${requiredHtml.length}/18 routes present (${liveLenses.length} live lens(es) + /guide + /ru/guide verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
+    `verify-build PASSED (base=${basePath}): ${requiredHtml.length}/${requiredHtml.length} routes present (${liveLenses.length} live lens(es) + ${localizedRoutePaths.length} localized route(s) verified placeholder-free), ${checkedHtmlAnchors} HTML anchors verified (0 broken/unprefetched internal links), ${scannedTextFiles} built text assets scanned, 0 CDN/PII/local-path/i18n-token hits, all slices <= ${MAX_ROUTE_SLICE_BYTES.toLocaleString('en-US')} B.`
   )
 }
 

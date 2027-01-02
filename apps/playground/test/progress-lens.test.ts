@@ -146,4 +146,18 @@ describe('apps/playground P12.02 Lens 1 (/lens/01-progress)', () => {
       rmSync(tmpDir, { recursive: true, force: true })
     }
   })
+
+  test('CapabilityHeroChart omits dataZoom and keeps frontier step lines silent below scatter z: 5', () => {
+    const src = readFileSync(join(PLAYGROUND_ROOT, 'src/features/progress/CapabilityHeroChart.tsx'), 'utf-8')
+    expect(src).not.toContain('dataZoom')
+    expect(src).toMatch(
+      /name:\s*'Closed Frontier \(n=25\)'[\s\S]*?silent:\s*true[\s\S]*?tooltip:\s*\{\s*show:\s*false\s*\}[\s\S]*?z:\s*2/
+    )
+    expect(src).toMatch(
+      /name:\s*'Running SOTA'[\s\S]*?silent:\s*true[\s\S]*?tooltip:\s*\{\s*show:\s*false\s*\}[\s\S]*?z:\s*2/
+    )
+    const scatterZ5Matches = src.match(/type:\s*'scatter'[\s\S]*?z:\s*5/g) ?? []
+    expect(scatterZ5Matches.length).toBeGreaterThanOrEqual(6)
+    expect(src).toContain("isSota ? ' · SOTA' : ''")
+  })
 })

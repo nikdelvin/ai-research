@@ -179,22 +179,32 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
   }>(() => {
     if (section === 'moravec') {
       if (moravecHero === 'onset') {
-        const rangeData = subsystems.map((s) => [s.log10Low, s.log10High, s.moravecPolarityScore])
+        const jitterBySubId = new Map<string, number>()
+        for (let idx = 0; idx < subsystems.length; idx += 1) {
+          const sub = subsystems[idx]
+          if (sub) jitterBySubId.set(sub.id, ((idx % 3) - 1) * 0.14)
+        }
+        const rangeData = subsystems.map((s) => [
+          s.log10Low,
+          s.log10High,
+          s.moravecPolarityScore + (jitterBySubId.get(s.id) ?? 0)
+        ])
         const classSeries = (['embodied_closed_loop', 'sensory_feedforward', 'symbolic_cultural'] as const).map(
           (cls) => ({
             name: EVOLUTIONARY_CLASS_META[cls].label,
             type: 'scatter' as const,
             symbolSize: 13,
-            itemStyle: { color: EVOLUTIONARY_CLASS_META[cls].color, borderColor: '#09090b', borderWidth: 1.2 },
+            itemStyle: { color: EVOLUTIONARY_CLASS_META[cls].color, borderColor: '#0a0a0a', borderWidth: 1.2 },
             data: subsystems
               .filter((s) => s.evolutionaryClass === cls)
               .map((s) => ({
                 value: [
                   onsetBound === 'low' ? s.log10Low : onsetBound === 'high' ? s.log10High : s.log10Mid,
-                  s.moravecPolarityScore
+                  s.moravecPolarityScore + (jitterBySubId.get(s.id) ?? 0)
                 ],
                 name: s.name,
                 subId: s.id,
+                polarityScore: s.moravecPolarityScore,
                 onsetRange: `${formatCompactYears(s.onsetLow)}–${formatCompactYears(s.onsetHigh)}`
               }))
           })
@@ -213,17 +223,18 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
                     readonly name?: string
                     readonly subId?: string
                     readonly onsetRange?: string
+                    readonly polarityScore?: number
                     readonly value?: readonly number[]
                   }
                 }
                 if (!item.data?.name) return ''
-                const pol = item.data.value?.[1]
+                const pol = item.data.polarityScore ?? item.data.value?.[1]
                 const polLabel = pol === 1 ? 'Human (+1)' : pol === 0 ? 'Mixed (0)' : 'Silicon (-1)'
                 return `<strong>${item.data.name}</strong><br/>${item.data.subId}<br/>Onset: ${item.data.onsetRange}<br/>Polarity: ${polLabel}`
               }
             },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 105, right: 28, top: 44, bottom: 48 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 105, right: 28, top: 56, bottom: 48 },
             xAxis: {
               type: 'value',
               min: 3.3,
@@ -350,8 +361,15 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           csvFilename: 'cognition-loo-spearman.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            grid: { left: 210, right: 32, top: 28, bottom: 32 },
-            xAxis: { type: 'value', min: 0.65, max: 0.92, name: 'Spearman rho (n=11)' },
+            grid: { left: 210, right: 32, top: 28, bottom: 44 },
+            xAxis: {
+              type: 'value',
+              min: 0.65,
+              max: 0.92,
+              name: 'Spearman rho (n=11)',
+              nameLocation: 'middle',
+              nameGap: 26
+            },
             yAxis: { type: 'category', data: sorted.map((e) => e.droppedId) },
             series: [
               {
@@ -384,8 +402,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
         csvFilename: 'cognition-vla-control-hz.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 175, right: 32, top: 28, bottom: 36 },
-          xAxis: { type: 'log', name: 'Control Hz (log)' },
+          grid: { left: 175, right: 32, top: 28, bottom: 44 },
+          xAxis: { type: 'log', name: 'Control Hz (log)', nameLocation: 'middle', nameGap: 26 },
           yAxis: { type: 'category', data: loops.map((v) => v.name) },
           series: [
             {
@@ -426,8 +444,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           csvFilename: 'cognition-bandwidth-ladder.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            grid: { left: 210, right: 36, top: 28, bottom: 36 },
-            xAxis: { type: 'log', name: 'Ratio AI / Human (log)' },
+            grid: { left: 210, right: 36, top: 28, bottom: 44 },
+            xAxis: { type: 'log', name: 'Ratio AI / Human (log)', nameLocation: 'middle', nameGap: 26 },
             yAxis: { type: 'category', data: pairedBits.map((r) => r.label) },
             series: [
               {
@@ -455,8 +473,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           csvFilename: 'cognition-bits-per-joule.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            grid: { left: 225, right: 36, top: 28, bottom: 36 },
-            xAxis: { type: 'value', name: 'bits / Joule' },
+            grid: { left: 225, right: 36, top: 28, bottom: 44 },
+            xAxis: { type: 'value', name: 'bits / Joule', nameLocation: 'middle', nameGap: 26 },
             yAxis: { type: 'category', data: scaled.map((r) => shortSubLabel(r.label)) },
             series: [
               {
@@ -509,8 +527,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           csvFilename: 'cognition-asymmetries.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            grid: { left: 250, right: 32, top: 28, bottom: 36 },
-            xAxis: { type: 'log', name: 'Recorded Ratio (log)' },
+            grid: { left: 250, right: 32, top: 28, bottom: 44 },
+            xAxis: { type: 'log', name: 'Recorded Ratio (log)', nameLocation: 'middle', nameGap: 26 },
             yAxis: { type: 'category', data: asymRows.map((r) => r.label) },
             series: [
               {
@@ -532,8 +550,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
         csvFilename: 'cognition-wave1-bci.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 230, right: 32, top: 28, bottom: 36 },
-          xAxis: { type: 'value', name: 'Reported Magnitude (native unit)' },
+          grid: { left: 230, right: 32, top: 28, bottom: 44 },
+          xAxis: { type: 'value', name: 'Reported Magnitude (native unit)', nameLocation: 'middle', nameGap: 26 },
           yAxis: { type: 'category', data: bci.map((r) => `${r.obsId.replace(/^bw-w1-bci-/, '')} (${r.humanUnit})`) },
           series: [
             {
@@ -575,8 +593,13 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
                 return `<strong>${row.entry.label}</strong><br/>Size: ${row.entry.sizeLabel}<br/>vs ${row.denominatorLabel}: ${formatCompactMultiplier(row.ratioVsDenominator)}`
               }
             },
-            grid: { left: 220, right: 32, top: 28, bottom: 36 },
-            xAxis: { type: 'value', name: `log10(Size / ${DNA_DENOMINATORS[dnaDenom].sizeLabel})` },
+            grid: { left: 220, right: 32, top: 28, bottom: 44 },
+            xAxis: {
+              type: 'value',
+              name: `log10(Size / ${DNA_DENOMINATORS[dnaDenom].sizeLabel})`,
+              nameLocation: 'middle',
+              nameGap: 26
+            },
             yAxis: { type: 'category', data: ratios.map((r) => shortSubLabel(r.entry.label)) },
             series: [
               {
@@ -615,8 +638,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           csvFilename: 'cognition-genomic-regimes.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 54, right: 24, top: 42, bottom: 42 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 54, right: 24, top: 54, bottom: 42 },
             xAxis: { type: 'category', data: reg.map((r) => r.label) },
             yAxis: { type: 'value', name: 'Subsystems' },
             series: [
@@ -650,8 +673,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           csvFilename: 'cognition-bio20w-gap.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            grid: { left: 215, right: 32, top: 28, bottom: 36 },
-            xAxis: { type: 'log', name: 'Multiple vs Human Reference (log)' },
+            grid: { left: 215, right: 32, top: 28, bottom: 44 },
+            xAxis: { type: 'log', name: 'Multiple vs Human Reference (log)', nameLocation: 'middle', nameGap: 26 },
             yAxis: { type: 'category', data: items.map((i) => i.label) },
             series: [
               {
@@ -701,8 +724,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
         csvFilename: 'cognition-prosthetic-rcts.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 225, right: 36, top: 28, bottom: 36 },
-          xAxis: { type: 'value', name: 'Effect (% or pp)' },
+          grid: { left: 225, right: 36, top: 28, bottom: 44 },
+          xAxis: { type: 'value', name: 'Effect (% or pp)', nameLocation: 'middle', nameGap: 26 },
           yAxis: { type: 'category', data: rcts.map((r) => r.obsId.replace(/^rct-/, '')) },
           series: [
             {
@@ -757,8 +780,8 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
         csvFilename: 'cognition-forecast-horizons.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-          grid: { left: 48, right: 24, top: 42, bottom: 42 },
+          legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+          grid: { left: 48, right: 24, top: 54, bottom: 42 },
           xAxis: { type: 'category', data: hb.map((b) => HORIZON_LABELS[b.horizonBucket] ?? b.horizonBucket) },
           yAxis: { type: 'value', minInterval: 1, name: 'Forecasts' },
           series: [
@@ -842,15 +865,15 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
 
   return (
     <section className="flex flex-col gap-3" aria-label="Lens 10 interactive hero observatory">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/75 p-2">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-100/60">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70">
           {SECTION_TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               role="tab"
               aria-selected={section === tab.id}
-              className={`tab font-mono-tabular ${section === tab.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === tab.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
               onClick={() => handleSectionSelect(tab.id)}
             >
               {tab.label}
@@ -858,63 +881,79 @@ export const CognitionHeroDeck = ({ data }: CognitionHeroDeckProps) => {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1">
-          {section === 'moravec' &&
-            MORAVEC_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${moravecHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setMoravecHero(m)
-                  writeUrlParam('moravecHero', m, 'onset')
-                }}
-              >
-                {MORAVEC_LABELS[m]}
-              </button>
-            ))}
-          {section === 'bandwidth' &&
-            BW_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${bwHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setBwHero(m)
-                  writeUrlParam('bwHero', m, 'ladder')
-                }}
-              >
-                {BW_LABELS[m]}
-              </button>
-            ))}
-          {section === 'genomic' &&
-            GEN_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${genHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setGenHero(m)
-                  writeUrlParam('genHero', m, 'compression')
-                }}
-              >
-                {GEN_LABELS[m]}
-              </button>
-            ))}
-          {section === 'prosthetics' &&
-            PROS_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${prosHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setProsHero(m)
-                  writeUrlParam('prosHero', m, 'rctsplit')
-                }}
-              >
-                {PROS_LABELS[m]}
-              </button>
-            ))}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {section === 'moravec' && (
+            <select
+              aria-label="Select Moravec chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={moravecHero}
+              onChange={(e) => {
+                const next = e.target.value as MoravecHeroMode
+                setMoravecHero(next)
+                writeUrlParam('moravecHero', next, 'onset')
+              }}
+            >
+              {MORAVEC_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {MORAVEC_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'bandwidth' && (
+            <select
+              aria-label="Select bandwidth chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={bwHero}
+              onChange={(e) => {
+                const next = e.target.value as BwHeroMode
+                setBwHero(next)
+                writeUrlParam('bwHero', next, 'ladder')
+              }}
+            >
+              {BW_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {BW_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'genomic' && (
+            <select
+              aria-label="Select genomic chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={genHero}
+              onChange={(e) => {
+                const next = e.target.value as GenHeroMode
+                setGenHero(next)
+                writeUrlParam('genHero', next, 'compression')
+              }}
+            >
+              {GEN_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {GEN_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'prosthetics' && (
+            <select
+              aria-label="Select prosthetics chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={prosHero}
+              onChange={(e) => {
+                const next = e.target.value as ProsHeroMode
+                setProsHero(next)
+                writeUrlParam('prosHero', next, 'rctsplit')
+              }}
+            >
+              {PROS_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {PROS_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
 

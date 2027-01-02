@@ -8282,7 +8282,7 @@ describe('@ai-research/cli validation, SQLite FTS5, and Parquet round-trip', () 
     expect(agentsDoc.includes('Phases 4 → 8')).toBe(false)
     expect(agentsDoc.includes('Phases 4-8')).toBe(false)
     expect(agentsDoc.includes('native 10-min Scheduled Automation')).toBe(false)
-    expect(agentsDoc.includes('hard-blocks `P13.29`')).toBe(true)
+    expect(agentsDoc.includes('hard-blocks `P13.32`')).toBe(true)
     expect(agentsDoc.includes('Phases 4 → 13')).toBe(true)
 
     const demandDoc = readFileSync(join(REPO_ROOT, 'content/macro/automation-demand-paradox.md'), 'utf-8')

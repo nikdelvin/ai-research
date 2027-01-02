@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { TimelinePayload } from '@data/builders/timeline'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { ECElementEvent, EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import { formatCompactNumber } from './timeline-engine'
@@ -121,7 +122,7 @@ export const TimelineDensityHero = ({ data }: TimelineDensityHeroProps) => {
           label: {
             formatter: era.shortLabel,
             color: '#22d3ee',
-            fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 10,
             position: 'insideEndTop' as const
           },
@@ -345,11 +346,13 @@ export const TimelineDensityHero = ({ data }: TimelineDensityHeroProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="join">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70" aria-label="Timeline window">
           <button
             type="button"
-            className={`join-item btn btn-xs font-mono-tabular ${windowMode === 'modern' ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+            role="tab"
+            aria-selected={windowMode === 'modern'}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${windowMode === 'modern' ? 'tab-active text-primary' : ''}`}
             onClick={() => {
               setWindowMode('modern')
               writeUrlParam('window', 'modern', 'modern')
@@ -359,7 +362,9 @@ export const TimelineDensityHero = ({ data }: TimelineDensityHeroProps) => {
           </button>
           <button
             type="button"
-            className={`join-item btn btn-xs font-mono-tabular ${windowMode === 'all' ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+            role="tab"
+            aria-selected={windowMode === 'all'}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${windowMode === 'all' ? 'tab-active text-primary' : ''}`}
             onClick={() => {
               setWindowMode('all')
               writeUrlParam('window', 'all', 'modern')
@@ -369,38 +374,31 @@ export const TimelineDensityHero = ({ data }: TimelineDensityHeroProps) => {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {selectedYear && (
             <button
               type="button"
-              className="badge badge-warning badge-outline badge-sm font-mono-tabular cursor-pointer gap-1"
+              className="badge badge-warning badge-outline badge-sm font-mono-tabular shrink-0 cursor-pointer gap-1"
               onClick={() => selectYear(selectedYear)}
               aria-label={`Clear year filter ${selectedYear}`}
             >
               year: {selectedYear} ×
             </button>
           )}
-          <div className="join">
-            {(
-              [
-                ['count', 'Volume'],
-                ['citations', 'Citations'],
-                ['sha', 'SHA %']
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                className={`join-item btn btn-xs font-mono-tabular ${metric === key ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setMetric(key)
-                  writeUrlParam('metric', key, 'count')
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <select
+            aria-label="Select timeline metric"
+            className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+            value={metric}
+            onChange={(e) => {
+              const next = e.target.value as 'count' | 'citations' | 'sha'
+              setMetric(next)
+              writeUrlParam('metric', next, 'count')
+            }}
+          >
+            <option value="count">Metric: Volume</option>
+            <option value="citations">Metric: Citations</option>
+            <option value="sha">Metric: SHA %</option>
+          </select>
         </div>
       </div>
 

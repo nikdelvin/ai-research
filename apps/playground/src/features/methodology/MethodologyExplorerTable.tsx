@@ -141,7 +141,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
   }
 
   return (
-    <div className="rounded border border-white/10 bg-[#111114] p-4">
+    <div className="border border-base-content/10 bg-base-200/85 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1">
           {METHODOLOGY_TABLE_TABS.map((t) => (
@@ -169,13 +169,13 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
               writeUrlParam('q', e.target.value, '')
             }}
             placeholder={`Filter ${TAB_LABELS[tab].toLowerCase()}…`}
-            className="input input-xs input-bordered w-48 bg-[#09090b] font-mono-tabular text-xs"
+            className="input input-xs input-bordered w-48 bg-base-100 font-mono-tabular text-xs"
             aria-label={`Filter ${TAB_LABELS[tab]}`}
           />
           <button
             type="button"
             onClick={() => setSortDesc((v) => !v)}
-            className="btn btn-outline btn-xs font-mono-tabular border-white/15"
+            className="btn btn-outline btn-xs font-mono-tabular border-base-content/15"
           >
             Sort: {sortDesc ? 'Desc' : 'Asc'}
           </button>
@@ -206,7 +206,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
             </thead>
             <tbody>
               {filteredSessions.slice(start, end).map((s) => (
-                <tr key={s.sessionId} className="border-white/8">
+                <tr key={s.sessionId} className="border-base-content/10">
                   <td className="text-primary">{s.sessionId}</td>
                   <td>
                     {s.phase !== null ? `P${s.phase}` : '—'} · {s.stepOrRound ?? '—'}
@@ -247,7 +247,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
             </thead>
             <tbody>
               {filteredAudits.slice(start, end).map((a) => (
-                <tr key={a.id} className="border-white/8">
+                <tr key={a.id} className="border-base-content/10">
                   <td className="text-primary">{a.id}</td>
                   <td>P{a.phase}</td>
                   <td className="text-base-content/75">{a.kind}</td>
@@ -282,7 +282,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
             </thead>
             <tbody>
               {filteredDecisions.slice(start, end).map((d) => (
-                <tr key={d.id} className="border-white/8">
+                <tr key={d.id} className="border-base-content/10">
                   <td>{d.recordedAt}</td>
                   <td className="text-secondary">{d.specVersion}</td>
                   <td className="text-base-content/75">{d.category}</td>
@@ -314,7 +314,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
             </thead>
             <tbody>
               {filteredPhases.slice(start, end).map((m) => (
-                <tr key={m.snapshotId} className="border-white/8">
+                <tr key={m.snapshotId} className="border-base-content/10">
                   <td className="text-base-content/65">{m.freezeTag}</td>
                   <td className="text-primary">P{m.phaseNumber}</td>
                   <td className="text-right">
@@ -344,7 +344,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
             type="button"
             disabled={safePage === 0}
             onClick={() => setPage((p) => Math.max(0, p - 1))}
-            className="btn btn-outline btn-xs border-white/15"
+            className="btn btn-outline btn-xs border-base-content/15"
           >
             Prev
           </button>
@@ -355,7 +355,7 @@ export const MethodologyExplorerTable = ({ data, sessions, cap, tab, onTabChange
             type="button"
             disabled={safePage >= totalPages - 1}
             onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-            className="btn btn-outline btn-xs border-white/15"
+            className="btn btn-outline btn-xs border-base-content/15"
           >
             Next
           </button>

@@ -12,7 +12,7 @@ export const QaConvergenceDeck = ({ data }: QaConvergenceDeckProps) => {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <div className="rounded border border-white/10 bg-[#111114] p-4">
+      <div className="border border-base-content/10 bg-base-200/85 p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-display text-xs font-semibold tracking-wider text-base-content uppercase">
             Pillar 5 · 5-State Epistemic Coverage
@@ -22,42 +22,42 @@ export const QaConvergenceDeck = ({ data }: QaConvergenceDeckProps) => {
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2.5 font-mono-tabular text-xs sm:grid-cols-3">
-          <div className="rounded border border-white/8 bg-[#16161b] p-2.5">
+          <div className="border border-base-content/10 bg-base-300/75 p-2.5">
             <div className="text-[10px] text-base-content/50">Audited Cells</div>
             <div className="mt-1 text-base font-semibold text-base-content">
               {p5.cells_audited.toLocaleString('en-US')}
             </div>
             <div className="text-[10px] text-base-content/50">{p5.inventories_count} inventories</div>
           </div>
-          <div className="rounded border border-white/8 bg-[#16161b] p-2.5">
+          <div className="border border-base-content/10 bg-base-300/75 p-2.5">
             <div className="text-[10px] text-base-content/50">Populated</div>
             <div className="mt-1 text-base font-semibold text-accent">{p5.populated_cells.toLocaleString('en-US')}</div>
             <div className="text-[10px] text-base-content/50">
               {((p5.populated_cells / Math.max(1, p5.cells_audited)) * 100).toFixed(1)}%
             </div>
           </div>
-          <div className="rounded border border-white/8 bg-[#16161b] p-2.5">
+          <div className="border border-base-content/10 bg-base-300/75 p-2.5">
             <div className="text-[10px] text-base-content/50">Not Applicable</div>
             <div className="mt-1 text-base font-semibold text-base-content/80">
               {p5.not_applicable_cells.toLocaleString('en-US')}
             </div>
             <div className="text-[10px] text-base-content/50">schema-scoped</div>
           </div>
-          <div className="rounded border border-white/8 bg-[#16161b] p-2.5">
+          <div className="border border-base-content/10 bg-base-300/75 p-2.5">
             <div className="text-[10px] text-base-content/50">Undisclosed Prop.</div>
             <div className="mt-1 text-base font-semibold text-warning">
               {p5.undisclosed_proprietary_cells.toLocaleString('en-US')}
             </div>
             <div className="text-[10px] text-base-content/50">private labs</div>
           </div>
-          <div className="rounded border border-white/8 bg-[#16161b] p-2.5">
+          <div className="border border-base-content/10 bg-base-300/75 p-2.5">
             <div className="text-[10px] text-base-content/50">Unreported</div>
             <div className="mt-1 text-base font-semibold text-secondary">
               {p5.unreported_cells.toLocaleString('en-US')}
             </div>
             <div className="text-[10px] text-base-content/50">reason logged</div>
           </div>
-          <div className="rounded border border-white/8 bg-[#16161b] p-2.5">
+          <div className="border border-base-content/10 bg-base-300/75 p-2.5">
             <div className="text-[10px] text-base-content/50">CI Hardening</div>
             <div className="mt-1 text-base font-semibold text-primary">
               {p5.ci_tests_passing.toLocaleString('en-US')}
@@ -69,7 +69,7 @@ export const QaConvergenceDeck = ({ data }: QaConvergenceDeckProps) => {
         </div>
       </div>
 
-      <div className="rounded border border-white/10 bg-[#111114] p-4">
+      <div className="border border-base-content/10 bg-base-200/85 p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-display text-xs font-semibold tracking-wider text-base-content uppercase">
             Red-Team Remediation ({p5.redteam_rounds} Rounds · {p5.redteam_checks_run} Checks)
@@ -99,7 +99,7 @@ export const QaConvergenceDeck = ({ data }: QaConvergenceDeckProps) => {
             </thead>
             <tbody>
               {decay.map((row) => (
-                <tr key={row.phase} className="border-white/8">
+                <tr key={row.phase} className="border-base-content/10">
                   <td>Phase {row.phase}</td>
                   <td className="text-right">{row.rounds}</td>
                   <td className="text-right">{row.checksRun}</td>

@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { CorporaPayload } from '@data/builders/corpora'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { ECElementEvent, EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -70,7 +71,7 @@ export const OpenCorpusTreemapChart = ({ data }: OpenCorpusTreemapChartProps) =>
       version: g.version,
       dedupState: g.dedupState,
       itemStyle: {
-        borderColor: '#09090b',
+        borderColor: '#0a0a0a',
         borderWidth: 2,
         gapWidth: 2,
         color: PALETTE[idx % PALETTE.length] ?? '#22d3ee'
@@ -126,28 +127,28 @@ export const OpenCorpusTreemapChart = ({ data }: OpenCorpusTreemapChartProps) =>
           nodeClick: false,
           breadcrumb: { show: false },
           levels: [
-            { itemStyle: { borderColor: '#09090b', borderWidth: 2, gapWidth: 2 } },
+            { itemStyle: { borderColor: '#0a0a0a', borderWidth: 2, gapWidth: 2 } },
             {
               upperLabel: {
                 show: true,
                 height: 18,
-                color: '#09090b',
-                fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+                color: '#0a0a0a',
+                fontFamily: HUD_FONT_FAMILY,
                 fontSize: 9,
                 fontWeight: 700,
                 backgroundColor: 'rgba(244,244,245,0.78)'
               },
-              itemStyle: { borderColor: '#09090b', borderWidth: 2, gapWidth: 1 }
+              itemStyle: { borderColor: '#0a0a0a', borderWidth: 2, gapWidth: 1 }
             },
             {
               label: {
                 show: true,
-                color: '#09090b',
-                fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+                color: '#0a0a0a',
+                fontFamily: HUD_FONT_FAMILY,
                 fontSize: 9,
                 overflow: 'truncate'
               },
-              itemStyle: { borderColor: 'rgba(9,9,11,0.55)', borderWidth: 1, gapWidth: 1 }
+              itemStyle: { borderColor: 'rgba(10,10,10,0.65)', borderWidth: 1, gapWidth: 1 }
             }
           ],
           data: nodes

@@ -39,8 +39,8 @@ export const FourFactorChart = ({ data }: FourFactorChartProps) => {
       ]
 
       return {
-        grid: { left: 48, right: 18, top: 38, bottom: 36 },
-        legend: { top: 2, data: ['Closed API', 'Open Weights', 'OLS @ 2025 (TTC=1)'] },
+        grid: { left: 48, right: 18, top: 56, bottom: 38 },
+        legend: { top: 2, type: 'scroll', data: ['Closed API', 'Open Weights', 'OLS @ 2025 (TTC=1)'] },
         tooltip: {
           trigger: 'item',
           formatter: (param: unknown) => {
@@ -91,8 +91,8 @@ export const FourFactorChart = ({ data }: FourFactorChartProps) => {
       )
       const discPct = computeByYear.map((r) => r.flopDisclosureRatePct)
       return {
-        grid: { left: 46, right: 48, top: 38, bottom: 28 },
-        legend: { top: 2, data: ['Frontier log₁₀(FLOPs)', 'FLOP Disclosure %'] },
+        grid: { left: 48, right: 50, top: 56, bottom: 28 },
+        legend: { top: 2, type: 'scroll', data: ['Frontier log₁₀(FLOPs)', 'FLOP Disclosure %'] },
         tooltip: {
           trigger: 'axis',
           axisPointer: { type: 'shadow' }
@@ -140,8 +140,8 @@ export const FourFactorChart = ({ data }: FourFactorChartProps) => {
     ]
 
     return {
-      grid: { left: 10, right: 30, top: 38, bottom: 26, containLabel: true },
-      legend: { top: 2, data: ['Median / Observed Δpp', 'Max Pair Δpp'] },
+      grid: { left: 10, right: 30, top: 56, bottom: 32, containLabel: true },
+      legend: { top: 2, type: 'scroll', data: ['Median / Observed Δpp', 'Max Pair Δpp'] },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -249,8 +249,12 @@ export const FourFactorChart = ({ data }: FourFactorChartProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/75 px-3 py-1.5">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="4-factor growth mode">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="4-factor growth mode"
+        >
           {(
             [
               ['scatter', 'Compute×ECI'],
@@ -263,18 +267,12 @@ export const FourFactorChart = ({ data }: FourFactorChartProps) => {
               type="button"
               role="tab"
               aria-selected={mode === key}
-              className={`tab font-mono-tabular ${mode === key ? 'tab-active text-primary' : ''}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${mode === key ? 'tab-active text-primary' : ''}`}
               onClick={() => updateMode(key)}
             >
               {label}
             </button>
           ))}
-        </div>
-
-        <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 text-[10px]">
-          <span className="badge badge-outline badge-xs border-warning/40 text-warning">
-            Closed disc: {disclosureByOpenness.closedPct.toFixed(1)}% vs Open {disclosureByOpenness.openPct.toFixed(1)}%
-          </span>
         </div>
       </div>
 
@@ -288,6 +286,12 @@ export const FourFactorChart = ({ data }: FourFactorChartProps) => {
         ariaLabel={`Interactive 4-factor growth accounting chart in ${mode} mode`}
         sourceBadge="compute × epoch_eci"
       />
+
+      <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 px-1 text-[10px]">
+        <span className="badge badge-outline badge-xs border-warning/40 text-warning">
+          Closed disc: {disclosureByOpenness.closedPct.toFixed(1)}% vs Open {disclosureByOpenness.openPct.toFixed(1)}%
+        </span>
+      </div>
     </div>
   )
 }

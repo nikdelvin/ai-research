@@ -1,0 +1,32 @@
+{
+  "topbar": {
+    "openNavAria": "Открыть навигацию по линзам",
+    "toggleRailAria": "Свернуть или развернуть боковую панель",
+    "drawerToggleAria": "Переключить боковое меню",
+    "primaryNavAria": "Основные разделы обсерватории",
+    "navOverview": "Обзор",
+    "navGuide": "Гид",
+    "navLenses": "Линзы",
+    "navPapers": "Работы",
+    "railLensesTab": "Линзы",
+    "railPapersTab": "Работы",
+    "railPapersHint": "Веб-монографии — неопубликованные работы открывают живую линзу.",
+    "railExportsLabel": "Экспорт для ИИ",
+    "statsSummary": "{{totalRows}} записей · 13 работ · 15 линз",
+    "languageSwitcherAria": "Переключатель языка",
+    "switchTo": "Переключить на {{nativeName}}",
+    "fallbackTooltip": "Версия ({{englishName}}) откроет {{fallbackHref}}",
+    "jumpLabel": "Поиск",
+    "jumpAria": "Открыть палитру быстрого перехода"
+  },
+  "guide": {
+    "chapterLabel": "Глава",
+    "flagshipBadge": "Главная глава",
+    "kpiHeading": "Что на самом деле показывают данные",
+    "commonMyth": "Распространённый миф",
+    "empiricalReality": "Эмпирическая реальность",
+    "steelmanBadge": "Контраргументы",
+    "counterEvidenceTitle": "Что может нас опровергнуть? (Контрдоказательства и ограничения)",
+    "exploreRawData": "Изучить сырые данные"
+  }
+}

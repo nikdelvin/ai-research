@@ -232,8 +232,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
           })),
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 4, textStyle: { fontSize: 10 } },
-            grid: { left: 60, right: 64, top: 38, bottom: 38 },
+            legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+            grid: { left: 60, right: 64, top: 54, bottom: 38 },
             xAxis: { type: 'category', data: rows.map((r) => r.period) },
             yAxis: [
               { type: 'value', name: 'AMRs / 10k emp', nameTextStyle: { color: '#22d3ee', fontSize: 10 } },
@@ -313,8 +313,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
         })),
         option: {
           tooltip: { trigger: 'axis' },
-          legend: { top: 4, textStyle: { fontSize: 10 } },
-          grid: { left: 52, right: 24, top: 38, bottom: 38 },
+          legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+          grid: { left: 52, right: 24, top: 54, bottom: 38 },
           xAxis: { type: 'category', data: periods },
           yAxis: { type: 'value', name: 'k units/yr', nameTextStyle: { color: '#a1a1aa', fontSize: 10 } },
           series: [
@@ -344,8 +344,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
           })),
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { fontSize: 10 } },
-            grid: { left: 56, right: 24, top: 40, bottom: 56 },
+            legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+            grid: { left: 56, right: 24, top: 54, bottom: 56 },
             xAxis: { type: 'category', data: rows.map((m) => m.name), axisLabel: { rotate: 18, fontSize: 10 } },
             yAxis: { type: 'log', min: 10, name: 'Hours (log)', nameTextStyle: { color: '#a1a1aa', fontSize: 10 } },
             series: [
@@ -390,8 +390,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
           }),
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { fontSize: 10 } },
-            grid: { left: 48, right: 20, top: 48, bottom: 48 },
+            legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+            grid: { left: 48, right: 20, top: 54, bottom: 48 },
             xAxis: { type: 'category', data: archs.map((a) => humanizeToken(a)), axisLabel: { fontSize: 10 } },
             yAxis: { type: 'value', minInterval: 1, name: 'Models' },
             series: tiers.map((tier) => ({
@@ -425,8 +425,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
         })),
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { fontSize: 10 } },
-          grid: { left: 54, right: 24, top: 38, bottom: 72 },
+          legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+          grid: { left: 54, right: 24, top: 54, bottom: 72 },
           xAxis: { type: 'category', data: rows.map((m) => m.name), axisLabel: { rotate: 28, fontSize: 9.5 } },
           yAxis: {
             type: 'log',
@@ -538,8 +538,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
           })),
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { fontSize: 10 } },
-            grid: { left: 132, right: 32, top: 36, bottom: 38 },
+            legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+            grid: { left: 132, right: 32, top: 52, bottom: 42 },
             xAxis: { type: 'value', name: 'Δ USD / yr vs. $31.7k', nameLocation: 'middle', nameGap: 24 },
             yAxis: { type: 'category', data: bars.map((b) => b.label) },
             series: [
@@ -616,8 +616,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
         })),
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { fontSize: 10 } },
-          grid: { left: 48, right: 20, top: 38, bottom: 56 },
+          legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+          grid: { left: 48, right: 20, top: 54, bottom: 56 },
           xAxis: {
             type: 'category',
             data: ordered.map((s) => SECTOR_LABELS[s.sector_group] ?? s.sector_group),
@@ -665,8 +665,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
         })),
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { fontSize: 10 } },
-          grid: { left: 48, right: 24, top: 38, bottom: 38 },
+          legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+          grid: { left: 48, right: 24, top: 54, bottom: 38 },
           xAxis: { type: 'category', data: demos.map((d) => d.economy) },
           yAxis: { type: 'value', name: '% Δ vs 2025' },
           series: [
@@ -710,8 +710,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
         })),
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { fontSize: 10 } },
-          grid: { left: 52, right: 24, top: 38, bottom: 38 },
+          legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+          grid: { left: 52, right: 24, top: 54, bottom: 38 },
           xAxis: { type: 'category', data: rows.map((r) => `${r.economy} (${r.taxYear})`) },
           yAxis: { type: 'value', name: '% S13 Revenue' },
           series: [
@@ -747,8 +747,8 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
         })),
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 210, right: 32, top: 24, bottom: 38 },
-          xAxis: { type: 'value', name: 'Prereg − Baseline', min: -0.9, max: 0.1 },
+          grid: { left: 210, right: 32, top: 24, bottom: 44 },
+          xAxis: { type: 'value', name: 'Prereg − Baseline', nameLocation: 'middle', nameGap: 24, min: -0.9, max: 0.1 },
           yAxis: {
             type: 'category',
             data: divs.map((d) => d.questionClusterId.replace(/^q-/, '').slice(0, 30)),
@@ -827,8 +827,12 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/60 px-3 py-2">
-        <div role="tablist" aria-label="Robotics lens sections" className="flex flex-wrap gap-1">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          aria-label="Robotics lens sections"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+        >
           {SECTION_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -836,70 +840,86 @@ export const RoboticsHeroDeck = ({ data }: RoboticsHeroDeckProps) => {
               role="tab"
               aria-selected={section === tab.id}
               onClick={() => handleSectionSelect(tab.id)}
-              className={`btn btn-xs font-mono-tabular ${section === tab.id ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/75'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === tab.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-1">
-          {section === 'scaling' &&
-            SCALE_HERO_MODES.map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => {
-                  setScaleHero(mode)
-                  writeUrlParam('scaleHero', mode, 'ifr')
-                }}
-                className={`btn btn-xs font-mono-tabular ${scaleHero === mode ? 'btn-accent btn-outline' : 'btn-ghost text-base-content/60'}`}
-              >
-                {SCALE_LABELS[mode]}
-              </button>
-            ))}
-          {section === 'vla' &&
-            VLA_HERO_MODES.map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => {
-                  setVlaHero(mode)
-                  writeUrlParam('vlaHero', mode, 'freq')
-                }}
-                className={`btn btn-xs font-mono-tabular ${vlaHero === mode ? 'btn-accent btn-outline' : 'btn-ghost text-base-content/60'}`}
-              >
-                {VLA_LABELS[mode]}
-              </button>
-            ))}
-          {section === 'tco' &&
-            TCO_HERO_MODES.map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => {
-                  setTcoHero(mode)
-                  writeUrlParam('tcoHero', mode, 'scurves')
-                }}
-                className={`btn btn-xs font-mono-tabular ${tcoHero === mode ? 'btn-accent btn-outline' : 'btn-ghost text-base-content/60'}`}
-              >
-                {TCO_LABELS[mode]}
-              </button>
-            ))}
-          {section === 'dualfront' &&
-            DUAL_HERO_MODES.map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => {
-                  setDualHero(mode)
-                  writeUrlParam('dualHero', mode, 'u3')
-                }}
-                className={`btn btn-xs font-mono-tabular ${dualHero === mode ? 'btn-accent btn-outline' : 'btn-ghost text-base-content/60'}`}
-              >
-                {DUAL_LABELS[mode]}
-              </button>
-            ))}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {section === 'scaling' && (
+            <select
+              aria-label="Select scaling chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={scaleHero}
+              onChange={(e) => {
+                const next = e.target.value as ScaleHeroMode
+                setScaleHero(next)
+                writeUrlParam('scaleHero', next, 'ifr')
+              }}
+            >
+              {SCALE_HERO_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                  {SCALE_LABELS[mode]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'vla' && (
+            <select
+              aria-label="Select VLA chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={vlaHero}
+              onChange={(e) => {
+                const next = e.target.value as VlaHeroMode
+                setVlaHero(next)
+                writeUrlParam('vlaHero', next, 'freq')
+              }}
+            >
+              {VLA_HERO_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                  {VLA_LABELS[mode]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'tco' && (
+            <select
+              aria-label="Select TCO chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={tcoHero}
+              onChange={(e) => {
+                const next = e.target.value as TcoHeroMode
+                setTcoHero(next)
+                writeUrlParam('tcoHero', next, 'scurves')
+              }}
+            >
+              {TCO_HERO_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                  {TCO_LABELS[mode]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'dualfront' && (
+            <select
+              aria-label="Select dual-front chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={dualHero}
+              onChange={(e) => {
+                const next = e.target.value as DualHeroMode
+                setDualHero(next)
+                writeUrlParam('dualHero', next, 'u3')
+              }}
+            >
+              {DUAL_HERO_MODES.map((mode) => (
+                <option key={mode} value={mode}>
+                  {DUAL_LABELS[mode]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
 

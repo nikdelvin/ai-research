@@ -158,11 +158,11 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
         const n = g.nodes.length
         const nodes = g.nodes.map((node, i) => {
           const angle = (2 * Math.PI * i) / n - Math.PI / 2
-          const radius = node.inFeedbackCore ? 115 : 210
+          const radius = node.inFeedbackCore ? 125 : 225
           return {
             name: node.ring,
-            x: Math.round(300 + Math.cos(angle) * radius),
-            y: Math.round(200 + Math.sin(angle) * radius),
+            x: Math.round(420 + Math.cos(angle) * radius * 1.45),
+            y: Math.round(210 + Math.sin(angle) * radius * 0.95),
             symbolSize: 28 + Math.min(26, (node.inDegree + node.outDegree) * 2.4),
             value: node.inDegree + node.outDegree,
             itemStyle: {
@@ -174,7 +174,10 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
               show: true,
               color: '#f4f4f5',
               fontSize: 11,
-              fontWeight: node.inFeedbackCore ? 700 : 500
+              fontWeight: node.inFeedbackCore ? 700 : 500,
+              backgroundColor: 'rgba(10,10,10,0.85)',
+              padding: [2, 5],
+              borderRadius: 0
             }
           }
         })
@@ -229,7 +232,10 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
               {
                 type: 'graph',
                 layout: 'none',
-                roam: false,
+                roam: 'move',
+                left: 'center',
+                top: 'middle',
+                zoom: 1.08,
                 edgeSymbol: ['none', 'arrow'],
                 edgeSymbolSize: [0, 8],
                 emphasis: { focus: 'adjacency' },
@@ -270,7 +276,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
                 return `${rings[v[1]] ?? '?'} → ${rings[v[0]] ?? '?'}: ${v[2]} loop(s)`
               }
             },
-            grid: { left: 52, right: 24, top: 20, bottom: 56 },
+            grid: { left: 68, right: 24, top: 24, bottom: 56 },
             xAxis: {
               type: 'category',
               data: rings,
@@ -285,7 +291,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
               axisLabel: { fontSize: 10 },
               name: 'Source Ring',
               nameLocation: 'middle',
-              nameGap: 36
+              nameGap: 48
             },
             visualMap: {
               min: 0,
@@ -303,7 +309,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
                     const item = p as { value?: [number, number, number] }
                     return (item.value?.[2] ?? 0) > 0 ? String(item.value?.[2]) : ''
                   },
-                  color: '#09090b',
+                  color: '#0a0a0a',
                   fontSize: 10,
                   fontWeight: 700
                 },
@@ -334,7 +340,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
             legend: { bottom: 0, textStyle: { color: '#a1a1aa', fontSize: 11 } },
-            grid: { left: 48, right: 20, top: 24, bottom: 52 },
+            grid: { left: 58, right: 20, top: 38, bottom: 52 },
             xAxis: { type: 'category', data: ['Balancing', 'Reinforcing', 'Threshold Shift'] },
             yAxis: { type: 'value', minInterval: 1, name: 'Mechanisms' },
             series: [
@@ -468,7 +474,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
           option: {
             tooltip: { trigger: 'axis' },
             legend: { bottom: 0, textStyle: { color: '#a1a1aa', fontSize: 10 } },
-            grid: { left: 52, right: 20, top: 24, bottom: 54 },
+            grid: { left: 58, right: 20, top: 38, bottom: 54 },
             xAxis: {
               type: 'category',
               data: sweep.map((s) => s.tau.toFixed(2)),
@@ -680,7 +686,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
             legend: { bottom: 0, textStyle: { color: '#a1a1aa', fontSize: 11 } },
-            grid: { left: 48, right: 20, top: 24, bottom: 52 },
+            grid: { left: 58, right: 20, top: 38, bottom: 52 },
             xAxis: { type: 'category', data: rows.map((r) => REGIME_SHORT_LABELS[r.regimeId] ?? r.regimeId) },
             yAxis: { type: 'value', minInterval: 1 },
             series: [
@@ -785,7 +791,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
               return node ? `Ring ${node.ring} (${node.role})<br/>out=${node.outDegree}, in=${node.inDegree}` : name
             }
           },
-          grid: { left: 52, right: 28, top: 24, bottom: 48 },
+          grid: { left: 62, right: 28, top: 38, bottom: 48 },
           xAxis: { type: 'value', name: 'In-Degree (absorbed)', nameLocation: 'middle', nameGap: 28, minInterval: 1 },
           yAxis: { type: 'value', name: 'Out-Degree (drives)', minInterval: 1 },
           series: [
@@ -946,8 +952,12 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/60 px-3 py-2">
-        <div role="tablist" aria-label="Synthesis sections" className="flex flex-wrap gap-1.5">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          aria-label="Synthesis sections"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+        >
           {SECTION_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -955,70 +965,86 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
               role="tab"
               aria-selected={section === tab.id}
               onClick={() => switchSection(tab.id)}
-              className={`btn btn-xs font-mono-tabular ${section === tab.id ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === tab.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-1">
-          {section === 'loops' &&
-            LOOP_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setLoopHero(m)
-                  writeUrlParam('loopHero', m, 'graph')
-                }}
-                className={`btn btn-xs font-mono-tabular text-[10px] ${loopHero === m ? 'btn-accent' : 'btn-ghost border border-base-content/10'}`}
-              >
-                {LOOP_LABELS[m]}
-              </button>
-            ))}
-          {section === 'bayesian' &&
-            BAYES_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setBayesHero(m)
-                  writeUrlParam('bayesHero', m, 'posteriors')
-                }}
-                className={`btn btn-xs font-mono-tabular text-[10px] ${bayesHero === m ? 'btn-accent' : 'btn-ghost border border-base-content/10'}`}
-              >
-                {BAYES_LABELS[m]}
-              </button>
-            ))}
-          {section === 'findings' &&
-            FIND_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setFindHero(m)
-                  writeUrlParam('findHero', m, 'phase')
-                }}
-                className={`btn btn-xs font-mono-tabular text-[10px] ${findHero === m ? 'btn-accent' : 'btn-ghost border border-base-content/10'}`}
-              >
-                {FIND_LABELS[m]}
-              </button>
-            ))}
-          {section === 'rings' &&
-            RING_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setRingHero(m)
-                  writeUrlParam('ringHero', m, 'roles')
-                }}
-                className={`btn btn-xs font-mono-tabular text-[10px] ${ringHero === m ? 'btn-accent' : 'btn-ghost border border-base-content/10'}`}
-              >
-                {RING_LABELS[m]}
-              </button>
-            ))}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {section === 'loops' && (
+            <select
+              aria-label="Select loops chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={loopHero}
+              onChange={(e) => {
+                const next = e.target.value as LoopHeroMode
+                setLoopHero(next)
+                writeUrlParam('loopHero', next, 'graph')
+              }}
+            >
+              {LOOP_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {LOOP_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'bayesian' && (
+            <select
+              aria-label="Select bayesian chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={bayesHero}
+              onChange={(e) => {
+                const next = e.target.value as BayesHeroMode
+                setBayesHero(next)
+                writeUrlParam('bayesHero', next, 'posteriors')
+              }}
+            >
+              {BAYES_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {BAYES_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'findings' && (
+            <select
+              aria-label="Select findings chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={findHero}
+              onChange={(e) => {
+                const next = e.target.value as FindHeroMode
+                setFindHero(next)
+                writeUrlParam('findHero', next, 'phase')
+              }}
+            >
+              {FIND_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {FIND_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'rings' && (
+            <select
+              aria-label="Select rings chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={ringHero}
+              onChange={(e) => {
+                const next = e.target.value as RingHeroMode
+                setRingHero(next)
+                writeUrlParam('ringHero', next, 'roles')
+              }}
+            >
+              {RING_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {RING_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
 
@@ -1030,7 +1056,7 @@ export const SynthesisHeroDeck = ({ data }: SynthesisHeroDeckProps) => {
         csvRows={chartSpec.csvRows}
         csvFilename={`synthesis-${section}.csv`}
         ariaLabel={chartSpec.title}
-        heightPx={420}
+        heightPx={480}
         onChartClick={chartSpec.onClick}
       />
     </div>

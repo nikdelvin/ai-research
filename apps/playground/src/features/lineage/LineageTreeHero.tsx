@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { LineagePayload } from '@data/builders/lineage'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { ECElementEvent, EChartsOption } from 'echarts'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
@@ -268,7 +269,7 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
           symbolSize: isA || isB ? Math.max(baseSize + 4, 14) : baseSize,
           itemStyle: {
             color: opennessColorHex(m.opennessCode),
-            borderColor: isA ? '#22d3ee' : isB ? '#a78bfa' : m.tier === 1 ? '#f4f4f5' : 'rgba(9,9,11,0.8)',
+            borderColor: isA ? '#22d3ee' : isB ? '#a78bfa' : m.tier === 1 ? '#f4f4f5' : 'rgba(10,10,10,0.82)',
             borderWidth: isA || isB ? 2.5 : m.tier === 1 ? 1.5 : 0.8,
             opacity: 0.9
           }
@@ -278,7 +279,7 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
       return {
         csvRows: csv,
         option: {
-          grid: { left: 165, right: 24, top: 36, bottom: 44 },
+          grid: { left: 165, right: 24, top: 36, bottom: 28 },
           tooltip: {
             trigger: 'item',
             formatter: (param: unknown) => {
@@ -299,17 +300,6 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
             axisLabel: { fontSize: 10, color: '#a1a1aa', width: 150, overflow: 'truncate' },
             splitLine: { show: true, lineStyle: { color: 'rgba(255,255,255,0.04)' } }
           },
-          dataZoom: [
-            { type: 'inside', xAxisIndex: 0 },
-            {
-              type: 'slider',
-              xAxisIndex: 0,
-              height: 14,
-              bottom: 6,
-              borderColor: 'rgba(255,255,255,0.1)',
-              fillerColor: 'rgba(34,211,238,0.15)'
-            }
-          ],
           series: [
             {
               name: 'Family Spine',
@@ -366,7 +356,7 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
             symbolSize: isA || isB ? 14 : m.tier === 1 ? 11 : 8,
             itemStyle: {
               color: isMatch ? opennessColorHex(m.opennessCode) : 'rgba(113,113,122,0.35)',
-              borderColor: isA ? '#22d3ee' : isB ? '#a78bfa' : m.tier === 1 ? '#f4f4f5' : '#09090b',
+              borderColor: isA ? '#22d3ee' : isB ? '#a78bfa' : m.tier === 1 ? '#f4f4f5' : '#0a0a0a',
               borderWidth: isA || isB ? 2.5 : 1.2
             },
             ...(isInvEdge ? { lineStyle: { color: '#fbbf24', width: 2, type: 'dashed' as const } } : {}),
@@ -397,24 +387,36 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
                 {
                   type: 'tree',
                   data: [treeRoot],
-                  top: '6%',
-                  left: '11%',
-                  bottom: '6%',
-                  right: '18%',
+                  top: '7%',
+                  left: '14%',
+                  bottom: '7%',
+                  right: '22%',
                   orient: 'LR',
                   edgeShape: 'polyline',
-                  roam: true,
+                  roam: 'move',
                   initialTreeDepth: 5,
                   expandAndCollapse: false,
                   lineStyle: { color: 'rgba(148,163,184,0.45)', width: 1.3 },
+                  labelLayout: { hideOverlap: true },
                   label: {
-                    position: 'right',
-                    verticalAlign: 'middle',
-                    align: 'left',
-                    fontSize: 10,
-                    fontFamily: 'JetBrains Mono'
+                    position: 'top',
+                    distance: 5,
+                    verticalAlign: 'bottom',
+                    align: 'center',
+                    fontSize: 9.5,
+                    fontFamily: HUD_FONT_FAMILY,
+                    backgroundColor: 'rgba(10,10,10,0.82)',
+                    padding: [1, 3]
                   },
-                  leaves: { label: { position: 'right', align: 'left', fontSize: 10, fontFamily: 'JetBrains Mono' } }
+                  leaves: {
+                    label: {
+                      position: 'right',
+                      align: 'left',
+                      distance: 5,
+                      fontSize: 9.5,
+                      fontFamily: HUD_FONT_FAMILY
+                    }
+                  }
                 }
               ]
             }
@@ -511,7 +513,7 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
           symbolSize: isA || isB ? 16 : m.tier === 1 ? 12 : root === 'all-roots' ? 7 : 10,
           itemStyle: {
             color: isMatch ? opennessColorHex(m.opennessCode) : 'rgba(113,113,122,0.28)',
-            borderColor: isA ? '#22d3ee' : isB ? '#a78bfa' : m.tier === 1 ? '#f4f4f5' : '#09090b',
+            borderColor: isA ? '#22d3ee' : isB ? '#a78bfa' : m.tier === 1 ? '#f4f4f5' : '#0a0a0a',
             borderWidth: isA || isB ? 2.5 : m.tier === 1 ? 1.5 : 0.8
           },
           label: {
@@ -519,7 +521,7 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
             position: 'right' as const,
             formatter: () => shortLabel(m.name),
             fontSize: 9.5,
-            fontFamily: 'JetBrains Mono',
+            fontFamily: HUD_FONT_FAMILY,
             color: isMatch ? '#e4e4e7' : '#71717a'
           }
         }
@@ -566,7 +568,8 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
           {
             type: 'graph',
             layout: 'none',
-            roam: true,
+            roam: 'move',
+            labelLayout: { hideOverlap: true },
             edgeSymbol: ['none', 'arrow'],
             edgeSymbolSize: [0, 6],
             data: nodes,
@@ -601,29 +604,33 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Genealogy view mode">
-            {TREE_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="tab"
-                aria-selected={treeMode === m}
-                className={`tab font-mono-tabular text-[10px] uppercase ${treeMode === m ? 'tab-active text-primary' : 'text-base-content/60'}`}
-                onClick={() => {
-                  setTreeMode(m)
-                  writeLineageParams({ treeMode: m })
-                }}
-              >
-                {m === 'dag' ? 'DAG Tree' : 'Family Timeline'}
-              </button>
-            ))}
-          </div>
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Genealogy view mode"
+        >
+          {TREE_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="tab"
+              aria-selected={treeMode === m}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap text-[10px] uppercase ${treeMode === m ? 'tab-active text-primary' : 'text-base-content/60'}`}
+              onClick={() => {
+                setTreeMode(m)
+                writeLineageParams({ treeMode: m })
+              }}
+            >
+              {m === 'dag' ? 'DAG Tree' : 'Family Timeline'}
+            </button>
+          ))}
+        </div>
 
+        <div className="flex shrink-0 items-center gap-1.5">
           {treeMode === 'dag' && (
             <select
-              className="select select-xs font-mono-tabular border-base-content/15 bg-base-300/80 text-[11px]"
+              className="select select-xs select-bordered font-mono-tabular max-w-[12rem] bg-base-300 pr-8 text-xs"
               aria-label="Select genealogy root"
               value={root}
               onChange={(e) => {
@@ -639,48 +646,32 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
             </select>
           )}
 
-          <fieldset className="flex items-center gap-1 border-0 p-0" aria-label="Filter by openness tier">
+          <select
+            aria-label="Filter by openness tier"
+            value={openness}
+            onChange={(e) => {
+              const next = e.target.value as (typeof OPENNESS_FILTERS)[number]
+              setOpenness(next)
+              writeLineageParams({ openness: next })
+            }}
+            className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+          >
             {OPENNESS_FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                className={`btn btn-xs font-mono-tabular text-[10px] ${
-                  openness === f
-                    ? 'btn-outline border-primary/60 text-primary'
-                    : 'btn-ghost border border-base-content/10 text-base-content/60'
-                }`}
-                onClick={() => {
-                  setOpenness(f)
-                  writeLineageParams({ openness: f })
-                }}
-              >
-                {f === 'all' ? 'All' : f}
-              </button>
+              <option key={f} value={f}>
+                {f === 'all' ? 'Openness: All' : f}
+              </option>
             ))}
-          </fieldset>
-        </div>
+          </select>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <fieldset className="join border-0 p-0" aria-label="Node click assignment target">
-            <button
-              type="button"
-              className={`btn btn-xs join-item font-mono-tabular text-[10px] ${clickTarget === 'a' ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/60'}`}
-              onClick={() => setClickTarget('a')}
-            >
-              Click → A
-            </button>
-            <button
-              type="button"
-              className={`btn btn-xs join-item font-mono-tabular text-[10px] ${clickTarget === 'b' ? 'btn-secondary' : 'btn-ghost border border-base-content/15 text-base-content/60'}`}
-              onClick={() => setClickTarget('b')}
-            >
-              Click → B
-            </button>
-          </fieldset>
-          <span className="font-mono-tabular hidden text-[10px] text-base-content/60 lg:inline">
-            <span className="text-primary">A:</span> {shortLabel(modelA?.name ?? modelAId)} ·{' '}
-            <span className="text-secondary">B:</span> {shortLabel(modelB?.name ?? modelBId)}
-          </span>
+          <select
+            aria-label="Node click assignment target"
+            value={clickTarget}
+            onChange={(e) => setClickTarget(e.target.value as 'a' | 'b')}
+            className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+          >
+            <option value="a">Click → Model A</option>
+            <option value="b">Click → Model B</option>
+          </select>
         </div>
       </div>
 
@@ -698,21 +689,27 @@ export const LineageTreeHero = ({ data }: LineageTreeHeroProps) => {
         onChartClick={handleChartClick}
       />
 
-      <div className="font-mono-tabular flex flex-wrap items-center gap-3 px-1 text-[10px] text-base-content/55">
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#fb7185]" /> L0 Closed
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#fbbf24]" /> L1 Restricted
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#34d399]" /> L2 Permissive
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#22d3ee]" /> L4 Open Science
-        </span>
-        <span className="inline-flex items-center gap-1 text-warning">
-          - - - Amber dashed = {data.meta.dateInversionCount} upstream date inversions
+      <div className="font-mono-tabular flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] text-base-content/55">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2 w-2 bg-[#fb7185]" /> L0 Closed
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2 w-2 bg-[#fbbf24]" /> L1 Restricted
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2 w-2 bg-[#4ade80]" /> L2 Permissive
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2 w-2 bg-[#22d3ee]" /> L4 Open Science
+          </span>
+          <span className="inline-flex items-center gap-1 text-warning">
+            - - - Amber dashed = {data.meta.dateInversionCount} upstream date inversions
+          </span>
+        </div>
+        <span className="truncate text-base-content/65">
+          <span className="text-primary">A:</span> {shortLabel(modelA?.name ?? modelAId)} ·{' '}
+          <span className="text-secondary">B:</span> {shortLabel(modelB?.name ?? modelBId)}
         </span>
       </div>
     </div>

@@ -14,14 +14,14 @@ interface Props {
 const { ringLabel, title, thesis, paper, views, status = 'live', stepId } = Astro.props
 ---
 
-<header class="relative border border-base-content/10 bg-base-200/70 px-5 py-5">
+<header class="relative border border-base-content/10 bg-base-200/85 px-5 py-5">
   <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-5 w-5" aria-hidden="true"></div>
   <div class="border-fade-tr pointer-events-none absolute top-0 right-0 h-5 w-5" aria-hidden="true"></div>
   <div class="border-fade-bl pointer-events-none absolute bottom-0 left-0 h-5 w-5" aria-hidden="true"></div>
   <div class="border-fade-br pointer-events-none absolute right-0 bottom-0 h-5 w-5" aria-hidden="true"></div>
 
   <div class="mb-2.5 flex flex-wrap items-center gap-2">
-    <span class="badge badge-outline badge-xs font-mono-tabular border-primary/45 text-primary uppercase">
+    <span class="badge badge-outline badge-xs font-mono-tabular border-base-content/45 text-base-content uppercase">
       <HudChroma text={ringLabel} />
     </span>
     <span class="badge badge-ghost badge-xs font-mono-tabular text-base-content/70">{paper}</span>

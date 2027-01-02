@@ -241,8 +241,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
                 return `${item.name ?? ''}<br/>${item.seriesName ?? ''}<br/>R40: ${v[0] ?? '—'}% · EV/NTM: ${v[1] ?? '—'}× · YoY: ${v[2] ?? '—'}%`
               }
             },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 40, bottom: 38 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 50, right: 24, top: 52, bottom: 40 },
             xAxis: { type: 'value', name: 'Rule of 40 (%)', nameLocation: 'middle', nameGap: 24 },
             yAxis: { type: 'value', name: 'Forward EV/NTM (×)' },
             series
@@ -266,8 +266,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           })),
           option: {
             tooltip: { trigger: 'item' },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 38, bottom: 32 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 50, right: 24, top: 52, bottom: 34 },
             xAxis: { type: 'category', data: ['Per-Seat (n=17)', 'Non-Seat (n=25)'] },
             yAxis: { type: 'value', name: 'Exact NDR (%)', min: 85, max: 135 },
             series: [
@@ -331,8 +331,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           })),
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 38, bottom: 32 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 50, right: 24, top: 52, bottom: 34 },
             xAxis: { type: 'category', data: cats },
             yAxis: { type: 'value', name: 'Months Payback' },
             series: [
@@ -373,8 +373,15 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
         })),
         option: {
           tooltip: { trigger: 'axis' },
-          grid: { left: 135, right: 32, top: 28, bottom: 32 },
-          xAxis: { type: 'value', name: 'log EV/NTM β (±1.96 SE)', min: -0.95, max: 0.55 },
+          grid: { left: 135, right: 32, top: 28, bottom: 42 },
+          xAxis: {
+            type: 'value',
+            name: 'log EV/NTM β (±1.96 SE)',
+            nameLocation: 'middle',
+            nameGap: 24,
+            min: -0.95,
+            max: 0.55
+          },
           yAxis: { type: 'category', data: models.map((m) => m.label) },
           series: [
             {
@@ -505,8 +512,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           })),
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 38, bottom: 32 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 50, right: 24, top: 52, bottom: 34 },
             xAxis: { type: 'category', data: qb.map((q) => COHORT_LABELS[q.pricingModelType] ?? q.pricingModelType) },
             yAxis: { type: 'value', name: 'Median (%)' },
             series: [
@@ -564,9 +571,15 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           })),
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 38, bottom: 32 },
-            xAxis: { type: 'category', name: 'σ (Elasticity)', data: sigmas.map((s) => s.toFixed(2)) },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 48, right: 24, top: 52, bottom: 40 },
+            xAxis: {
+              type: 'category',
+              name: 'σ (Elasticity)',
+              nameLocation: 'middle',
+              nameGap: 24,
+              data: sigmas.map((s) => s.toFixed(2))
+            },
             yAxis: { type: 'value', name: 'Share (%)', min: 0, max: 100 },
             series: [
               {
@@ -608,8 +621,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           })),
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 38, bottom: 32 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 50, right: 24, top: 52, bottom: 34 },
             xAxis: { type: 'category', data: scenarios.map((s) => s.label) },
             yAxis: { type: 'value', name: 'Multiplier (×)' },
             series: [
@@ -648,8 +661,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           ],
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 0 },
-            grid: { left: 48, right: 24, top: 38, bottom: 32 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 50, right: 24, top: 52, bottom: 34 },
             xAxis: { type: 'category', data: ['<$50 / mo (SMB Wrapper)', '>$250 / mo (Enterprise)'] },
             yAxis: { type: 'value', name: 'Retention (%)', max: 100 },
             series: [
@@ -720,10 +733,14 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
         })),
         option: {
           tooltip: { trigger: 'axis' },
-          legend: { top: 0 },
-          grid: { left: 175, right: 24, top: 38, bottom: 28 },
-          xAxis: { type: 'value', max: 100, name: 'Probability (%)' },
-          yAxis: { type: 'category', data: [...rows].reverse().map((r) => r.name.slice(0, 26)) },
+          legend: { top: 2, type: 'scroll' },
+          grid: { left: 12, right: 28, top: 50, bottom: 42, containLabel: true },
+          xAxis: { type: 'value', max: 100, name: 'Probability (%)', nameLocation: 'middle', nameGap: 24 },
+          yAxis: {
+            type: 'category',
+            data: [...rows].reverse().map((r) => r.name),
+            axisLabel: { fontSize: 10, width: 225, overflow: 'break' }
+          },
           series: [
             {
               name: '#1',
@@ -783,8 +800,10 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
           })),
         option: {
           tooltip: {},
-          legend: { top: 0 },
+          legend: { top: 2, type: 'scroll' },
           radar: {
+            center: ['50%', '57%'],
+            radius: '60%',
             indicator: [
               { name: 'Code Insulation', max: 5 },
               { name: 'Non-Code Moat', max: 5 },
@@ -851,8 +870,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
         ],
         option: {
           tooltip: { trigger: 'axis' },
-          legend: { top: 0 },
-          grid: { left: 48, right: 24, top: 38, bottom: 32 },
+          legend: { top: 2, type: 'scroll' },
+          grid: { left: 50, right: 48, top: 52, bottom: 34 },
           xAxis: { type: 'category', data: ['Thin-Wrapper Control (n=6)', '8 Non-Control Archetypes (n=48)'] },
           yAxis: [
             { type: 'value', name: 'Survival (%)', max: 100 },
@@ -885,9 +904,13 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
       csvRows: scored.map((r) => ({ id: r.id, rank: r.rank, score: r.score, horizon: r.targetHorizonWindow })),
       option: {
         tooltip: { trigger: 'axis' },
-        grid: { left: 195, right: 32, top: 24, bottom: 28 },
-        xAxis: { type: 'value', min: 0, max: 5, name: 'Weighted Score' },
-        yAxis: { type: 'category', data: rev.map((r) => `#${r.rank} ${r.name.slice(0, 26)}`) },
+        grid: { left: 12, right: 32, top: 44, bottom: 42, containLabel: true },
+        xAxis: { type: 'value', min: 0, max: 5, name: 'Weighted Score', nameLocation: 'middle', nameGap: 24 },
+        yAxis: {
+          type: 'category',
+          data: rev.map((r) => `#${r.rank} ${r.name}`),
+          axisLabel: { fontSize: 10, width: 225, overflow: 'break' }
+        },
         series: [
           {
             type: 'bar',
@@ -982,8 +1005,8 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/60 p-2">
-        <div role="tablist" aria-label="Lens 13 sections" className="flex flex-wrap items-center gap-1">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" aria-label="Lens 13 sections" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70">
           {SECTION_TABS.map((t) => (
             <button
               key={t.id}
@@ -991,29 +1014,31 @@ export const SaasApocalypseHeroDeck = ({ data }: SaasApocalypseHeroDeckProps) =>
               role="tab"
               aria-selected={section === t.id}
               onClick={() => changeSection(t.id)}
-              className={`btn btn-xs font-mono-tabular ${section === t.id ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === t.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
             >
               {t.label}
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1">
-          {mc.keys.map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => mc.onSelect(k)}
-              className={`btn btn-xs font-mono-tabular text-[10px] ${mc.active === k ? 'btn-accent btn-soft border border-accent/40' : 'btn-ghost text-base-content/65'}`}
-            >
-              {mc.labels[k] ?? k}
-            </button>
-          ))}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <select
+            aria-label="Select SaaS chart view"
+            className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+            value={mc.active}
+            onChange={(e) => mc.onSelect(e.target.value)}
+          >
+            {mc.keys.map((k) => (
+              <option key={k} value={k}>
+                {mc.labels[k] ?? k}
+              </option>
+            ))}
+          </select>
           {(section === 'panel' || (section === 'pivots' && pivHero === 'quarterly')) && (
             <button
               type="button"
               onClick={toggleExPltr}
-              className={`btn btn-xs font-mono-tabular text-[10px] ${exPltr ? 'btn-warning btn-soft border border-warning/40' : 'btn-outline border-error/40 text-error'}`}
+              className={`btn btn-xs font-mono-tabular shrink-0 whitespace-nowrap text-[10px] ${exPltr ? 'btn-warning btn-soft border border-warning/40' : 'btn-outline border-error/40 text-error'}`}
             >
               {exPltr ? 'ex_PLTR ✓' : 'incl. PLTR'}
             </button>

@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { EconomicsPayload, ParetoSuitePayload } from '@data/builders/economics'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -267,10 +268,10 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
         data: frontierLineData,
         step: 'end',
         showSymbol: true,
-        symbol: 'circle',
+        symbol: 'rect',
         symbolSize: 7,
         lineStyle: { color: '#22d3ee', width: 2 },
-        itemStyle: { color: '#22d3ee', borderColor: '#09090b', borderWidth: 1 },
+        itemStyle: { color: '#22d3ee', borderColor: '#0a0a0a', borderWidth: 1 },
         z: 5
       }
     ]
@@ -283,6 +284,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
         type: 'scatter',
         data: byBucket[key],
         symbolSize: 7,
+        labelLayout: { hideOverlap: true },
         itemStyle: { color: OPENNESS_COLORS[key], opacity: 0.78 },
         z: 3
       })
@@ -295,7 +297,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
         data: refinementItems,
         symbol: 'diamond',
         symbolSize: 11,
-        itemStyle: { color: '#fbbf24', borderColor: '#09090b', borderWidth: 1.5 },
+        itemStyle: { color: '#fbbf24', borderColor: '#0a0a0a', borderWidth: 1.5 },
         z: 6
       })
     }
@@ -336,7 +338,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
           label: {
             formatter: `Human panel $${suite.humanCostUsd}/task`,
             color: '#fb7185',
-            fontFamily: 'JetBrains Mono',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 10,
             position: 'insideEndTop'
           }
@@ -349,7 +351,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
           label: {
             formatter: `Human ${suite.humanBaselineScore}%`,
             color: '#94a3b8',
-            fontFamily: 'JetBrains Mono',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 10,
             position: 'insideStartTop'
           }
@@ -366,8 +368,8 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
     }
 
     return {
-      grid: { top: 44, right: 26, bottom: 52, left: 56, containLabel: true },
-      legend: { top: 4, itemWidth: 10, itemHeight: 10 },
+      grid: { top: 56, right: 26, bottom: 52, left: 56, containLabel: true },
+      legend: { top: 2, type: 'scroll', itemWidth: 10, itemHeight: 10 },
       tooltip: {
         trigger: 'item',
         formatter: (params: unknown) => {
@@ -397,7 +399,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
         name: unitLabel,
         nameLocation: 'middle',
         nameGap: 32,
-        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' },
+        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY },
         axisLabel: {
           formatter: (val: number) =>
             effectiveAxis === 'tokens'
@@ -410,7 +412,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
       yAxis: {
         type: 'value',
         name: 'Score (%)',
-        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' },
+        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY },
         min: 0,
         max: 105
       },
@@ -444,34 +446,31 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="font-mono-tabular flex items-center gap-1.5 text-[10px] text-base-content/60 uppercase">
-            Suite
-            <select
-              className="select select-xs font-mono-tabular border-base-content/20 bg-base-300 text-xs text-base-content"
-              value={suiteSlug}
-              onChange={(e) => updateSuite(e.target.value as SuiteSlug)}
-              aria-label="Select Pareto benchmark suite"
-            >
-              <optgroup label="Per-Task Cost ($/task · 8 suites)">
-                {perTaskSuites.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.shortName} (n={s.totalRows})
-                  </option>
-                ))}
-              </optgroup>
-              <optgroup label="Total Suite Cost ($/suite · 2 isolated)">
-                {totalSuites.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.shortName} (n={s.totalRows} · $/suite)
-                  </option>
-                ))}
-              </optgroup>
-            </select>
-          </label>
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div className="flex min-w-0 items-center gap-2">
+          <select
+            className="select select-xs select-bordered font-mono-tabular max-w-[14rem] bg-base-300 pr-8 text-xs text-base-content"
+            value={suiteSlug}
+            onChange={(e) => updateSuite(e.target.value as SuiteSlug)}
+            aria-label="Select Pareto benchmark suite"
+          >
+            <optgroup label="Per-Task Cost ($/task · 8 suites)">
+              {perTaskSuites.map((s) => (
+                <option key={s.slug} value={s.slug}>
+                  {s.shortName} (n={s.totalRows})
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Total Suite Cost ($/suite · 2 isolated)">
+              {totalSuites.map((s) => (
+                <option key={s.slug} value={s.slug}>
+                  {s.shortName} (n={s.totalRows} · $/suite)
+                </option>
+              ))}
+            </optgroup>
+          </select>
 
-          <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="X-axis metric">
+          <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70" aria-label="X-axis metric">
             {(
               [
                 ['cost', suite.costUnit === 'usd_total_suite' ? '$/suite' : '$/task'],
@@ -488,7 +487,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
                   disabled={disabled}
                   aria-selected={effectiveAxis === key}
                   onClick={() => !disabled && updateAxis(key)}
-                  className={`tab font-mono-tabular ${effectiveAxis === key ? 'tab-active text-primary' : ''} ${disabled ? 'opacity-35' : ''}`}
+                  className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${effectiveAxis === key ? 'tab-active text-primary' : ''} ${disabled ? 'opacity-35' : ''}`}
                   title={disabled ? 'Tokens and exact active FLOPs available on Terminal-Bench suites' : undefined}
                 >
                   {label}
@@ -496,65 +495,60 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
               )
             })}
           </div>
+        </div>
 
+        <div className="flex shrink-0 items-center gap-1.5">
           {isTerminalBench && effectiveAxis !== 'cost' && (
             <button
               type="button"
               onClick={() => setPoolTbAllVersions((v) => !v)}
-              className={`btn btn-xs font-mono-tabular ${poolTbAllVersions ? 'btn-soft btn-primary' : 'btn-ghost border border-base-content/15'}`}
+              className={`btn btn-xs font-mono-tabular shrink-0 whitespace-nowrap ${poolTbAllVersions ? 'btn-soft btn-primary' : 'btn-ghost border border-base-content/15'}`}
             >
               {poolTbAllVersions ? 'TB 2.1–4.1 Pooled' : `Only ${suite.shortName}`}
             </button>
           )}
 
           {isArc3 && (
-            <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="ARC-AGI-3 scaffold">
-              {(
-                [
-                  ['all', 'All'],
-                  ['standard', 'Standard'],
-                  ['adapter', 'Adapter']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={scaffold === key}
-                  onClick={() => updateScaffold(key)}
-                  className={`tab font-mono-tabular ${scaffold === key ? 'tab-active text-accent' : ''}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="ARC-AGI-3 scaffold filter"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={scaffold}
+              onChange={(e) => updateScaffold(e.target.value as 'all' | 'standard' | 'adapter')}
+            >
+              <option value="all">Scaffold: All</option>
+              <option value="standard">Scaffold: Standard</option>
+              <option value="adapter">Scaffold: Adapter</option>
+            </select>
           )}
+
+          <select
+            aria-label="Openness filter"
+            className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+            value={openness}
+            onChange={(e) => updateOpenness(e.target.value as 'all' | 'L0' | 'L1' | 'L2' | 'L4')}
+          >
+            <option value="all">Openness: All</option>
+            <option value="L0">L0 Closed</option>
+            <option value="L1">L1 Restricted</option>
+            <option value="L2">L2 Permissive</option>
+            <option value="L4">L4 Open Science</option>
+          </select>
         </div>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Openness filter">
-            {(
-              [
-                ['all', 'All'],
-                ['L0', 'L0'],
-                ['L1', 'L1'],
-                ['L2', 'L2'],
-                ['L4', 'L4']
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={openness === key}
-                onClick={() => updateOpenness(key)}
-                className={`tab font-mono-tabular ${openness === key ? 'tab-active text-primary' : ''}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+      <HudChart
+        option={option}
+        heightPx={440}
+        title={`Pareto Frontier · ${viewState.isPooledTb ? 'Terminal-Bench 2.1–4.1' : suite.name}`}
+        subtitle={subtitle}
+        sourceBadge={suite.costUnit === 'usd_total_suite' ? '$/suite' : '$/task'}
+        ariaLabel={`Score versus ${unitLabel} Pareto frontier scatter plot for ${suite.name}`}
+        csvRows={csvRows}
+        csvFilename={`pareto-${suite.slug}-${effectiveAxis}.csv`}
+      />
 
+      {(viewState.zeroCostExcluded > 0 || effectiveAxis === 'flops' || (isArc3 && arc3Summary)) && (
+        <div className="flex flex-wrap items-center gap-1.5 px-1">
           {viewState.zeroCostExcluded > 0 && (
             <span className="badge badge-outline badge-xs badge-warning font-mono-tabular">
               {viewState.zeroCostExcluded} $0 excl.
@@ -572,7 +566,7 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
             </span>
           )}
         </div>
-      </div>
+      )}
 
       {effectiveAxis === 'flops' && (
         <div role="alert" className="alert alert-warning alert-soft font-mono-tabular py-1.5 text-[11px]">
@@ -584,17 +578,6 @@ export const ParetoFrontierHero = ({ data }: ParetoFrontierHeroProps) => {
           </span>
         </div>
       )}
-
-      <HudChart
-        option={option}
-        heightPx={440}
-        title={`Pareto Frontier · ${viewState.isPooledTb ? 'Terminal-Bench 2.1–4.1' : suite.name}`}
-        subtitle={subtitle}
-        sourceBadge={suite.costUnit === 'usd_total_suite' ? '$/suite' : '$/task'}
-        ariaLabel={`Score versus ${unitLabel} Pareto frontier scatter plot for ${suite.name}`}
-        csvRows={csvRows}
-        csvFilename={`pareto-${suite.slug}-${effectiveAxis}.csv`}
-      />
     </div>
   )
 }

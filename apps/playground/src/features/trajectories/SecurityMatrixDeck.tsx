@@ -41,9 +41,9 @@ export const SecurityMatrixDeck = ({ data }: SecurityMatrixDeckProps) => {
     () => ({
       animationDuration: 220,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      legend: { top: 4, right: 12 },
-      grid: { left: 120, right: 24, top: 38, bottom: 28 },
-      xAxis: { type: 'value', name: 'Days' },
+      legend: { top: 2, type: 'scroll' },
+      grid: { left: 120, right: 24, top: 52, bottom: 42 },
+      xAxis: { type: 'value', name: 'Days', nameLocation: 'middle', nameGap: 24 },
       yAxis: {
         type: 'category',
         inverse: true,
@@ -72,8 +72,8 @@ export const SecurityMatrixDeck = ({ data }: SecurityMatrixDeckProps) => {
     () => ({
       animationDuration: 220,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      legend: { top: 4, right: 12 },
-      grid: { left: 48, right: 48, top: 40, bottom: 48 },
+      legend: { top: 2, type: 'scroll' },
+      grid: { left: 48, right: 48, top: 52, bottom: 48 },
       xAxis: {
         type: 'category',
         data: data.security.idTax.map((t) => t.scenarioId.replaceAll('_', ' ').slice(0, 16)),

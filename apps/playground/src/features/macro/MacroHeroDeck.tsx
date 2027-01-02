@@ -110,9 +110,9 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
           })),
           option: {
             animationDuration: 260,
-            legend: { top: 4, right: 12 },
+            legend: { top: 2, type: 'scroll' },
             tooltip: { trigger: 'axis' },
-            grid: { left: 56, right: 56, top: 44, bottom: 38 },
+            grid: { left: 56, right: 56, top: 56, bottom: 38 },
             xAxis: { type: 'category', data: complete.map((r) => r.quarter), axisLabel: { fontSize: 10 } },
             yAxis: [
               { type: 'value', name: 'Cum. H100e (M)', nameTextStyle: { fontSize: 10, color: '#a1a1aa' } },
@@ -174,9 +174,9 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
           })),
           option: {
             animationDuration: 260,
-            legend: { top: 4, right: 12 },
+            legend: { top: 2, type: 'scroll' },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            grid: { left: 52, right: 24, top: 44, bottom: 38 },
+            grid: { left: 52, right: 24, top: 56, bottom: 38 },
             xAxis: { type: 'category', data: horizons, axisLabel: { fontSize: 10 } },
             yAxis: {
               type: 'value',
@@ -240,8 +240,15 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
           x,
           y,
           symbolSize: Math.max(16, Math.min(36, 14 + n.transDesc * 2.4)),
-          itemStyle: { color: RISK_COLOR[n.kineticRisk] ?? '#38bdf8', borderColor: '#09090b', borderWidth: 1 },
-          label: { show: true, position: 'bottom' as const, fontSize: 9, color: '#e4e4e7' },
+          itemStyle: { color: RISK_COLOR[n.kineticRisk] ?? '#38bdf8', borderColor: '#0a0a0a', borderWidth: 1 },
+          label: {
+            show: true,
+            position: (n.depth === 0 ? 'right' : 'bottom') as 'right' | 'bottom',
+            fontSize: 9,
+            color: '#e4e4e7',
+            backgroundColor: 'rgba(10,10,10,0.82)',
+            padding: [1, 3]
+          },
           value: n.concPct ?? 0,
           raw: n
         }
@@ -282,11 +289,11 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
             {
               type: 'graph',
               layout: 'none',
-              roam: true,
-              left: 44,
-              right: 44,
-              top: 28,
-              bottom: 36,
+              roam: 'move',
+              labelLayout: { hideOverlap: true },
+              left: 'center',
+              top: 'middle',
+              zoom: 1.08,
               edgeSymbol: ['none', 'arrow'],
               edgeSymbolSize: [0, 7],
               data: graphNodes,
@@ -384,11 +391,10 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
               {
                 type: 'graph',
                 layout: 'none',
-                roam: true,
-                left: 90,
-                right: 90,
-                top: 24,
-                bottom: 24,
+                roam: 'move',
+                left: 'center',
+                top: 'middle',
+                zoom: 1.05,
                 edgeSymbol: ['none', 'arrow'],
                 edgeSymbolSize: [0, 7],
                 data: gNodes,
@@ -426,10 +432,9 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
           })),
           option: {
             animationDuration: 260,
-            legend: { top: 4, right: 12 },
+            legend: { top: 2, type: 'scroll' },
             tooltip: { trigger: 'axis' },
-            dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18, bottom: 4 }],
-            grid: { left: 52, right: 52, top: 40, bottom: 52 },
+            grid: { left: 52, right: 52, top: 56, bottom: 28 },
             xAxis: { type: 'category', data: shillerRows.map((r) => r.period), axisLabel: { fontSize: 10 } },
             yAxis: [
               { type: 'value', name: 'CAPE', nameTextStyle: { fontSize: 10, color: '#a1a1aa' } },
@@ -515,9 +520,9 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
         })),
         option: {
           animationDuration: 260,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, left: 'center', type: 'scroll' },
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 60, right: 56, top: 44, bottom: 44 },
+          grid: { left: 64, right: 64, top: 58, bottom: 46 },
           xAxis: { type: 'category', data: labels, axisLabel: { fontSize: 10, interval: 0 } },
           yAxis: [
             { type: 'value', name: 'USD ($B)', axisLabel: { formatter: (v: number) => `$${v}` } },
@@ -564,11 +569,11 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
         })),
         option: {
           animationDuration: 260,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
           grid: [
-            { left: 52, right: '54%', top: 48, bottom: 44 },
-            { left: '54%', right: 24, top: 48, bottom: 44 }
+            { left: 52, right: '54%', top: 56, bottom: 48 },
+            { left: '54%', right: 24, top: 56, bottom: 48 }
           ],
           xAxis: [
             {
@@ -722,22 +727,49 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
             return `<strong>${r.country}</strong> (${r.bloc})<br/>Debt 2026: ${r.debt2026}% GDP · OADR 2050: ${r.oadr2050}<br/>WA-pop 2050: ${r.wa2050 ?? '—'} · Labor+VAT: ${r.oecdPlusVat2024 ?? '—'}%`
           }
         },
-        grid: { left: 56, right: 28, top: 32, bottom: 44 },
+        grid: { left: 58, right: 32, top: 44, bottom: 46 },
         xAxis: { type: 'value', name: '2050 OADR (65+ / 15-64)', nameLocation: 'middle', nameGap: 26 },
         yAxis: { type: 'value', name: '2026 Debt (% GDP)' },
         series: [
           {
             type: 'scatter',
-            data: plotted.map((r) => ({
-              value: [r.oadr2050, r.debt2026],
-              symbolSize: r.oecdPlusVat2024 !== null ? Math.max(12, Math.min(34, r.oecdPlusVat2024 * 0.36)) : 12,
-              itemStyle: {
-                color: ['US', 'CN', 'JP', 'DE', 'KR'].includes(r.country) ? '#fb7185' : '#22d3ee',
-                opacity: 0.85
-              },
-              label: { show: true, position: 'top' as const, fontSize: 9, color: '#f4f4f5', formatter: r.country },
-              row: r
-            }))
+            data: plotted.map((r) => {
+              const labelPosMap: Readonly<Record<string, 'top' | 'bottom' | 'left' | 'right'>> = {
+                SE: 'top',
+                NL: 'bottom',
+                DE: 'top',
+                ES: 'top',
+                UA: 'bottom',
+                FR: 'top',
+                US: 'bottom',
+                NO: 'bottom',
+                TR: 'left',
+                CN: 'bottom',
+                KR: 'bottom',
+                AU: 'right',
+                TW: 'bottom',
+                AE: 'right'
+              }
+              return {
+                value: [r.oadr2050, r.debt2026],
+                symbolSize: r.oecdPlusVat2024 !== null ? Math.max(12, Math.min(34, r.oecdPlusVat2024 * 0.36)) : 12,
+                itemStyle: {
+                  color: ['US', 'CN', 'JP', 'DE', 'KR'].includes(r.country) ? '#fb7185' : '#22d3ee',
+                  opacity: 0.85
+                },
+                label: {
+                  show: true,
+                  position: labelPosMap[r.country] ?? 'top',
+                  fontSize: 9.5,
+                  color: '#f4f4f5',
+                  backgroundColor: 'rgba(10,10,10,0.8)',
+                  padding: [1, 3],
+                  borderRadius: 0,
+                  formatter: r.country
+                },
+                row: r
+              }
+            })
           }
         ]
       }
@@ -746,13 +778,17 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-2">
-        <div className="join flex-wrap" role="tablist" aria-label="Lens 6 macro sub-tabs">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Lens 6 macro sub-tabs"
+        >
           {(
             [
-              ['infra', 'a) Infra, Grid & 19 SPOFs'],
-              ['capital', 'b) Capital, Credit & Bubbles'],
-              ['geopolitics', 'c) Long-Durée, China & TFP']
+              ['infra', 'Infra & SPOFs'],
+              ['capital', 'Capital & Bubbles'],
+              ['geopolitics', 'Geopolitics & TFP']
             ] as const
           ).map(([key, label]) => (
             <button
@@ -760,7 +796,7 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
               type="button"
               role="tab"
               aria-selected={section === key}
-              className={`join-item btn btn-xs font-mono-tabular ${section === key ? 'btn-primary floating-underline' : 'btn-ghost border border-base-content/15'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === key ? 'tab-active text-primary' : 'text-base-content/65'}`}
               onClick={() => {
                 setSection(key)
                 writeUrlParam('section', key, 'infra')
@@ -772,99 +808,78 @@ export const MacroHeroDeck = ({ data }: MacroHeroDeckProps) => {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {section === 'infra' && (
             <>
-              <div className="join">
-                {(
-                  [
-                    ['dag', 'SPOF DAG'],
-                    ['chips', 'Chips (Q2 Panel)'],
-                    ['shocks', 'Shocks [E5]']
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`join-item btn btn-xs font-mono-tabular ${infraHero === key ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => {
-                      setInfraHero(key)
-                      writeUrlParam('infraHero', key, 'dag')
-                    }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+              <select
+                aria-label="Select infra chart view"
+                className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+                value={infraHero}
+                onChange={(e) => {
+                  const next = e.target.value as InfraHeroMode
+                  setInfraHero(next)
+                  writeUrlParam('infraHero', next, 'dag')
+                }}
+              >
+                <option value="dag">SPOF DAG</option>
+                <option value="chips">Chips (Q2 Panel)</option>
+                <option value="shocks">Shocks [E5]</option>
+              </select>
               {infraHero === 'dag' && (
                 <button
                   type="button"
-                  className={`btn btn-xs font-mono-tabular ${hbm4 ? 'btn-error' : 'btn-outline border-base-content/25'}`}
+                  className={`btn btn-xs font-mono-tabular shrink-0 whitespace-nowrap ${hbm4 ? 'btn-error' : 'btn-outline border-base-content/25'}`}
                   onClick={() => {
                     const next = !hbm4
                     setHbm4(next)
                     writeUrlParam('hbm4', next ? '1' : '0', '0')
                   }}
                 >
-                  HBM4 {hbm4 ? 'ON (25 edges)' : 'OFF (24 edges)'}
+                  HBM4 {hbm4 ? 'ON' : 'OFF'}
                 </button>
               )}
             </>
           )}
 
           {section === 'capital' && (
-            <div className="join">
-              {(
-                [
-                  ['leverage', '4-Tier Debt'],
-                  ['circular', 'Circular Graph'],
-                  ['bubbles', 'CAPE & Bubbles']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`join-item btn btn-xs font-mono-tabular ${capHero === key ? 'btn-warning' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setCapHero(key)
-                    writeUrlParam('capHero', key, 'leverage')
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="Select capital chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={capHero}
+              onChange={(e) => {
+                const next = e.target.value as CapHeroMode
+                setCapHero(next)
+                writeUrlParam('capHero', next, 'leverage')
+              }}
+            >
+              <option value="leverage">4-Tier Debt</option>
+              <option value="circular">Circular Graph</option>
+              <option value="bubbles">CAPE & Bubbles</option>
+            </select>
           )}
 
           {section === 'geopolitics' && (
-            <div className="join">
-              {(
-                [
-                  ['collision', '26-Entity Matrix'],
-                  ['china', 'China Stack'],
-                  ['waves', 'Waves 0–6']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`join-item btn btn-xs font-mono-tabular ${geoHero === key ? 'btn-secondary' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setGeoHero(key)
-                    writeUrlParam('geoHero', key, 'collision')
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="Select geopolitics chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={geoHero}
+              onChange={(e) => {
+                const next = e.target.value as GeoHeroMode
+                setGeoHero(next)
+                writeUrlParam('geoHero', next, 'collision')
+              }}
+            >
+              <option value="collision">26-Entity Matrix</option>
+              <option value="china">China Stack</option>
+              <option value="waves">Waves 0–6</option>
+            </select>
           )}
         </div>
       </div>
 
       <HudChart
         option={option}
-        heightPx={400}
+        heightPx={500}
         title={title}
         subtitle={subtitle}
         sourceBadge={sourceBadge}

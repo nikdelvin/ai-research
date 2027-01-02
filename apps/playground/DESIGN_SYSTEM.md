@@ -10,7 +10,8 @@
 - **Interactive Islands**: **`@astrojs/react` (`React 19`)**, strictly scoped (`client:load` for hero charts / top HUD controls; `client:visible` for below-the-fold charts, data tables, and simulators).
 - **Styling**: **`@tailwindcss/vite` (Tailwind CSS v4)** + **daisyUI v5** configured with custom theme `obsidian-hud` (`default: true; prefersdark: true; color-scheme: dark;`).
 - **Visualization Engine**: **Apache ECharts (`echarts`)** wrapped behind one shared `HudChart` React component with our registered `obsidian-hud` theme, `ResizeObserver`, zoom/pan, and PNG/CSV export.
-- **Typography**: **`Outfit`** (`200/400/600/800`, display headings & uppercase HUD labels) + **`JetBrains Mono`** (`font-variant-numeric: tabular-nums` on every KPI, axis tick, table cell, p-value, Brier score, and timestamp). Bundle locally via `@fontsource/outfit` + `@fontsource/jetbrains-mono` (or self-hosted `public/fonts/*.woff2`) so builds succeed offline.
+- **Typography**: Single font family — **`Outfit`** (variable weights `100 900`, self-hosted offline `public/fonts/outfit/{latin,latin-ext}.woff2` via `withBase(...)` inline `@font-face` in `HudLayout.astro`) across 100% of DOM elements (`body`, `code`, `pre`, `kbd`, buttons, inputs, tables, and `.font-mono-tabular` with `font-variant-numeric: tabular-nums`) and every Apache ECharts canvas. Zero monospace fonts (`JetBrains Mono` removed completely). Cyrillic glyphs on `/ru/guide` gracefully inherit OS geometric sans.
+- **Zero Roundness (`0px`)**: Strictly sharp `0px` corners everywhere (`--radius-selector/field/box: 0rem` + hard `border-radius: 0 !important` overrides on controls including `status`, `toggle`, `checkbox`, `radio`, `range` track/thumb, `badge`, `btn`, `input`, `kbd`, `tab`, `modal-box`, `alert`, `collapse`, `dropdown-content`, `progress`, SVG `rx="0"`, favicon, and all ECharts primitives/markers).
 
 ### 1.1 Sibling Design Reference (`../portfolio` — Read-Only Starting Point)
 
@@ -77,62 +78,59 @@ One Executive Overview (`/`) plus **15 dedicated static Astro routes**, each own
   default: true;
   prefersdark: true;
   color-scheme: dark;
-  --color-base-100: #09090b;
-  --color-base-200: #111114;
-  --color-base-300: #16161b;
+  --color-base-100: #0a0a0a;
+  --color-base-200: #121212;
+  --color-base-300: #1a1a1a;
   --color-base-content: #f4f4f5;
-  --color-primary: #22d3ee;
-  --color-primary-content: #041014;
-  --color-secondary: #a78bfa;
-  --color-secondary-content: #0e0a1a;
-  --color-accent: #34d399;
-  --color-accent-content: #04130d;
-  --color-info: #38bdf8;
-  --color-success: #34d399;
+  --color-primary: #ffffff;
+  --color-primary-content: #0a0a0a;
+  --color-secondary: #d4d4d8;
+  --color-secondary-content: #0a0a0a;
+  --color-accent: #e4e4e7;
+  --color-accent-content: #0a0a0a;
+  --color-neutral: #181818;
+  --color-neutral-content: #e4e4e7;
+  --color-info: #ffffff;
+  --color-info-content: #0a0a0a;
+  --color-success: #4ade80;
   --color-warning: #fbbf24;
   --color-error: #fb7185;
+  --radius-selector: 0rem;
+  --radius-field: 0rem;
+  --radius-box: 0rem;
 }
 
 :root {
-  --bg-void: #09090b;
-  --bg-panel: #111114;
-  --bg-elevated: #16161b;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(255, 255, 255, 0.18);
+  --bg-void: #0a0a0a;
+  --bg-panel: #121212;
+  --bg-elevated: #1a1a1a;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --border-active: rgba(255, 255, 255, 0.26);
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  --hud-cyan: #22d3ee;
-  --hud-crimson: #fb7185;
-  --hud-emerald: #34d399;
-  --hud-amber: #fbbf24;
-  --hud-violet: #a78bfa;
-  --hud-slate: #94a3b8;
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 ```
 
 ### 4.2 Signature Micro-Geometry CSS Primitives
 
 ```css
-.font-display { font-family: var(--font-display); }
+.font-display { font-family: var(--font-display); font-optical-sizing: auto; }
 .font-mono-tabular {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
   font-variant-numeric: tabular-nums;
 }
 
-/* 1px gradient-fade corner brackets for KPI cards, primary chart frames & date badges */
-.border-fade-tl { border-width: 1px; border-style: solid; border-image: linear-gradient(to bottom right, rgba(255,255,255,0.65) 0%, transparent 55%) 1; }
-.border-fade-tr { border-width: 1px; border-style: solid; border-image: linear-gradient(to bottom left,  rgba(255,255,255,0.65) 0%, transparent 55%) 1; }
-.border-fade-bl { border-width: 1px; border-style: solid; border-image: linear-gradient(to top right,    rgba(255,255,255,0.65) 0%, transparent 55%) 1; }
-.border-fade-br { border-width: 1px; border-style: solid; border-image: linear-gradient(to top left,     rgba(255,255,255,0.65) 0%, transparent 55%) 1; }
+/* 1px pure #fff gradient-fade corner brackets matching ../portfolio */
+.border-fade-tl { border-width: 1px; border-style: solid; border-image: linear-gradient(to bottom right, #fff 0%, transparent 50%, transparent 100%) 1; }
+.border-fade-tr { border-width: 1px; border-style: solid; border-image: linear-gradient(to bottom left,  #fff 0%, transparent 50%, transparent 100%) 1; }
+.border-fade-bl { border-width: 1px; border-style: solid; border-image: linear-gradient(to top right,    #fff 0%, transparent 50%, transparent 100%) 1; }
+.border-fade-br { border-width: 1px; border-style: solid; border-image: linear-gradient(to top left,     #fff 0%, transparent 50%, transparent 100%) 1; }
 
-/* Luminous center-fade bottom hairline on active nav items, tabs & HUD links */
-@keyframes floatUnderline {
-  0%, 100% { transform: translateX(-5%); }
-  50% { transform: translateX(5%); }
-}
+/* Luminous pure #fff center-fade bottom hairline + glassy white hover sweep */
 .floating-underline { position: relative; }
 .floating-underline::after {
   content: "";
@@ -141,31 +139,46 @@ One Executive Overview (`/`) plus **15 dedicated static Astro routes**, each own
   left: 5%;
   width: 90%;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, var(--hud-cyan) 50%, transparent 100%);
-  animation: floatUnderline 3.5s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent 0%, #fff 50%, transparent 100%);
+  animation: floatUnderline 3s ease-in-out infinite;
+}
+.floating-underline:hover::after {
+  opacity: 0.1;
+  height: calc(100% + 2px);
+  width: 100%;
+  left: 0;
 }
 
-/* Subtle 3% static diagonal hairline grid backdrop */
-.hud-scan-grid {
-  background-image:
-    repeating-linear-gradient(45deg, transparent 0, transparent 14px, rgba(255,255,255,0.03) 14px, rgba(255,255,255,0.03) 15px),
-    repeating-linear-gradient(315deg, transparent 0, transparent 14px, rgba(255,255,255,0.02) 14px, rgba(255,255,255,0.02) 15px);
-}
+/* Portfolio pulsing diagonal white hatch backdrop (.lines-1 / .lines-2, peak 0.04, paused under prefers-reduced-motion) */
+/* Crisp 6px 0px monochrome scrollbars (scrollbar-width: thin + ::-webkit-scrollbar) */
 
 /* Vertical timeline spine */
 .time-line {
-  background: linear-gradient(to top, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+  background: linear-gradient(to top, transparent 0%, #fff 50%, transparent 100%);
 }
 
-/* Chromatic micro-offset — RESTRICTED strictly to hero titles, ring tags & anomaly badges */
+/* Chromatic micro-offset — exact portfolio formula, RESTRICTED strictly to hero titles, ring tags & anomaly badges */
 .hud-chroma {
   text-shadow:
-    0.5px 0.5px 0 rgba(255, 0, 68, 0.55),
-    -0.5px -0.5px 0 rgba(0, 255, 255, 0.55);
+    0.5px 0.5px 0 rgba(255, 0, 0, 0.75),
+    -0.5px -0.5px 0 rgba(0, 255, 255, 0.75);
+}
+
+/* Rotated square diamond chevron (../portfolio ListItem motif) */
+.hud-diamond {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  transform: rotate(135deg);
+  border-width: 1px;
+  border-style: solid;
+  border-image: linear-gradient(to bottom right, #fff 0%, transparent 50%, transparent 100%) 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .floating-underline::after { animation: none; }
+  .lines-1 { animation: none; opacity: 0.025; }
+  .lines-2 { animation: none; opacity: 0; }
 }
 ```
 
@@ -177,20 +190,20 @@ One Executive Overview (`/`) plus **15 dedicated static Astro routes**, each own
 
 - **`src/lib/echarts-theme.ts`**: Registers `echarts.registerTheme('obsidian-hud', ...)` with:
   - `backgroundColor: 'transparent'`
-  - Palette: `['#22d3ee', '#fb7185', '#34d399', '#fbbf24', '#a78bfa', '#94a3b8']`
-  - Axis & splitline hairlines: `rgba(255,255,255,0.08)`, axis labels in `JetBrains Mono` `#a1a1aa`
-  - Tooltip: `backgroundColor: 'rgba(9,9,11,0.92)'`, `borderColor: 'rgba(255,255,255,0.14)'`, `textStyle: { color: '#f4f4f5', fontFamily: 'JetBrains Mono' }`
+  - Controlled scientific data palette: `['#22d3ee', '#fb7185', '#4ade80', '#fbbf24', '#a78bfa', '#94a3b8']`
+  - Axis & splitline hairlines: `rgba(255,255,255,0.1)`, ALL text/axis/legend/tooltip labels in `HUD_FONT_FAMILY` (`"Outfit", ui-sans-serif, system-ui, sans-serif`)
+  - Sharp `0px` geometry globally: `tooltip.borderRadius: 0`, `tooltip.backgroundColor: 'rgba(10,10,10,0.96)'`, `tooltip.borderColor: 'rgba(255,255,255,0.22)'`, `legend.icon: 'rect'`, `legend.pageIconColor: '#ffffff'`, `bar`/`treemap`/`sankey`/`dataZoom` `borderRadius: 0`, and `line`/`scatter`/`effectScatter`/`graph`/`tree`/`radar` `symbol: 'rect'` (or explicit `'diamond'`/`'triangle'`, zero circles)
 - **`src/components/HudChart.tsx`**:
   - Props: `option`, `heightPx` (default `380`, fixed `min-height` for zero CLS), `title`, `subtitle`, `csvRows`, `ariaLabel`, `sourceBadge`.
-  - Uses `ResizeObserver` for responsive canvas reflow, disposes ECharts cleanly in `useEffect` cleanup (`chart.dispose()`), wraps render in an ErrorBoundary, and exposes one-click **PNG** (`getDataURL({ pixelRatio: 2, backgroundColor: '#09090b' })`) + optional **CSV** export buttons in the top-right card header.
+  - Uses `ResizeObserver` for responsive canvas reflow, refreshes canvas on `document.fonts.ready` so `Outfit` paints reliably inside `<canvas>`, disposes ECharts cleanly in `useEffect` cleanup (`chart.dispose()`), wraps render in an ErrorBoundary, and exposes one-click **PNG** (`getDataURL({ pixelRatio: 2, backgroundColor: '#0a0a0a' })`) + optional **CSV** export buttons in the top-right card header.
 
 ---
 
 ## 6. Navigation Chrome & Mandatory 5-Band Lens Anatomy
 
 ### 6.1 Persistent Shell Chrome
-- **Collapsible Left Ring-Grouped HUD Rail** (`transition:persist`, slide-over drawer below `lg`): Overview (`/`) → Ring `1A` (`01–04`) → Ring `1B` (`05`) → Rings `2 & 3A` (`06`) → Ring `4` (`07`) → Ring `2B` (`08`) → Ring `3B` (`09`) → Ring `3C` (`10`) → Ring `3D` (`11`) → Ring `2C` (`12`) → Ring `2D` (`13`) → Ring `X` (`14`) → Ring `M` (`15`).
-- **Slim Top Telemetry Bar** (`transition:persist`): Live corpus badge (`87,105 rows · 13 Papers · 15 Lenses`), active ring indicator, mobile drawer trigger, and **`Cmd+K` Quick-Jump Palette** searching all `15` lenses, headline findings, and compact source index (`<= 250 KB`).
+- **Unified `56px` (`h-14`) Top Seam & 4-Section Primary Navigation (`HudTopbar.astro`, `transition:persist`)**: Identical `56px` height across both `HudTopbar` and `HudSidebar`'s brand bar (`0px` seam mismatch). Left cluster houses the mobile drawer trigger, desktop rail collapse/expand toggle (`hud-rail-collapsed` in `localStorage`, triggers `resize` for ECharts reflow), and compact active route context indicator. Center cluster hosts the 4 primary sections (**Overview · Guide · Lenses 15 · Papers 13**). Right cluster hosts the adaptive corpus count, adaptive locale switcher (`EN | RU` pills at `<= 3` locales, dropdown at `4+`), and **`Cmd+K` Quick-Jump Palette** (`shrink-0` badges, truncated paths). Reading routes (`/guide`, `/ru/guide`, future `/papers/*`) activate a **`2px` reading-progress hairline** (`#hud-reading-progress`) along the bottom edge of `HudTopbar`.
+- **Contextual Collapsible Left Rail (`HudSidebar.astro`, `w-68`, `transition:persist`, slide-over drawer below `lg`)**: Houses quick-links (`Overview` · `Guide`), a **`Lenses (15) | Papers (13)`** daisyUI `tabs` switcher, and 3 compact thematic lens groups (`Core · R1–R4`, `Minds & Systems · R2B–3D`, `Software & Meta · R2C–M`) so all 15 lenses fit above the fold at `1280×800`. The `Papers (13)` tab reads `src/config/papers.ts` (`PAPERS` — showing clean Ring labels and linking unpublished papers to their live lenses until flipped to `live`), plus an `AI Exports` (`llms.txt · llms-full.txt · .md`) footer preview.
 - **Prev/Next Lens HUD Footer** at the bottom of every lens page.
 
 ### 6.2 Mandatory 5-Band Scientific Report Anatomy (`P12.02–P12.16`)
@@ -202,7 +215,7 @@ One Executive Overview (`/`) plus **15 dedicated static Astro routes**, each own
 
 ### 6.3 Lens 15 (`/lens/15-methodology`) — Complete 7-Pillar Research Operations Telemetry Contract
 
-Lens 15 MUST function as the full **Research Operations & Corpus Telemetry Observatory** covering **7 zero-PII aggregate pillars** — not just active-time accounting. Every pillar MUST be snapshotted during `P12.16` (`freeze_tag: "phase12_initial"`) and refreshed in `P13.28` (`freeze_tag: "phase13_pre_squash_final"`) into tracked zero-PII aggregates under `data/methodology/` (and projected into the `<= 250 KB` build-time JSON slice for `/lens/15-methodology`), so public clean-room clones render identical Lens 15 metrics with zero runtime dependency on `.cache/`, local brain logs, or pre-squash Git history.
+Lens 15 MUST function as the full **Research Operations & Corpus Telemetry Observatory** covering **7 zero-PII aggregate pillars** — not just active-time accounting. Every pillar MUST be snapshotted during `P12.16` (`freeze_tag: "phase12_initial"`) and refreshed in `P13.31` (`freeze_tag: "phase13_pre_squash_final"`) into tracked zero-PII aggregates under `data/methodology/` (and projected into the `<= 250 KB` build-time JSON slice for `/lens/15-methodology`), so public clean-room clones render identical Lens 15 metrics with zero runtime dependency on `.cache/`, local brain logs, or pre-squash Git history.
 
 | # | Telemetry Pillar | Primary Sources Aggregated (Read-Only at Extraction Time) | Mandatory Metrics & Charts | Verified Baseline (`2026-12-31`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -252,9 +265,19 @@ Every visible string across `/` and `/lens/01-progress` … `/lens/15-methodolog
 - **❌ Verbose (Rejected)**: *"In this section, we explore how unit economics evolved over recent years. It is important to note that costs experienced a dramatic decline, which can be clearly seen in the chart below when comparing the baseline cohort to newer systems."*
 - **✅ Telemetry (Required)**: *"Median unit cost fell `−Y%` (`$A → $B`, `95% CI [L, U]`, `n=N`, `T1–T2`) · constant-quality parity · `v_example_view`."*
 
-### 7.5 Scoped Exception: `/guide` Executive Synthesis Route
+### 7.5 Scoped Exception: `/guide` & `/ru/guide` Executive Synthesis Routes
 
-`§7.1–§7.4` remain strictly binding for `/` and all `15` `/lens/*` routes. The standalone `/guide` route (**Executive Guide & Research Synthesis**, pinned below Overview in `HudSidebar` and outside `LENSES.length === 15`) is the sole scoped exception permitted to use a hybrid Obsidian Telemetry HUD + long-form plain-English editorial format:
+`§7.1–§7.4` remain strictly binding for `/` and all `15` `/lens/*` routes. The standalone bilingual routes `/guide` and `/ru/guide` (**Executive Guide & Research Synthesis**, single `Executive Guide` entry below Overview in `HudSidebar` and outside `LENSES.length === 15`) are the sole scoped exception permitted to use a hybrid Obsidian Telemetry HUD + long-form plain-English editorial format:
 
-- **Editorial ergonomics**: Comfortable prose layout (full article-column width aligned with cards and charts), sticky right-rail Table of Contents (`IntersectionObserver` scrollspy + reading progress bar + `Flagship` badges on Chapters `03` and `08`), collapsible mobile TOC, myth-vs-reality contrast cards, KPI callout strips, `5` cross-ring ECharts visuals, collapsible counter-evidence boxes, and concise inline Lens/Source proof chips.
-- **Unchanged hard invariants**: All non-editorial contracts remain binding on `/guide` — `HudLayout` / `obsidian-hud` palette / `ClientRouter`, `LENSES.length === 15` and `searchIndex.totalLenses === 15`, build-time canonical data builder (`src/data/builders/guide.ts` → `<= 250 KB` JSON slice), zero external CDNs/PII/local paths, `withBase()`, `data-astro-prefetch` on every internal link, zero `.hud-chroma` on body prose, anti-pooling (`pooledArchetypeScore: null`, `pooledInverseMoravecScore: null`), Goldwater Rule, anti-pop-neuroscience precision, anti-survivorship balance, and explicit academic / non-investment-advice framing.
+- **Single-UI N-Locale JSON i18n architecture**: `/guide`, `/ru/guide`, and any future `/<lang>/guide` render from **one** route (`src/pages/[...locale]/guide.astro`) combining the language-agnostic `guide.json` slice with typed per-locale packs under `src/i18n/locales/<lang>/{chrome,guide}.json` (zero duplicated pages, zero `isRu` ternaries, zero custom `.guide-prose` CSS). Checked `{{var}}` interpolation and `RichText.astro` safe inline tokens (`**bold**`, `*italic*`, `` `code` ``, `[kbd:...]`, `[src:...]`, `[lens:...]`, `[link:...]`) guarantee zero `set:html` injection and exact citation parity via `bun run playground:i18n:check`. Language switching lives centrally in the persistent `HudTopbar` (adaptive inline pills for `<= 3` locales, native-name dropdown for `4+`), backed by `SUPPORTED_LOCALES` in `src/i18n/locales.ts`, with automatic `<link rel="alternate" hreflang="...">` alternates.
+- **Editorial ergonomics**: Full article-column prose alignment matching cards and charts (no narrow `66ch`/`70ch` caps), full-height sticky right-rail Table of Contents (`h-full` `<aside>` + `sticky top-[4.75rem]`, internally scrollable, deterministic scrollspy + reading progress bar + `Flagship` badges on Chapters `03` and `08`), `2px` topbar reading-progress hairline, sticky mobile chapter bar directly beneath the `56px` topbar, myth-vs-reality contrast cards, KPI callout strips, `5` cross-ring ECharts visuals, collapsible counter-evidence boxes, and concise inline Lens/Source proof chips.
+- **Unchanged hard invariants**: All non-editorial contracts remain binding on `/guide` and `/ru/guide` — `HudLayout` / `obsidian-hud` palette / `ClientRouter`, `LENSES.length === 15` and `searchIndex.totalLenses === 15`, build-time canonical data builder (`src/data/builders/guide.ts` → `<= 250 KB` JSON slice), zero external CDNs/PII/local paths, `withBase()`, `data-astro-prefetch` on every internal link, zero `.hud-chroma` on body prose, anti-pooling (`pooledArchetypeScore: null`, `pooledInverseMoravecScore: null`), Goldwater Rule, anti-pop-neuroscience precision, anti-survivorship balance, and explicit academic / non-investment-advice framing.
+
+### 7.6 Scoped Contract: `/papers` & `/ru/papers` Web Monograph Routes + Bilingual `llms.txt`/`.md` Static Exports
+
+Like `/guide` and `/ru/guide`, the `13` web-native academic monographs (`/papers` index + `/papers/01-epochs-scaling` … `/papers/13-methodology-agentic-science` and `/ru/papers/*`) are scoped exceptions to the telegraphic `§7.1–§7.4` slot budgets so peer-reviewable long-form prose, proofs, and tables render cleanly inside the Obsidian Telemetry HUD:
+
+- **Offline self-hosted KaTeX & print PDF**: Mathematical equations render via build-time **KaTeX** with locally bundled CSS and WOFF2 font assets (`withBase()` subpath safe for both `/` and `/ai-research/`, zero external CDNs). Every paper ships a clean `@media print` stylesheet for browser Print-to-PDF export.
+- **Single-UI N-locale JSON i18n architecture**: `/papers/*`, `/ru/papers/*`, and any future `/<lang>/papers/*` reuse the exact same JSON slices, KaTeX equations, interactive Apache ECharts islands, and zero-ternary `src/features/papers/*` components via single `src/pages/[...locale]/papers/...` routes driven by `src/i18n/locales/<lang>/papers/*.json` (zero duplicated builders or component trees), registered in `SUPPORTED_LOCALES` (`src/i18n/locales.ts`) and validated by `bun run playground:i18n:check`.
+- **Bilingual `llms.txt` & static Markdown exports**: `apps/playground/scripts/build-llms.ts` emits static AI-ready files into `apps/playground/public/` (`/llms.txt`, `/llms-full.txt`, `/ru/llms.txt`, `/ru/llms-full.txt`, `/guide.md`, `/ru/guide.md`, `/lenses/01..15.md`, `/ru/lenses/*.md`, `/papers/*.md`, and `/ru/papers/*.md`) preserving raw `$...$`/`$$...$$` LaTeX, Markdown tables, chart-data summaries, BibTeX, and citations. Every static `.txt`/`.md` file MUST pass zero-PII, zero-email, zero-local-path, and zero-external-CDN checks in `verify-build.ts`.
+- **Unchanged hard invariants**: `LENSES.length === 15`, `searchIndex.totalLenses === 15`, `<= 250 KB/route` client JSON slice budget, `withBase()`, `data-astro-prefetch` on every internal link, zero `.hud-chroma` on body prose, anti-pooling, Goldwater Rule, anti-pop-neuroscience precision, anti-survivorship balance, defensive-only security, and non-investment-advice notices remain strictly binding.

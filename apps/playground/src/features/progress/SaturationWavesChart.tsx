@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { ProgressPayload, ProgressSaturation } from '@data/builders/progress'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useMemo } from 'react'
 import { isoToMs } from './url-state'
@@ -72,7 +73,7 @@ export const SaturationWavesChart = ({ data }: SaturationWavesChartProps) => {
             show: true,
             position: 'middle',
             color,
-            fontFamily: '"JetBrains Mono", monospace',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 9,
             formatter: `med ${em.medianPostLaunchMonths.toFixed(1)}m`
           }
@@ -101,6 +102,7 @@ export const SaturationWavesChart = ({ data }: SaturationWavesChartProps) => {
         name: '2025–2026',
         type: 'scatter',
         symbolSize: 8.5,
+        labelLayout: { hideOverlap: true },
         itemStyle: { color: eraColors['2025-2026'], opacity: 0.9 },
         data: byEra['2025-2026'],
         markLine: {
@@ -120,7 +122,7 @@ export const SaturationWavesChart = ({ data }: SaturationWavesChartProps) => {
     ]
 
     return {
-      grid: { left: 46, right: 16, top: 42, bottom: 28 },
+      grid: { left: 48, right: 16, top: 56, bottom: 28 },
       legend: { top: 2, type: 'scroll', itemWidth: 10, itemHeight: 8 },
       tooltip: {
         trigger: 'item',

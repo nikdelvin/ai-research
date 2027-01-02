@@ -87,8 +87,8 @@ export const TcoBreakevenDeck = ({ data }: TcoBreakevenDeckProps) => {
     const fte = calc.breakdown.effectiveFte
     return {
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      legend: { top: 2, textStyle: { fontSize: 10 } },
-      grid: { left: 56, right: 20, top: 34, bottom: 32 },
+      legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+      grid: { left: 56, right: 20, top: 52, bottom: 32 },
       xAxis: { type: 'category', data: ['Custom Calc', 'Human Wage', 'Proteus AMR', 'FANUC 6-Axis'] },
       yAxis: { type: 'value', name: 'USD / FTE-yr' },
       series: [
@@ -155,14 +155,15 @@ export const TcoBreakevenDeck = ({ data }: TcoBreakevenDeckProps) => {
           return `${item.name ?? ''}<br/>Cog: ${v[0]} · Phys: ${v[1]}<br/>Emp: ${v[2]}k · Moravec: ${v[3]}`
         }
       },
-      legend: { top: 2, textStyle: { fontSize: 10 } },
-      grid: { left: 48, right: 20, top: 34, bottom: 38 },
+      legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+      grid: { left: 50, right: 20, top: 52, bottom: 40 },
       xAxis: { type: 'value', name: 'Cognitive Exposure', min: 0, max: 0.9, nameLocation: 'middle', nameGap: 24 },
       yAxis: { type: 'value', name: 'Physical Repetitive', min: 0, max: 0.7 },
       series: [
         {
           name: 'Dual-Exposed (3 SOC, 6.79M)',
           type: 'scatter',
+          labelLayout: { hideOverlap: true },
           itemStyle: { color: '#fb7185' },
           symbolSize: (v: number[]) => Math.max(10, Math.min(28, Math.sqrt((v[2] ?? 100) / 15))),
           data: dualPts.map(toPt)

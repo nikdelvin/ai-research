@@ -1,14 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import {
-  GUIDE_CHAPTERS,
-  GUIDE_CHAPTERS_RU,
-  GUIDE_ENTRY,
-  GUIDE_RU_ENTRY,
-  LENSES,
-  RING_GROUPS,
-  type RingGroupId
-} from '../../config/lenses.ts'
+import { LENSES, RING_GROUPS, type RingGroupId } from '../../config/lenses.ts'
+import { getGuideMessages } from '../../i18n/load.ts'
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '../../i18n/locales.ts'
+import { isRouteLocalized, localizeHref } from '../../i18n/runtime.ts'
 import {
   DATA_DIR,
   DIST_VIEWS_DIR,
@@ -233,7 +228,7 @@ export interface OverviewPayload {
   readonly lensCards: readonly OverviewLensCard[]
 }
 
-export type SearchItemKind = 'guide' | 'guide-ru' | 'lens' | 'finding' | 'source'
+export type SearchItemKind = 'guide' | 'lens' | 'finding' | 'source'
 
 export interface SearchIndexItem {
   readonly kind: SearchItemKind
@@ -251,7 +246,6 @@ export interface SearchIndexPayload {
   readonly totalFindings: number
   readonly totalLenses: number
   readonly totalGuideEntries: number
-  readonly totalGuideRuEntries: number
   readonly items: readonly SearchIndexItem[]
 }
 
@@ -468,43 +462,33 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
   const findings = readViewJson<RawFindingRow[]>('v_synthesis_findings.json', viewsDir)
   const sources = readDataJsonl<RawSourceRow>('observations/sources.jsonl', dataDir)
 
-  const guideItems: SearchIndexItem[] = [
-    {
-      kind: 'guide',
-      id: 'guide-overview',
-      title: GUIDE_ENTRY.title,
-      meta: `${GUIDE_ENTRY.ringLabel} · 9 chapters · plain-English synthesis`,
-      href: GUIDE_ENTRY.href,
-      status: 'live'
-    },
-    ...GUIDE_CHAPTERS.map((ch) => ({
-      kind: 'guide' as const,
-      id: ch.id,
-      title: `Ch. ${ch.num} · ${ch.title}`,
-      meta: `${ch.isFlagship ? 'Flagship chapter · ' : ''}Executive Guide · Lenses ${ch.lensSlugs.map((s) => s.slice(0, 2)).join(', ')}`,
-      href: ch.href,
-      status: 'live' as const
-    }))
-  ]
-
-  const guideRuItems: SearchIndexItem[] = [
-    {
-      kind: 'guide-ru',
-      id: 'guide-ru-overview',
-      title: `${GUIDE_RU_ENTRY.title} (Русская версия)`,
-      meta: `${GUIDE_RU_ENTRY.ringLabel} · ${GUIDE_RU_ENTRY.paper} · гид резюме пузырь стратегия russian ru`,
-      href: GUIDE_RU_ENTRY.href,
-      status: 'live'
-    },
-    ...GUIDE_CHAPTERS_RU.map((ch) => ({
-      kind: 'guide-ru' as const,
-      id: `guide-ru-${ch.id}`,
-      title: `Гл. ${ch.number} · ${ch.title}`,
-      meta: `Линзы ${ch.lenses.join(', ')}${ch.flagship ? ' · Главное' : ''} · ${ch.keywords}`,
-      href: `${GUIDE_RU_ENTRY.href}#${ch.id}`,
-      status: 'live' as const
-    }))
-  ]
+  const guideItems: SearchIndexItem[] = SUPPORTED_LOCALES.filter((loc) => isRouteLocalized('/guide', loc.code)).flatMap(
+    (loc) => {
+      const msg = getGuideMessages(loc.code)
+      const isDefault = loc.code === DEFAULT_LOCALE
+      const baseHref = localizeHref('/guide', loc.code)
+      const localeTag = isDefault ? '' : ` (${loc.label})`
+      const idPrefix = isDefault ? '' : `guide-${loc.code}-`
+      return [
+        {
+          kind: 'guide' as const,
+          id: isDefault ? 'guide-overview' : `guide-${loc.code}-overview`,
+          title: `${msg.meta.entryTitle}${localeTag}`,
+          meta: msg.meta.searchMetaOverview,
+          href: baseHref,
+          status: 'live' as const
+        },
+        ...msg.meta.tocEntries.map((ch) => ({
+          kind: 'guide' as const,
+          id: `${idPrefix}${ch.id}`,
+          title: `${msg.meta.searchChapterPrefix} ${ch.num} · ${ch.title}${localeTag}`,
+          meta: `${ch.isFlagship ? msg.meta.searchFlagshipTag : ''}${msg.meta.searchLensesPrefix} ${ch.lensSlugs.map((s) => s.slice(0, 2)).join(', ')}${ch.keywords ? ` · ${ch.keywords}` : ''}`,
+          href: `${baseHref}#${ch.id}`,
+          status: 'live' as const
+        }))
+      ]
+    }
+  )
 
   const lensItems: SearchIndexItem[] = LENSES.map((lens) => ({
     kind: 'lens',
@@ -552,7 +536,6 @@ export const buildSearchIndexData = (paths: BuilderPaths = {}): SearchIndexPaylo
     totalFindings: findingItems.length,
     totalLenses: lensItems.length,
     totalGuideEntries: guideItems.length,
-    totalGuideRuEntries: guideRuItems.length,
-    items: [...guideItems, ...guideRuItems, ...lensItems, ...findingItems, ...sourceItems]
+    items: [...guideItems, ...lensItems, ...findingItems, ...sourceItems]
   }
 }

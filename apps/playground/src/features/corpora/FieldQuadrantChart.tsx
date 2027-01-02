@@ -139,7 +139,7 @@ export const FieldQuadrantChart = ({ data }: FieldQuadrantChartProps) => {
           ].join('<br/>')
         }
       },
-      grid: { left: 48, right: 20, top: 44, bottom: 38 },
+      grid: { left: 50, right: 20, top: 56, bottom: 38 },
       xAxis: isLogX
         ? {
             type: 'log',

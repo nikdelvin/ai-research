@@ -28,6 +28,8 @@ import {
   buildShiftsCsvRows,
   canonicalPairKey,
   computeBrandesBetweenness,
+  computeCircularNodePositions,
+  computeForceNodePositions,
   filterCounterfactualCases,
   filterEdges,
   filterFigures,
@@ -279,5 +281,55 @@ describe('apps/playground P12.10 Lens 9 (/lens/09-people)', () => {
     } finally {
       rmSync(tmpDir, { recursive: true, force: true })
     }
+  })
+
+  test('computeForceNodePositions and computeCircularNodePositions are deterministic, bounded [-300,300], and non-coincident', () => {
+    const figures = unpackFigures(cachedData.figures, cachedData.dicts)
+    const edges = unpackEdges(cachedData.edges, cachedData.dicts)
+    const cohorts = cachedData.dicts.cohorts
+    const ordered = figures
+      .slice()
+      .sort(
+        (a, b) => a.primaryCohort.localeCompare(b.primaryCohort) || b.betweennessCentrality - a.betweennessCentrality
+      )
+
+    const forceA = computeForceNodePositions(ordered, edges, cohorts)
+    const forceB = computeForceNodePositions(ordered, edges, cohorts)
+    const circA = computeCircularNodePositions(ordered, 300)
+    const circB = computeCircularNodePositions(ordered, 300)
+
+    expect(forceA.size).toBe(59)
+    expect(circA.size).toBe(59)
+
+    const checkLayout = (
+      layoutA: ReadonlyMap<string, { readonly x: number; readonly y: number }>,
+      layoutB: ReadonlyMap<string, { readonly x: number; readonly y: number }>
+    ): void => {
+      const pts: { x: number; y: number }[] = []
+      for (const f of ordered) {
+        const a = layoutA.get(f.id)
+        const b = layoutB.get(f.id)
+        expect(a).toBeDefined()
+        expect(a).toEqual(b)
+        const x = a?.x ?? Number.NaN
+        const y = a?.y ?? Number.NaN
+        expect(Number.isFinite(x)).toBe(true)
+        expect(Number.isFinite(y)).toBe(true)
+        expect(Math.abs(x)).toBeLessThanOrEqual(300.1)
+        expect(Math.abs(y)).toBeLessThanOrEqual(300.1)
+        pts.push({ x, y })
+      }
+      let minDist = Number.POSITIVE_INFINITY
+      for (let i = 0; i < pts.length; i += 1) {
+        for (let j = i + 1; j < pts.length; j += 1) {
+          const d = Math.hypot((pts[i]?.x ?? 0) - (pts[j]?.x ?? 0), (pts[i]?.y ?? 0) - (pts[j]?.y ?? 0))
+          if (d < minDist) minDist = d
+        }
+      }
+      expect(minDist).toBeGreaterThan(1)
+    }
+
+    checkLayout(forceA, forceB)
+    checkLayout(circA, circB)
   })
 })

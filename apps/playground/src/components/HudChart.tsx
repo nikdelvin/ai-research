@@ -52,6 +52,16 @@ const HudChartCanvas = ({
     chartRef.current = chart
     chart.setOption(optionRef.current, { notMerge: true })
 
+    const fontsApi = typeof document !== 'undefined' ? document.fonts : undefined
+    if (fontsApi?.ready) {
+      void fontsApi.ready.then(() => {
+        if (!chart.isDisposed()) {
+          chart.getZr().refresh()
+          chart.resize()
+        }
+      })
+    }
+
     const handleClick = (params: ECElementEvent): void => {
       onClickRef.current?.(params)
     }
@@ -96,7 +106,7 @@ const HudChartCanvas = ({
   const handleExportPng = (): void => {
     const chart = chartRef.current
     if (!chart || chart.isDisposed()) return
-    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#09090b' })
+    const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: '#0a0a0a' })
     triggerDataUrlDownload(`${slugify(title)}.png`, url)
   }
 
@@ -109,7 +119,7 @@ const HudChartCanvas = ({
 
   return (
     <section
-      className={`relative flex flex-col border border-base-content/10 bg-base-200/75 p-4 ${className}`}
+      className={`relative flex h-full flex-col border border-base-content/10 bg-base-200/85 p-4 ${className}`}
       aria-label={ariaLabel}
     >
       <div className="border-fade-tl pointer-events-none absolute top-0 left-0 h-4 w-4" aria-hidden="true" />
@@ -117,19 +127,28 @@ const HudChartCanvas = ({
       <div className="border-fade-bl pointer-events-none absolute bottom-0 left-0 h-4 w-4" aria-hidden="true" />
       <div className="border-fade-br pointer-events-none absolute right-0 bottom-0 h-4 w-4" aria-hidden="true" />
 
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-sm font-semibold tracking-wide text-base-content">{title}</h3>
+      <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex min-w-0 items-center gap-2">
+            <h3
+              className="font-display min-w-0 truncate text-sm font-semibold tracking-wide text-base-content"
+              title={title}
+            >
+              {title}
+            </h3>
             {sourceBadge && (
-              <span className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/65">
+              <span className="badge badge-outline badge-xs font-mono-tabular shrink-0 border-base-content/20 text-base-content/65">
                 {sourceBadge}
               </span>
             )}
           </div>
-          {subtitle && <p className="font-mono-tabular mt-0.5 text-[11px] text-base-content/60">{subtitle}</p>}
+          {subtitle && (
+            <p className="font-mono-tabular mt-0.5 truncate text-[11px] text-base-content/60" title={subtitle}>
+              {subtitle}
+            </p>
+          )}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             className="btn btn-ghost btn-xs font-mono-tabular border border-base-content/15 text-[10px] uppercase"
@@ -153,7 +172,7 @@ const HudChartCanvas = ({
 
       <div
         ref={containerRef}
-        className="w-full"
+        className="mt-auto w-full"
         style={{ height: `${heightPx}px`, minHeight: `${heightPx}px` }}
         role="img"
         aria-label={ariaLabel}

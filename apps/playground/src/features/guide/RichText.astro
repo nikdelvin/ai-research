@@ -1,0 +1,48 @@
+---
+import type { GuidePayload } from '@data/builders/guide'
+import { interpolate, parseInlineTokens } from '@i18n/runtime'
+import { withBase } from '@lib/base-path'
+import GuideProofChip from './GuideProofChip.astro'
+
+interface Props {
+  text: string
+  vars: Readonly<Record<string, string>>
+  sources: GuidePayload['sources']
+}
+
+const { text, vars, sources } = Astro.props
+const tokens = parseInlineTokens(interpolate(text, vars))
+
+const srcHref = (sourceId: string): string => `/lens/04-timeline?tab=sources&q=${encodeURIComponent(sourceId)}`
+const srcTitle = (sourceId: string): string => {
+  const ref = sources[sourceId]
+  return ref ? `${ref.title} (${ref.year})` : sourceId
+}
+---
+
+{
+  tokens.map((tok) => {
+    switch (tok.kind) {
+      case 'text':
+        return tok.value
+      case 'strong':
+        return <strong>{tok.value}</strong>
+      case 'em':
+        return <em>{tok.value}</em>
+      case 'code':
+        return <code>{tok.value}</code>
+      case 'kbd':
+        return <kbd class="kbd kbd-xs">{tok.value}</kbd>
+      case 'src':
+        return <GuideProofChip label={tok.label} href={srcHref(tok.sourceId)} title={srcTitle(tok.sourceId)} />
+      case 'lens':
+        return <GuideProofChip label={tok.label} href={tok.href} title={tok.title} />
+      case 'link':
+        return (
+          <a href={withBase(tok.href)} data-astro-prefetch class="text-base-content underline decoration-base-content/40 underline-offset-2 hover:decoration-base-content">
+            {tok.label}
+          </a>
+        )
+    }
+  })
+}

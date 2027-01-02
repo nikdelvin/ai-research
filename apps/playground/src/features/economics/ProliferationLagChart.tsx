@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { EconomicsPayload } from '@data/builders/economics'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import { LAG_VIEWS, type LagViewMode, readUrlParam, writeUrlParam } from './url-state'
@@ -53,7 +54,7 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
         yAxis: {
           type: 'value',
           name: 'Months from Closed',
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' }
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY }
         },
         series: [
           {
@@ -71,7 +72,7 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
           {
             name: 'Total · Prosumer 128GB (≤125B)',
             type: 'line',
-            symbol: 'circle',
+            symbol: 'rect',
             symbolSize: 6,
             lineStyle: { color: '#a78bfa', width: 2 },
             itemStyle: { color: '#a78bfa' },
@@ -100,20 +101,20 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
         yAxis: {
           type: 'value',
           name: 'Open − Closed (ECI pts)',
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' }
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY }
         },
         series: [
           {
             name: 'Open-Any − Closed',
             type: 'line',
-            symbol: 'circle',
+            symbol: 'rect',
             symbolSize: 6,
             lineStyle: { color: '#22d3ee', width: 2.2 },
             itemStyle: { color: '#22d3ee' },
             data: quarterlyGaps.map((q) => q.gapAnyEci),
             markPoint: {
               symbolSize: 38,
-              label: { fontSize: 9, fontFamily: 'JetBrains Mono', color: '#09090b' },
+              label: { fontSize: 9, fontFamily: HUD_FONT_FAMILY, color: '#0a0a0a' },
               data: [
                 { name: '2025-Q3 trough', coord: ['2025-Q3', -5.56], value: '-5.6', itemStyle: { color: '#34d399' } },
                 { name: '2026-Q4 gap', coord: ['2026-Q4', -16.17], value: '-16.2', itemStyle: { color: '#fb7185' } }
@@ -148,14 +149,14 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
         {
           type: 'value',
           name: 'Flagship Repos',
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' }
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY }
         },
         {
           type: 'value',
           name: 'OSI %',
           min: 0,
           max: 100,
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' },
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY },
           axisLabel: { formatter: (v: number) => `${v}%` },
           splitLine: { show: false }
         }
@@ -179,7 +180,7 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
           name: 'OSI Share (%)',
           type: 'line',
           yAxisIndex: 1,
-          symbol: 'circle',
+          symbol: 'rect',
           symbolSize: 6,
           lineStyle: { color: '#22d3ee', width: 2.2 },
           itemStyle: { color: '#22d3ee' },
@@ -239,8 +240,12 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-1.5">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Proliferation view">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Proliferation view"
+        >
           {(
             [
               ['stages', `3-Stage Lag (${thresholds.length})`],
@@ -254,16 +259,12 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
               role="tab"
               aria-selected={lagView === key}
               onClick={() => updateView(key)}
-              className={`tab font-mono-tabular ${lagView === key ? 'tab-active text-primary' : ''}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${lagView === key ? 'tab-active text-primary' : ''}`}
             >
               {label}
             </button>
           ))}
         </div>
-
-        <span className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/65">
-          Sparse MoEs ≥400B excluded from ≤36B/≤125B VRAM gates
-        </span>
       </div>
 
       <HudChart
@@ -276,6 +277,12 @@ export const ProliferationLagChart = ({ data }: ProliferationLagChartProps) => {
         csvRows={csvRows}
         csvFilename={`proliferation-${lagView}.csv`}
       />
+
+      <div className="flex flex-wrap items-center gap-1.5 px-1">
+        <span className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/65">
+          Sparse MoEs ≥400B excluded from ≤36B/≤125B VRAM gates
+        </span>
+      </div>
     </div>
   )
 }

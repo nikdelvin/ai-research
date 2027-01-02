@@ -1,130 +1,193 @@
 ---
-import { getLensesByRingGroup, GUIDE_ENTRY, GUIDE_RU_ENTRY, OVERVIEW_ENTRY, RING_GROUPS } from '@config/lenses'
+import { GUIDE_ENTRY, LENSES, OVERVIEW_ENTRY, RING_GROUPS, type RingGroupId } from '@config/lenses'
+import { PAPERS, resolvePaperHref } from '@config/papers'
+import type { ChromeMessages } from '@i18n/types'
 import { withBase } from '@lib/base-path'
 
 interface Props {
   totalRowsLabel: string
   lensCount: number
   datasetVersion: string
+  topbarMessages: ChromeMessages['topbar']
 }
 
-const { totalRowsLabel, lensCount, datasetVersion } = Astro.props
+const { totalRowsLabel, lensCount, datasetVersion, topbarMessages } = Astro.props
 const shortVersion = datasetVersion.split('.').slice(0, 2).join('.')
+
+const ringMetaMap = new Map(RING_GROUPS.map((g) => [g.id, g]))
+
+const thematicSections: readonly { readonly id: string; readonly label: string; readonly ringGroups: readonly RingGroupId[] }[] = [
+  { id: 'core', label: 'Core · R1–R4', ringGroups: ['1A', '1B', '2 & 3A', '4'] },
+  { id: 'minds', label: 'Minds & Systems · R2B–3D', ringGroups: ['2B', '3B', '3C', '3D'] },
+  { id: 'software', label: 'Software & Meta · R2C–M', ringGroups: ['2C', '2D', 'X', 'M'] }
+]
 ---
 
 <aside
   transition:persist="hud-sidebar"
-  class="flex h-full min-h-screen w-72 flex-col border-r border-base-content/10 bg-base-200/95 backdrop-blur-sm"
-  aria-label="Observatory lens navigation"
+  class="sticky top-0 flex h-screen w-68 flex-col border-r border-base-content/10 bg-base-200/95 backdrop-blur-sm"
+  aria-label="Observatory navigation rail"
 >
-  <div class="relative flex items-center justify-between border-b border-base-content/10 px-4 py-3.5">
+  <div class="relative flex h-14 shrink-0 items-center justify-between border-b border-base-content/10 px-3.5">
     <div class="border-fade-tl pointer-events-none absolute top-0 left-0 h-3 w-3" aria-hidden="true"></div>
-    <a href={withBase('/')} data-astro-prefetch class="flex flex-col gap-0.5 no-underline">
-      <span class="font-display hud-chroma text-sm font-extrabold tracking-[0.14em] text-base-content uppercase">
+    <a href={withBase('/')} data-astro-prefetch class="flex flex-col justify-center gap-0.5 no-underline">
+      <span class="font-display hud-chroma text-[13px] leading-tight font-extrabold tracking-[0.14em] text-base-content uppercase">
         AI-RESEARCH
       </span>
-      <span class="font-mono-tabular text-[10px] text-base-content/55">
+      <span class="font-mono-tabular text-[10px] leading-tight text-base-content/55">
         {totalRowsLabel} rows · {lensCount} lenses
       </span>
     </a>
     <span class="badge badge-outline badge-xs font-mono-tabular border-primary/40 text-primary">HUD</span>
   </div>
 
-  <nav class="flex-1 overflow-y-auto px-2 py-3" aria-label="Ring-grouped lenses">
-    <ul class="menu menu-sm w-full gap-0.5 p-0">
-      <li>
-        <a
-          href={withBase(OVERVIEW_ENTRY.href)}
-          data-astro-prefetch
-          data-nav-href={withBase(OVERVIEW_ENTRY.href)}
-          class="flex items-center justify-between rounded-field px-2.5 py-2 text-xs font-medium text-base-content/85 transition-colors hover:bg-base-300"
-        >
-          <span class="flex items-center gap-2">
-            <span class="status status-xs status-success" aria-hidden="true"></span>
-            <span class="font-display tracking-wide uppercase">{OVERVIEW_ENTRY.shortTitle}</span>
-          </span>
-          <span class="font-mono-tabular text-[10px] text-base-content/50">{OVERVIEW_ENTRY.ringLabel}</span>
-        </a>
-      </li>
+  <div class="flex shrink-0 flex-col gap-1.5 border-b border-base-content/10 px-2.5 py-2">
+    <div class="grid grid-cols-2 gap-1">
+      <a
+        href={withBase(OVERVIEW_ENTRY.href)}
+        data-astro-prefetch
+        data-nav-href={withBase(OVERVIEW_ENTRY.href)}
+        class="flex items-center justify-center gap-1.5 border border-base-content/10 bg-base-300/45 px-2 py-1.5 text-[11px] font-medium text-base-content/80 no-underline transition-colors hover:bg-base-300 hover:text-base-content"
+      >
+        <span class="inline-block h-1.5 w-1.5 shrink-0 bg-base-content/75" aria-hidden="true"></span>
+        <span id="hud-rail-overview" class="font-display tracking-wide uppercase">{topbarMessages.navOverview}</span>
+      </a>
+      <a
+        href={withBase(GUIDE_ENTRY.href)}
+        data-astro-prefetch
+        data-nav-href={withBase(GUIDE_ENTRY.href)}
+        data-guide-nav
+        class="flex items-center justify-center gap-1.5 border border-base-content/10 bg-base-300/45 px-2 py-1.5 text-[11px] font-medium text-base-content/80 no-underline transition-colors hover:bg-base-300 hover:text-base-content"
+      >
+        <span class="inline-block h-1.5 w-1.5 shrink-0 bg-base-content/75" aria-hidden="true"></span>
+        <span id="hud-rail-guide" class="font-display tracking-wide uppercase">{topbarMessages.navGuide}</span>
+      </a>
+    </div>
 
-      <li>
-        <div class="flex items-center justify-between gap-1.5 rounded-field px-2.5 py-1.5 transition-colors hover:bg-base-300">
-          <a
-            href={withBase(GUIDE_ENTRY.href)}
-            data-astro-prefetch
-            data-nav-href={withBase(GUIDE_ENTRY.href)}
-            class="flex min-w-0 flex-1 items-center gap-2 py-0.5 text-xs font-medium text-base-content/85 no-underline"
-          >
-            <span class="status status-xs status-info shrink-0" aria-hidden="true"></span>
-            <span class="font-display truncate tracking-wide uppercase">{GUIDE_ENTRY.shortTitle}</span>
-          </a>
-          <div class="font-mono-tabular flex shrink-0 items-center gap-1" aria-label="Guide language">
-            <a
-              href={withBase(GUIDE_ENTRY.href)}
-              data-astro-prefetch
-              data-nav-href={withBase(GUIDE_ENTRY.href)}
-              class="rounded px-1.5 py-0.5 text-[10px] font-semibold text-info no-underline ring-1 ring-info/35 transition-colors hover:bg-info/15"
-            >
-              EN
-            </a>
-            <a
-              href={withBase(GUIDE_RU_ENTRY.href)}
-              data-astro-prefetch
-              data-nav-href={withBase(GUIDE_RU_ENTRY.href)}
-              class="rounded px-1.5 py-0.5 text-[10px] font-semibold text-base-content/75 no-underline ring-1 ring-base-content/20 transition-colors hover:bg-warning/15 hover:text-warning hover:ring-warning/40"
-            >
-              RU
-            </a>
-          </div>
-        </div>
-      </li>
+    <div role="tablist" class="tabs tabs-box tabs-xs grid grid-cols-2 bg-base-300/75 p-0.5" aria-label="Sidebar catalog mode">
+      <button
+        type="button"
+        role="tab"
+        data-rail-tab="lenses"
+        aria-selected="true"
+        class="tab tab-active font-mono-tabular gap-1 text-[10px] font-semibold uppercase"
+      >
+        <span id="hud-rail-lenses-tab">{topbarMessages.railLensesTab}</span>
+        <span class="opacity-65">{lensCount}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-rail-tab="papers"
+        aria-selected="false"
+        class="tab font-mono-tabular gap-1 text-[10px] font-medium uppercase"
+      >
+        <span id="hud-rail-papers-tab">{topbarMessages.railPapersTab}</span>
+        <span class="opacity-65">{PAPERS.length}</span>
+      </button>
+    </div>
+  </div>
 
+  <nav class="flex-1 overflow-y-auto px-2 py-2" aria-label="Observatory catalog">
+    <div data-rail-panel="lenses" class="flex flex-col gap-2">
       {
-        RING_GROUPS.map((group) => {
-          const groupLenses = getLensesByRingGroup(group.id)
-          if (groupLenses.length === 0) return null
+        thematicSections.map((section) => {
+          const sectionLenses = LENSES.filter((lens) => section.ringGroups.includes(lens.ringGroup))
+          if (sectionLenses.length === 0) return null
           return (
-            <li class="mt-2">
-              <div class="menu-title font-mono-tabular flex items-center gap-1.5 px-2.5 pt-1 pb-0.5 text-[10px] tracking-[0.14em] text-base-content/45 uppercase">
-                <span
-                  class="inline-block h-1.5 w-1.5 shrink-0"
-                  style={`background-color: ${group.accentHex};`}
-                  aria-hidden="true"
-                />
-                <span>{group.label}</span>
+            <div>
+              <div class="font-mono-tabular px-2 pb-1 text-[9.5px] tracking-[0.14em] text-base-content/45 uppercase">
+                {section.label}
               </div>
-              <ul class="m-0 flex flex-col gap-0.5 pl-0 before:hidden">
-                {groupLenses.map((lens) => (
-                  <li>
-                    <a
-                      href={withBase(lens.href)}
-                      data-astro-prefetch
-                      data-nav-href={withBase(lens.href)}
-                      class="flex items-center justify-between gap-2 rounded-field px-2.5 py-1.5 text-xs text-base-content/75 transition-colors hover:bg-base-300 hover:text-base-content"
-                    >
-                      <span class="flex min-w-0 items-center gap-2">
-                        <span
-                          class={`status status-xs shrink-0 ${lens.status === 'live' ? 'status-success' : 'status-neutral'}`}
-                          title={lens.status === 'live' ? 'Live lens' : `Scheduled (${lens.stepId})`}
-                        />
-                        <span class="truncate">{lens.shortTitle}</span>
-                      </span>
-                      <span class="font-mono-tabular shrink-0 text-[10px] text-base-content/45">{lens.paper}</span>
-                    </a>
-                  </li>
-                ))}
+              <ul class="menu menu-xs w-full gap-0.5 p-0">
+                {sectionLenses.map((lens) => {
+                  const meta = ringMetaMap.get(lens.ringGroup)
+                  return (
+                    <li>
+                      <a
+                        href={withBase(lens.href)}
+                        data-astro-prefetch
+                        data-nav-href={withBase(lens.href)}
+                        class="group flex items-center justify-between gap-2 px-2 py-1 text-[11.5px] leading-snug text-base-content/78 transition-colors hover:bg-base-300 hover:text-base-content"
+                      >
+                        <span class="flex min-w-0 items-center gap-2">
+                          <span
+                            class="inline-block h-1.5 w-1.5 shrink-0 bg-base-content/45 transition-colors group-hover:bg-base-content"
+                            aria-hidden="true"
+                          />
+                          <span class="truncate">{lens.shortTitle}</span>
+                        </span>
+                        <span class="font-mono-tabular shrink-0 text-[9.5px] text-base-content/45">
+                          {meta?.shortLabel ?? lens.ringGroup}
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
-            </li>
+            </div>
           )
         })
       }
-    </ul>
+    </div>
+
+    <div data-rail-panel="papers" class="hidden flex-col gap-2">
+      <p id="hud-rail-papers-hint" class="font-mono-tabular px-2 text-[9.5px] leading-relaxed text-base-content/50">
+        {topbarMessages.railPapersHint}
+      </p>
+      <ul class="menu menu-xs w-full gap-0.5 p-0">
+        {
+          PAPERS.map((paper) => {
+            const href = withBase(resolvePaperHref(paper))
+            const isLive = paper.status === 'live'
+            return (
+              <li>
+                <a
+                  href={href}
+                  data-astro-prefetch
+                  data-paper-href={isLive ? withBase(paper.paperHref) : undefined}
+                  title={paper.title}
+                  class="group flex items-center justify-between gap-2 px-2 py-1 text-[11.5px] leading-snug text-base-content/78 transition-colors hover:bg-base-300 hover:text-base-content"
+                >
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span
+                      class="inline-block h-1.5 w-1.5 shrink-0 bg-base-content/45 transition-colors group-hover:bg-base-content"
+                      aria-hidden="true"
+                    />
+                    <span class="font-mono-tabular w-6 shrink-0 text-[9.5px] text-base-content/50">{paper.roman}</span>
+                    <span class="truncate">{paper.shortTitle}</span>
+                  </span>
+                  {isLive ? (
+                    <span class="status status-xs status-success shrink-0" title="Live web paper" />
+                  ) : (
+                    <span class="font-mono-tabular shrink-0 text-[9.5px] text-base-content/45">
+                      {paper.ringLabel}
+                    </span>
+                  )}
+                </a>
+              </li>
+            )
+          })
+        }
+      </ul>
+
+      <div class="mt-1 border-t border-base-content/10 px-2 pt-2">
+        <div id="hud-rail-exports-label" class="font-mono-tabular mb-1 text-[9px] tracking-[0.12em] text-base-content/45 uppercase">
+          {topbarMessages.railExportsLabel}
+        </div>
+        <div class="font-mono-tabular flex flex-wrap gap-1 text-[9px] text-base-content/55">
+          <span class="badge badge-ghost badge-xs">llms.txt</span>
+          <span class="badge badge-ghost badge-xs">llms-full.txt</span>
+          <span class="badge badge-ghost badge-xs">.md</span>
+        </div>
+      </div>
+    </div>
   </nav>
 
-  <div class="border-t border-base-content/10 px-4 py-2.5">
-    <div class="font-mono-tabular flex items-center justify-between text-[10px] text-base-content/50">
+  <div class="flex h-9 shrink-0 items-center border-t border-base-content/10 px-3.5">
+    <div class="font-mono-tabular flex w-full items-center justify-between text-[10px] text-base-content/50">
       <span title={`FAIR Croissant ${datasetVersion}`}>FAIR v{shortVersion}</span>
-      <span>Static ≤250 KB/route</span>
+      <span>Static ≤250 KB</span>
     </div>
   </div>
 </aside>

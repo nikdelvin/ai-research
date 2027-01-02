@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { EconomicsPayload } from '@data/builders/economics'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import { DEFLATION_SCOPES, type DeflationScope, readUrlParam, writeUrlParam } from './url-state'
@@ -39,7 +40,7 @@ export const CostDeflationChart = ({ data }: CostDeflationChartProps) => {
       name: band.label,
       type: 'line',
       connectNulls: true,
-      symbol: 'circle',
+      symbol: 'rect',
       symbolSize: 5,
       lineStyle: { color: band.color, width: 2 },
       itemStyle: { color: band.color },
@@ -51,8 +52,8 @@ export const CostDeflationChart = ({ data }: CostDeflationChartProps) => {
     }))
 
     return {
-      grid: { top: 40, right: 18, bottom: 38, left: 52, containLabel: true },
-      legend: { top: 4, itemWidth: 10, itemHeight: 10 },
+      grid: { top: 56, right: 18, bottom: 38, left: 52, containLabel: true },
+      legend: { top: 2, type: 'scroll', itemWidth: 10, itemHeight: 10 },
       tooltip: {
         trigger: 'axis',
         formatter: (params: unknown) => {
@@ -80,7 +81,7 @@ export const CostDeflationChart = ({ data }: CostDeflationChartProps) => {
       yAxis: {
         type: 'log',
         name: 'Min Blended $/M (log)',
-        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' },
+        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY },
         axisLabel: {
           formatter: (v: number) => `$${v >= 1 ? v.toFixed(0) : v >= 0.1 ? v.toFixed(1) : v.toFixed(2)}`
         }
@@ -105,14 +106,18 @@ export const CostDeflationChart = ({ data }: CostDeflationChartProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-1.5">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Deflation host scope">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Deflation host scope"
+        >
           <button
             type="button"
             role="tab"
             aria-selected={scope === 'all'}
             onClick={() => updateScope('all')}
-            className={`tab font-mono-tabular ${scope === 'all' ? 'tab-active text-primary' : ''}`}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${scope === 'all' ? 'tab-active text-primary' : ''}`}
           >
             All-Host (incl. OpenRouter)
           </button>
@@ -121,23 +126,10 @@ export const CostDeflationChart = ({ data }: CostDeflationChartProps) => {
             role="tab"
             aria-selected={scope === 'major'}
             onClick={() => updateScope('major')}
-            className={`tab font-mono-tabular ${scope === 'major' ? 'tab-active text-primary' : ''}`}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${scope === 'major' ? 'tab-active text-primary' : ''}`}
           >
             Major-Cloud / 1st-Party
           </button>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1">
-          {summary.map((row) => (
-            <span
-              key={row.eciThreshold}
-              className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-[10px] text-base-content/75"
-              title={`${row.firstModelId} ($${row.firstBlendedUsdPerM}) → ${row.latestModelId} ($${row.latestBlendedUsdPerM})`}
-            >
-              ≥{row.eciThreshold}: {row.dropFactorX.toFixed(1)}×
-              {row.annualizedDropFactorX !== null ? ` (${row.annualizedDropFactorX.toFixed(1)}×/yr)` : ''}
-            </span>
-          ))}
         </div>
       </div>
 
@@ -151,6 +143,19 @@ export const CostDeflationChart = ({ data }: CostDeflationChartProps) => {
         csvRows={csvRows}
         csvFilename={`cost-deflation-${scope}.csv`}
       />
+
+      <div className="flex flex-wrap items-center gap-1.5 px-1">
+        {summary.map((row) => (
+          <span
+            key={row.eciThreshold}
+            className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-[10px] text-base-content/75"
+            title={`${row.firstModelId} ($${row.firstBlendedUsdPerM}) → ${row.latestModelId} ($${row.latestBlendedUsdPerM})`}
+          >
+            ≥{row.eciThreshold}: {row.dropFactorX.toFixed(1)}×
+            {row.annualizedDropFactorX !== null ? ` (${row.annualizedDropFactorX.toFixed(1)}×/yr)` : ''}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }

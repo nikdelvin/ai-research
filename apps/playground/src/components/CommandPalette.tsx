@@ -9,11 +9,10 @@ interface CommandPaletteProps {
 type FilterKind = 'all' | SearchItemKind
 
 const KIND_BADGE_MAP: Readonly<Record<SearchItemKind, string>> = {
-  guide: 'badge-info',
-  'guide-ru': 'badge-warning',
-  lens: 'badge-primary',
-  finding: 'badge-secondary',
-  source: 'badge-accent'
+  guide: 'border-base-content/55 text-base-content',
+  lens: 'border-base-content/40 text-base-content/90',
+  finding: 'border-base-content/30 text-base-content/80',
+  source: 'border-base-content/20 text-base-content/65'
 }
 
 const navigateToHref = async (href: string): Promise<void> => {
@@ -127,7 +126,6 @@ export const CommandPalette = ({ index }: CommandPaletteProps) => {
   const tabs: readonly { readonly id: FilterKind; readonly label: string }[] = [
     { id: 'all', label: `All (${index.items.length})` },
     { id: 'guide', label: `Guide (${index.totalGuideEntries})` },
-    { id: 'guide-ru', label: `Гид RU (${index.totalGuideRuEntries})` },
     { id: 'lens', label: `Lenses (${index.totalLenses})` },
     { id: 'finding', label: `Findings (${index.totalFindings})` },
     { id: 'source', label: `Sources (${index.indexedSources}/${index.totalSources.toLocaleString('en-US')})` }
@@ -175,36 +173,44 @@ export const CommandPalette = ({ index }: CommandPaletteProps) => {
           ))}
         </div>
 
-        <ul className="max-h-96 overflow-y-auto p-2" aria-label="Search results">
+        <ul className="max-h-96 overflow-x-hidden overflow-y-auto p-2" aria-label="Search results">
           {filtered.length === 0 && (
             <li className="font-mono-tabular px-3 py-6 text-center text-xs text-base-content/50">
               No matching records in compact index ({index.indexedSources} of{' '}
               {index.totalSources.toLocaleString('en-US')} sources indexed).
             </li>
           )}
-          {filtered.map((item, idx) => (
-            <li key={`${item.kind}-${item.id}`}>
-              <button
-                type="button"
-                onClick={() => handleSelect(item.href)}
-                onMouseEnter={() => setActiveIdx(idx)}
-                className={`flex w-full items-start justify-between gap-3 rounded-field px-3 py-2 text-left transition-colors ${idx === activeIdx ? 'bg-base-300 text-base-content' : 'text-base-content/75 hover:bg-base-300/60'}`}
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className={`badge badge-outline badge-xs font-mono-tabular uppercase ${KIND_BADGE_MAP[item.kind]}`}
-                    >
-                      {item.kind}
-                    </span>
-                    <span className="truncate text-xs font-medium">{item.title}</span>
+          {filtered.map((item, idx) => {
+            const shortHref = item.href.split('?')[0] ?? item.href
+            return (
+              <li key={`${item.kind}-${item.id}`}>
+                <button
+                  type="button"
+                  onClick={() => handleSelect(item.href)}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left transition-colors ${idx === activeIdx ? 'bg-base-300 text-base-content' : 'text-base-content/75 hover:bg-base-300/60'}`}
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`badge badge-outline badge-xs font-mono-tabular shrink-0 uppercase ${KIND_BADGE_MAP[item.kind]}`}
+                      >
+                        {item.kind}
+                      </span>
+                      <span className="truncate text-xs font-medium">{item.title}</span>
+                    </div>
+                    <p className="font-mono-tabular mt-0.5 truncate text-[10px] text-base-content/50">{item.meta}</p>
                   </div>
-                  <p className="font-mono-tabular mt-0.5 truncate text-[10px] text-base-content/50">{item.meta}</p>
-                </div>
-                <span className="font-mono-tabular shrink-0 text-[10px] text-base-content/40">{item.href}</span>
-              </button>
-            </li>
-          ))}
+                  <span
+                    className="font-mono-tabular hidden max-w-[10rem] shrink-0 truncate text-[10px] text-base-content/40 sm:inline"
+                    title={item.href}
+                  >
+                    {shortHref}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="font-mono-tabular flex items-center justify-between border-t border-base-content/10 px-4 py-2 text-[10px] text-base-content/45">

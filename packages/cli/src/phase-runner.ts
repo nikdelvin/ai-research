@@ -16,7 +16,7 @@ import { z } from '@ai-research/schema'
 import { validateDataset } from './validator.ts'
 
 export const AUTO_PHASES = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] as const
-export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.29'])
+export const HARD_BLOCKED_STEPS: ReadonlySet<string> = new Set(['P13.32'])
 export const DEFAULT_RUNNER_BRANCH = 'auto/phases-4-8'
 export const DEFAULT_RECIPIENT_EMAIL = 'nikdelvin.dev@gmail.com'
 export const DEFAULT_LOCK_TTL_MINUTES = 120
@@ -332,7 +332,7 @@ export type NextRunnerAction =
       readonly replyToMessageId: string | null
     }
   | {
-      readonly kind: 'hard_stop_p13_29'
+      readonly kind: 'hard_stop_release_gate'
       readonly phase: 13
       readonly reason: string
     }
@@ -498,7 +498,7 @@ export const getPhaseSubject = (phase: number): string => {
     10: 'Ring 2C History of Software, Distribution Regimes & Digital Ownership Erosion',
     11: 'Ring 2D AI-Era SaaS Apocalypse, Marginal-Code Collapse & 2026-2031 Product Architecture',
     12: '15-Lens Interactive Scientific Report & Segregated Stats Observatory',
-    13: 'Reproducible Python/Quarto SVG Figures, 13-Paper Monograph Program & Release Gate'
+    13: 'Web-Native 13-Paper Monograph Program (EN/RU), llms.txt Extraction & Release Gate'
   }
   return `[ai-research] Phase ${phase} — ${titles[phase] ?? `Phase ${phase}`}`
 }
@@ -820,10 +820,10 @@ export const computeNextAction = (rootDir: string, providedState?: RunnerState):
 
   if (state.stage === 'AWAITING_HUMAN_RELEASE_GATE') {
     return {
-      kind: 'hard_stop_p13_29',
+      kind: 'hard_stop_release_gate',
       phase: 13,
       reason:
-        'P13.01–P13.28 certified. P13.29 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
+        'P13.01–P13.31 certified. P13.32 (history squash, private -> public flip, Zenodo v1.0.0 DOI) requires explicit human approval.'
     }
   }
 
@@ -1178,7 +1178,7 @@ export const renderCheckpointEmailHtml = (
     const nextMsg =
       phase < 13
         ? `Automatically transitioning to <b>Phase ${phase + 1}</b> on the next paced tick.`
-        : `<b>HARD STOP REACHED BEFORE P13.29:</b> All autonomous Phases 4–13 (through P13.28) are certified complete. P13.29 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
+        : `<b>HARD STOP REACHED BEFORE P13.32:</b> All autonomous Phases 4–13 (through P13.31) are certified complete. P13.32 (history squash, private → public flip, Zenodo DOI) awaits your explicit manual approval.`
     bodyInner = `
       <h2 style="margin:0 0 8px;color:#065f46">Phase ${phase} Zero-Gap &amp; Red-Team Certified — Checkpoint 2</h2>
       <p style="color:#334155">Phase ${phase} completed <b>${rounds.length}</b> hostile red-team round(s): <b>${totalFound}</b> flaw(s) uncovered, <b>${totalFixed}</b> root-cause fixed, final consecutive zero-flaw streak = <b>${rounds[rounds.length - 1]?.consecutive_zero_rounds ?? 0}</b>. Live DB: <b>${valReport.totalRows.toLocaleString('en-US')}</b> validated canonical records (0 errors).</p>

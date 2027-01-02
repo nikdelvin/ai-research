@@ -28,12 +28,15 @@ const accentTextMap = {
 <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key telemetry indicators">
   {
     items.map((item) => (
-      <HudCornerFrame class="flex flex-col justify-between p-4">
-        <div class="flex items-start justify-between gap-2">
-          <span class="font-display text-[11px] font-semibold tracking-[0.12em] text-base-content/55 uppercase">
+      <HudCornerFrame class="flex min-w-0 flex-col justify-between p-4">
+        <div class="flex min-w-0 items-start justify-between gap-2">
+          <span class="font-display min-w-0 text-[11px] font-semibold tracking-[0.12em] text-base-content/60 uppercase">
             {item.label}
           </span>
-          <span class="badge badge-ghost badge-xs font-mono-tabular text-[9px] text-base-content/45">
+          <span
+            class="badge badge-ghost badge-xs font-mono-tabular inline-block max-w-[52%] shrink-0 truncate text-[9px] text-base-content/55"
+            title={item.sourceTag}
+          >
             {item.sourceTag}
           </span>
         </div>

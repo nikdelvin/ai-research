@@ -1,0 +1,1165 @@
+{
+  "meta": {
+    "pageTitle": "Executive Guide & Research Synthesis — AI Research Observatory",
+    "description": "Plain-English 9-chapter synthesis across all 15 lenses: AI bubble forensics, physical walls, brains vs. machines & 2026–2031 builder playbook.",
+    "ringLabel": "All Rings",
+    "activeTitle": "Executive Guide",
+    "articleAriaLabel": "Executive Guide and Research Synthesis",
+    "entryTitle": "Executive Guide & Research Synthesis",
+    "entryShortTitle": "Executive Guide",
+    "entryHook": "Plain-English 9-chapter synthesis across all 15 lenses: AI bubble forensics, physical walls, brains vs. machines & 2026–2031 builder playbook.",
+    "searchMetaOverview": "All Rings · 9 chapters · plain-English synthesis",
+    "searchChapterPrefix": "Ch.",
+    "searchFlagshipTag": "Flagship chapter · ",
+    "searchLensesPrefix": "Executive Guide · Lenses",
+    "tocEntries": [
+      {
+        "id": "ch-01-progress",
+        "num": "01",
+        "shortTitle": "01 · AI Progress",
+        "title": "How AI Actually Progressed (2017–2026)",
+        "isFlagship": false,
+        "lensSlugs": ["01-progress", "02-lineage", "03-economics", "04-timeline", "05-corpora"]
+      },
+      {
+        "id": "ch-02-physical",
+        "num": "02",
+        "shortTitle": "02 · Physical Walls",
+        "title": "The Physical Walls",
+        "isFlagship": false,
+        "lensSlugs": ["06-macro"]
+      },
+      {
+        "id": "ch-03-bubble",
+        "num": "03",
+        "shortTitle": "03 · Bubble Forensics",
+        "title": "Is the AI Industry a Bubble?",
+        "isFlagship": true,
+        "lensSlugs": ["06-macro", "07-trajectories", "14-synthesis"]
+      },
+      {
+        "id": "ch-04-brains-robotics",
+        "num": "04",
+        "shortTitle": "04 · Brains & Robotics",
+        "title": "Human Brains vs. Machines & Robotics",
+        "isFlagship": false,
+        "lensSlugs": ["08-robotics", "10-cognition"]
+      },
+      {
+        "id": "ch-05-people-power",
+        "num": "05",
+        "shortTitle": "05 · People & Power",
+        "title": "People, Incentives & Power Equilibria",
+        "isFlagship": false,
+        "lensSlugs": ["09-people", "11-evolutionary"]
+      },
+      {
+        "id": "ch-06-bottlenecks-futures",
+        "num": "06",
+        "shortTitle": "06 · Bottlenecks & Futures",
+        "title": "Bottlenecks, Breakthroughs & 2027–2040+ Futures",
+        "isFlagship": false,
+        "lensSlugs": ["07-trajectories", "14-synthesis"]
+      },
+      {
+        "id": "ch-07-software-history",
+        "num": "07",
+        "shortTitle": "07 · Software & SaaS",
+        "title": "75 Years of Software & The SaaS Shakeout",
+        "isFlagship": false,
+        "lensSlugs": ["12-software-history", "13-saas-apocalypse"]
+      },
+      {
+        "id": "ch-08-builder-playbook",
+        "num": "08",
+        "shortTitle": "08 · Builder Playbook",
+        "title": "What to Build Today to Peak in 2030–2031",
+        "isFlagship": true,
+        "lensSlugs": ["12-software-history", "13-saas-apocalypse", "14-synthesis"]
+      },
+      {
+        "id": "ch-09-verification",
+        "num": "09",
+        "shortTitle": "09 · Trust & Method",
+        "title": "How This Research Was Verified",
+        "isFlagship": false,
+        "lensSlugs": ["15-methodology", "04-timeline"]
+      }
+    ]
+  },
+  "hero": {
+    "badgeMain": "Executive Guide",
+    "badgeScope": "9 Chapters · 15 Lenses Consolidated",
+    "badgeReadTime": "~{{estimatedReadMinutes}} min read",
+    "h1": "What Is Actually Happening With AI — Explained Clearly",
+    "lead": "A plain-English tour through **{{totalRows}} validated rows**, **{{sourceCount}} primary sources**, and **13 research papers** — from how models really improved, to whether the AI boom is a bubble about to pop, to what kind of software business is worth building for **2030–2031**.",
+    "stats": [
+      { "label": "Models Tracked", "value": "{{modelCount}}", "accent": "primary" },
+      { "label": "E1–E5 Findings", "value": "{{findingCount}} ({{e1FindingCount}} E1)", "accent": "accent" },
+      { "label": "Forecasts", "value": "{{forecastCount}}", "accent": "secondary" },
+      { "label": "SQL Views", "value": "{{sqlViews}} ({{populatedTables}}/{{registeredTables}})", "accent": "warning" }
+    ],
+    "noticeLabel": "Scope & Fairness Notice:",
+    "noticeBody": "Strictly academic economic, scientific, and historical synthesis — never financial, investment, legal, or medical advice. Biographical records rely solely on verifiable public records (Goldwater Rule); neuroscience cites peer-reviewed evidence with pop-myth corrections; software survival includes non-survivors (anti-survivorship); incompatible metrics are never pooled into one grand score."
+  },
+  "toc": {
+    "mobileJump": "Jump to Chapter",
+    "mobileReadPct": "read",
+    "mobileAria": "Guide chapters mobile navigation",
+    "desktopAria": "Executive Guide table of contents",
+    "chaptersHeading": "Chapters",
+    "minutesUnit": "min",
+    "progressLabel": "Progress",
+    "progressAria": "Reading progress",
+    "outlineAria": "Guide chapter outline",
+    "flagshipShort": "Key",
+    "flagshipDesktop": "Core",
+    "footerHint": "Every figure links directly into live observatory lenses & SHA-verified sources."
+  },
+  "charts": {
+    "progress": {
+      "title": "Smarter Models, Collapsing Cost (2023–2026)",
+      "subtitle": "Frontier ECI {{eciStart}} → {{eciLatest}} vs. {{dropFactorAllHostX}}× price drop (${{firstUsdM}} → ${{latestAllHostUsdM}}/1M tokens, log scale)",
+      "ariaLabel": "Dual-axis chart showing frontier AI capability rising on Epoch Capabilities Index while constant-quality API prices fall on a log scale",
+      "sourceBadge": "Lenses 01 & 03",
+      "frontierName": "Frontier ECI Score",
+      "allHostName": "All-Host Price (ECI ≥ 120)",
+      "majorName": "Major-Cloud Price (ECI ≥ 120)",
+      "eciAxisName": "ECI Score",
+      "priceAxisName": "$/1M tokens",
+      "tokenUnit": "1M tokens"
+    },
+    "bubble": {
+      "switchHint": "Switch view to inspect history vs. today's cash-flow & debt stack:",
+      "cliometricsTab": "1840–2026 Bubbles",
+      "hyperscalersTab": "5-Hyperscaler Stack",
+      "cliometricsTitle": "Historical Tech Bubbles: CapEx Size vs. Asset Lifespan (8 Cycles)",
+      "cliometricsSubtitle": "Railways lasted 50 years, fiber lasted 25 — AI GPUs depreciate in ~4.5 years (bubble size = historical drawdown %)",
+      "cliometricsAria": "Scatter chart comparing 8 historical infrastructure buildout bubbles by asset useful life and CapEx as a percentage of GDP",
+      "hyperscalersTitle": "Big-5 Hyperscalers: Cash Flow, CapEx & 4-Tier Leverage Ladder ($B)",
+      "hyperscalersSubtitle": "TTM Revenue ${{ttmRevenueUsdB0}}B · TTM CapEx/D&A {{ttmCapexToDa}}× · NVDA backstops +${{nvdaBackstopsUsdB0}}B separate",
+      "hyperscalersAria": "Bar chart showing the 5 hyperscalers operating cash flow, capital expenditure, free cash flow, and 4-tier debt and lease ladder in billions",
+      "sourceBadge": "Lens 06 · Capital",
+      "pastCyclesLegend": "Past Infrastructure Cycles",
+      "ongoingLegend": "GenAI Buildout (Ongoing)",
+      "ongoingLabel": "GenAI (4.5 yr life · 2.19% GDP)",
+      "xAxisUsefulLife": "Asset Useful Life (years)",
+      "yAxisCapexGdp": "CapEx % of GDP",
+      "yAxisBillions": "$B USD",
+      "usdBillionsSeries": "USD Billions",
+      "tbdOngoing": "TBD (ongoing)",
+      "notAvailable": "n/a",
+      "unresolved": "Unresolved",
+      "yearsUnit": "yrs",
+      "gdpUnit": "of GDP",
+      "tooltipUsefulLife": "Asset useful life",
+      "tooltipPeakCapex": "Peak CapEx",
+      "tooltipDrawdown": "Sector equity drawdown",
+      "tooltipCape": "Peak Shiller CAPE",
+      "tooltipMacroLag": "Macro lag",
+      "hyperscalerCategories": [
+        "Operating Cash",
+        "TTM CapEx",
+        "Q-Ann CapEx",
+        "TTM FCF",
+        "SBC-Adj FCF",
+        "Q-Ann FCF",
+        "Tier 1 Debt",
+        "Tier 2 On-BS",
+        "Tier 3 Leases",
+        "Tier 4 Nominal"
+      ],
+      "cycles": {
+        "uk-railways-1840s": "UK Railways (1847)",
+        "electrification-1890s": "Electricity (1929)",
+        "radio-rca-1920s": "Radio / RCA (1929)",
+        "dotcom-telecom-1995": "Dot-Com Fiber (2000)",
+        "genomics-biotech-2000": "Genomics (2000)",
+        "cleantech-solar-2008": "Cleantech 1.0",
+        "av-hype-2015": "AV First Wave",
+        "ai-cycle-2022-present": "GenAI Buildout (Now)"
+      }
+    },
+    "moravec": {
+      "title": "Inverse-Moravec Law: Why Old Brain Skills Resist AI (12 Subsystems)",
+      "subtitle": "5.02 orders of magnitude (5k → 520M yrs) · Spearman ρ = +{{spearmanRho}} · p = {{oneSidedP}} · 2-factor R² = {{twoFactorR2}}",
+      "ariaLabel": "Scatter chart plotting evolutionary age of 12 human brain subsystems against whether humans or AI currently dominate",
+      "sourceBadge": "Lens 10 · Cognition",
+      "physicalLegend": "Physical / Embodied Circuits (6)",
+      "symbolicLegend": "Symbolic / Perceptual Circuits (6)",
+      "xAxisAge": "Evolutionary Age (log₁₀ years ago)",
+      "yHumanDominant": "Human\ndominant",
+      "yAiDominant": "AI\ndominant",
+      "yMixed": "Mixed",
+      "millionYearsSuffix": "M yrs",
+      "thousandYearsSuffix": "k yrs",
+      "yearsUnit": "yrs",
+      "axisTick10k": "10k yr",
+      "axisTick100k": "100k yr",
+      "axisTick1m": "1M yr",
+      "axisTick10m": "10M yr",
+      "axisTick100m": "100M yr",
+      "axisTick1b": "1B yr",
+      "statusHuman": "Human dominant",
+      "statusAi": "AI / silicon dominant",
+      "statusMixed": "Mixed / transitional",
+      "tooltipAge": "Evolutionary age",
+      "tooltipStatus": "Status",
+      "tooltipRatio": "Max throughput ratio",
+      "subsystems": {
+        "sub-chemosensory-olfaction-gustation": "Smell & Taste",
+        "sub-vestibular-balance-gyroscope": "Balance (Vestibular)",
+        "sub-affective-threat-salience": "Threat & Emotion",
+        "sub-auditory-spatial-acoustic": "Spatial Hearing",
+        "sub-hippocampal-spatial-map": "Spatial Memory Map",
+        "sub-somatosensory-proprioception-hand": "Touch & Hand Sense",
+        "sub-vision-ventral-object-face": "Object & Face Vision",
+        "sub-vision-dorsal-intuitive-physics": "Action & Physics Vision",
+        "sub-spoken-language-perisylvian": "Spoken Language",
+        "sub-inner-speech-articulatory-loop": "Inner Speech Loop",
+        "sub-written-text-vwfa-reading": "Reading & Writing",
+        "sub-symbolic-formal-math-reasoning": "Formal Math & Logic"
+      }
+    },
+    "regimes": {
+      "title": "Five Competing AI Futures — Preregistered Odds (2030 vs. 2040)",
+      "subtitle": "Mutually exclusive probabilities sum to 100% · whiskers show uncertainty bands · future Brier-scored priors (E5)",
+      "ariaLabel": "Grouped bar chart comparing 2030 and 2040 probabilities for five competing AI future regimes A through E",
+      "sourceBadge": "Lenses 07 & 14",
+      "legend2030": "By 2030",
+      "legend2040": "By 2040",
+      "whisker2030": "2030 band",
+      "whisker2040": "2040 band",
+      "tooltip2030": "2030 odds",
+      "tooltip2040": "2040 odds",
+      "regimeLabels": {
+        "A": "A · Fast Takeoff",
+        "B": "B · Jagged Tool AI",
+        "C": "C · Multi-Wave",
+        "D": "D · Physical Limits",
+        "E": "E · Bubble Reset"
+      }
+    },
+    "archetypes": {
+      "switchHint": "Zero single pooled score — every pillar stays separate (`pooledArchetypeScore: null`):",
+      "tradeoffTab": "Moat vs. Ownership",
+      "pillarsTab": "4-Pillar Bars",
+      "tradeoffTitle": "9 Post-AI Builder Archetypes: Moat Durability vs. User Ownership",
+      "tradeoffSubtitle": "Bubble size = distribution/CAC defensibility · {{analogSurvivorCount}}/{{analogTotalCount}} historical analogs survived · thin wrappers sit alone at [1,1,1,1]",
+      "tradeoffAria": "Scatter chart plotting 9 post-AI software business archetypes by user ownership sovereignty and non-code moat durability",
+      "pillarsTitle": "9 Post-AI Builder Archetypes: 4-Pillar Defensibility Profile (1–5)",
+      "pillarsSubtitle": "No single archetype wins all 4 pillars — choose deliberately between rail/liability moats and user sovereignty",
+      "pillarsAria": "Horizontal grouped bar chart showing 4 separate 1-to-5 defensibility scores for all 9 post-AI software archetypes",
+      "sourceBadge": "Lens 13 · Archetypes",
+      "viableLegend": "Viable Archetypes (8)",
+      "controlLegend": "Negative Control (Trap)",
+      "controlPointLabel": "Thin AI Wrapper [1,1,1,1]",
+      "xAxisOwnership": "User Ownership Sovereignty (1–5)",
+      "yAxisMoat": "Non-Code Moat (1–5)",
+      "seriesCodeInsulation": "Code Insulation",
+      "seriesNonCodeMoat": "Non-Code Moat",
+      "seriesOwnership": "Ownership Resilience",
+      "seriesDistribution": "Distribution / CAC",
+      "tooltipNonCodeMoat": "Non-Code Moat",
+      "tooltipOwnership": "Ownership Resilience",
+      "tooltipCodeInsulation": "Code Insulation",
+      "tooltipDistribution": "Distribution/CAC",
+      "tooltipHorizon": "Peak horizon",
+      "tooltipAnalogs": "Analogs surviving",
+      "archetypes": {
+        "arch-embedded-transaction-rail": "Payment Rails",
+        "arch-regulated-liability-verification": "Regulated Liability",
+        "arch-physical-hardware-coupled": "Hardware-Coupled",
+        "arch-proprietary-data-system-of-record": "Data System of Record",
+        "arch-human-trust-curated-network": "Human Trust Network",
+        "arch-open-core-protocol-runtime": "Open-Core Runtime",
+        "arch-local-first-sovereign-owned": "Local-First Owned",
+        "arch-outcome-priced-vertical-agent": "Vertical Agent",
+        "arch-thin-ai-wrapper-crud-control": "Thin AI Wrapper (Control)"
+      }
+    }
+  },
+  "entities": {
+    "chokepoints": [
+      {
+        "node": "EUV Lithography",
+        "ownerRegion": "Netherlands / Germany (ASML, Zeiss, TRUMPF)",
+        "shareLabel": "95.05% non-China H100e gate",
+        "leadTime": "24–60 mo new-tool halt",
+        "chinaStatus": "Prototype only (8–15 yr lag)"
+      },
+      {
+        "node": "Leading-Edge Foundries",
+        "ownerRegion": "Taiwan (TSMC N5/N4/N3 + CoWoS)",
+        "shareLabel": "96.29% of Q2 2026 H100e",
+        "leadTime": "24–84 mo severe halt",
+        "chinaStatus": "SMIC 3.71% global share"
+      },
+      {
+        "node": "AI Accelerator Design",
+        "ownerRegion": "US (NVIDIA vs. TPU/Trainium ASICs)",
+        "shareLabel": "66.26% H100e / 81.13% spend",
+        "leadTime": "Shared TSMC + HBM funnel",
+        "chinaStatus": "CloudMatrix 384 (2.94× density lag)"
+      },
+      {
+        "node": "HBM & Substrates",
+        "ownerRegion": "S. Korea / Japan (SK hynix, Micron, Ajinomoto)",
+        "shareLabel": "~95%+ ABF; 72–87% HBM margins",
+        "leadTime": "18–36 mo greenfield fab",
+        "chinaStatus": "Lagging 1–3 gen"
+      },
+      {
+        "node": "Grid Gear & Transformers",
+        "ownerRegion": "Global (GEV, Siemens, Hitachi, Vertiv)",
+        "shareLabel": "Backlogs sold out ($196.7B GEV RPO)",
+        "leadTime": "3–7 yr interconnect queue",
+        "chinaStatus": "Commercial cost leader"
+      },
+      {
+        "node": "Gallium, Germanium & NdFeB",
+        "ownerRegion": "China (midstream refining)",
+        "shareLabel": "99% primary Ga · ~90% NdFeB magnets",
+        "leadTime": "5–10 yr mine-to-magnet",
+        "chinaStatus": "Dominant exporter (leverage)"
+      }
+    ],
+    "tripwires": {
+      "fcst-pre-capex-raise-5d-penalty-2027": "CapEx raise 5-day stock penalty",
+      "fcst-pre-hyperscaler-capex-cut-15pct-2028": "Hyperscaler CapEx cut ≥15%",
+      "fcst-pre-sdh100rt-sub150-life-cut-2028": "H100 spot <$1.50 triggers life cut",
+      "fcst-pre-neocloud-spv-stress-hy600-2029": "Neocloud / SPV HY spread ≥600 bps",
+      "fcst-pre-cape-compress-30pct-sp500dd-2029": "CAPE compression ≥30% drawdown",
+      "fcst-pre-ai-profit-clears-gpu-depr-2030": "AI profits clear GPU depreciation",
+      "fcst-pre-regime-e-2030": "Regime E (Bubble Reset / Digestion)",
+      "fcst-pre-regime-e-2040": "Regime E persistence (2040)"
+    },
+    "unlocks": {
+      "fcst-pre-wave3-enterprise-zdr-persist-2029": "Enterprise ZDR blocks training",
+      "fcst-pre-p11-per-seat-ndr-le105pct-2028": "Per-seat SaaS NDR stays ≤105%",
+      "fcst-pre-us-auto-replacement-25pct-2035": "US auto robot share ≥25%",
+      "fcst-pre-p11-per-seat-ev-discount-15pct-2028": "Per-seat valuation discount ≥15%",
+      "fcst-pre-us-warehouse-replacement-20pct-2035": "US warehouse robot share ≥20%",
+      "fcst-pre-ai-profit-clears-gpu-depr-2030": "AI profits clear GPU depreciation",
+      "fcst-pre-metr-h80-40h-2030": "METR 80% horizon hits 40 hours",
+      "fcst-pre-p11-agentforce-outcome-50pct-2028": "Outcome pricing ≥50% of Agentforce",
+      "fcst-pre-workarena-l3-85pct-2029": "Enterprise WorkArena L3 ≥85%",
+      "fcst-pre-pi-residual-asr-sub010pct-2028": "Prompt-injection ASR <0.1025%",
+      "fcst-pre-tesla-optimus-20k-week-2028": "Optimus hits 20k units/week"
+    },
+    "archetypes": {
+      "arch-embedded-transaction-rail": {
+        "shortName": "Payment Rails",
+        "risk": "Regulatory compliance, fraud exposure, and sponsor-bank de-risking or scheme fee pressure."
+      },
+      "arch-regulated-liability-verification": {
+        "shortName": "Regulated Liability",
+        "risk": "Verification errors or automated certification commoditization can compress liability margins."
+      },
+      "arch-physical-hardware-coupled": {
+        "shortName": "Hardware-Coupled",
+        "risk": "Inventory financing, BOM cost shocks, tariffs, depreciation, and supply-chain chokepoints."
+      },
+      "arch-proprietary-data-system-of-record": {
+        "shortName": "Data System of Record",
+        "risk": "Decoupling onto open lakehouse/ontology layers puts seat-based pricing pressure on legacy SoRs."
+      },
+      "arch-human-trust-curated-network": {
+        "shortName": "Human Trust Network",
+        "risk": "Trust erosion and traffic churn if synthetic spam overwhelms curation signals."
+      },
+      "arch-open-core-protocol-runtime": {
+        "shortName": "Open-Core Runtime",
+        "risk": "Hyperscalers fork permissive cores into managed hosting without proportional upstream contribution."
+      },
+      "arch-local-first-sovereign-owned": {
+        "shortName": "Local-First Owned",
+        "risk": "Cloud AI inference COGS on one-time pricing plus sync/collaboration UX complexity."
+      },
+      "arch-outcome-priced-vertical-agent": {
+        "shortName": "Vertical Agent",
+        "risk": "Upstream labs absorb features, attribution disputes, and hidden human-in-the-loop fallback labor."
+      },
+      "arch-thin-ai-wrapper-crud-control": {
+        "shortName": "Thin AI Wrapper (Control)",
+        "risk": "No durable moat: cloned in a weekend, enveloped by labs, ~23% gross retention below $50/mo."
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch-01-progress",
+      "num": "01",
+      "title": "How AI Actually Progressed (2017–2026) — Beyond the Hype",
+      "kicker": "AI got genuinely smarter and shockingly cheaper per answer — yet messy real-world work still trips it up, and the clean internet it trained on is drying up.",
+      "isFlagship": false,
+      "lenses": ["Lens 01", "Lens 02", "Lens 03", "Lens 04", "Lens 05"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Think of modern AI like a student preparing for exams. Between 2017 and 2023, labs mostly made progress by giving the student a **bigger desk and more books** (more compute chips and more scraped web text). Starting in 2024, a second trick kicked in: letting the student **stop, scratch out drafts, and check their own work before answering** — what researchers call *test-time compute* and verifiable reasoning (RLVR). Together, four forces drove capability forward: raw compute, smarter algorithms, better data, and extra thinking time. [lens:Lens 01|/lens/01-progress?view=eci|Epoch Capabilities Index curves and 4-factor growth]",
+            "On the Epoch Capabilities Index (a combined ruler for AI skill), the frontier climbed from **{{eciStart}}** in early 2023 to **{{eciLatest}}** by {{eciLatestDate}}. Even wilder is what happened to *price*: getting the exact same GPT-4-era quality (`ECI ≥ 120`) plunged from **${{firstUsdM}}** per million tokens to **${{latestAllHostUsdM}}** across all hosts — a **{{dropFactorAllHostX}}× collapse** (**{{dropFactorMajorCloudX}}×** on major clouds alone). That is like a $37 plane ticket dropping to four cents in three and a half years. [src:src-litellm-prices-2026-q4|src-litellm] [src:src-epoch-notable-ai-models-2026-12-24|src-epoch]",
+            "Meanwhile, two quieter shifts reshaped who owns AI and what it learns from. First, **transparency disappeared**: pure university labs went from **{{academicStartPct}}%** of frontier models in the early era to **{{academicEndPct}}%** today, while only **{{disclosure2026Pct}}%** of notable 2026 models even disclose their training compute. Second, the free public web is hitting a wall: automated bots now generate **{{htmlBotSharePct}}%** of HTML traffic, Stack Overflow human questions fell **{{soMonthlyCollapsePct}}%** from their peak (even as GitHub surged past **{{github2026M}}M** new repos/year), Common Crawl's usable page yield fell **{{ccYieldDropPpAbs}} percentage points** to **{{ccLatestUsableYieldPct}}%**, and only **{{oaPermissivePct}}%** of scholarly text carries a permissive open license. [src:src-common-crawl-statistics-2026|src-common-crawl] [src:src-cloudflare-radar-yir-2026|src-cloudflare]",
+            "That data pinch is pushing labs toward **computer-use agents** — software that watches screens and clicks apps like an employee. Yet multi-step reliability compounds fast: if an agent gets each step right 90% of the time, over 20 steps its chance of finishing cleanly drops to 12%. That is why enterprise `WorkArena L3` scores still sit at just **{{workArenaL3Pct}}%** even when consumer demos look effortless. [lens:Lens 05|/lens/05-corpora?tab=fields|Training data & Wave 3 privacy]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Price Drop (ECI ≥ 120)",
+              "value": "{{dropFactorAllHostX}}×",
+              "caption": "${{firstUsdM}} → ${{latestAllHostUsdM}} per 1M tokens ({{dropFactorMajorCloudX}}× major clouds)",
+              "tag": "Lens 03 · LiteLLM/OpenRouter",
+              "accent": "accent"
+            },
+            {
+              "label": "Frontier ECI Gain",
+              "value": "{{eciStart}} → {{eciLatest}}",
+              "caption": "Tracked across {{modelsTotal}} canonical models ({{disclosure2026Pct}}% disclose 2026 FLOPs)",
+              "tag": "Lens 01 · Epoch AI",
+              "accent": "primary"
+            },
+            {
+              "label": "Stack Overflow Drop",
+              "value": "{{soMonthlyCollapsePct}}%",
+              "caption": "Monthly human Q&A collapsed while bots reached {{htmlBotSharePct}}% of HTML traffic",
+              "tag": "Lens 05 · Slopification",
+              "accent": "error"
+            },
+            {
+              "label": "Enterprise GUI Score",
+              "value": "{{workArenaL3Pct}}%",
+              "caption": "Multi-step WorkArena L3 reliability vs. polished consumer demos",
+              "tag": "Lens 05 · Wave 3 Agents",
+              "accent": "warning"
+            }
+          ]
+        },
+        { "kind": "chart", "chartId": "progress", "hydration": "load" },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "“AI coding tools automatically make every experienced software developer way faster.”",
+              "reality": "In METR’s randomized controlled trial on mature open-source repositories, experienced developers were 18.8% slower with AI tools — even though they felt 20% faster. Context and verification overhead eat the raw typing gains.",
+              "proofLabel": "METR RCT",
+              "proofHref": "/lens/04-timeline?tab=sources&q=src-metr-oss-dev-rct-early-2025"
+            },
+            {
+              "myth": "“Open-source AI is permanently years behind closed frontier labs.”",
+              "reality": "The gap followed a U-curve: 13.2 months in 2024, down to a 4.3–5.7 month trough around DeepSeek-R1 in early 2025, then back to 6.7–8.0 months in 2026 — while fitting frontier-ish weights onto home GPUs adds another 4–9 months.",
+              "proofLabel": "Lens 03",
+              "proofHref": "/lens/03-economics?tab=proliferation"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Greenfield speedups are real",
+              "detail": "On brand-new code or tightly tested boilerplate tasks, controlled studies still measure +26% to +56% speedups — the -18.8% slowdown specifically applies to complex, mature codebases with heavy review friction."
+            },
+            {
+              "headline": "Synthetic sandboxes bypass some data walls",
+              "detail": "Verifiable coding, math simulators, and paid specialist contractor farms let labs generate fresh training signals even as public scraped blogs stagnate."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 01 · Progress", "href": "/lens/01-progress?view=eci", "description": "ECI frontier, epoch breaks & METR task horizons." },
+            { "label": "Lens 03 · Economics", "href": "/lens/03-economics?tab=deflation", "description": "Cost-for-constant-quality Pareto curves & lag." },
+            { "label": "Lens 05 · Corpora", "href": "/lens/05-corpora?tab=fields", "description": "Open-web attrition, 28 scientific fields & E1–E5 ledger." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-02-physical",
+      "num": "02",
+      "title": "The Physical Walls",
+      "kicker": "AI feels weightless on a phone screen, but behind every prompt sits a concrete warehouse burning city-scale electricity, supplied by a remarkably tiny handful of factories on Earth.",
+      "isFlagship": false,
+      "lenses": ["Lens 06 · Infra & Geopolitics"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Calling AI “the cloud” hides one of the biggest physical supply chains ever built. You cannot download a power substation, a cooling chiller, or a 350-ton electrical transformer. Across the **{{dcCampusCount}} major AI data-center campuses** tracked in our database, **{{constrainingCampusCount}} campuses ({{constrainingGw}} GW)** already sit under constraining zoning moratoriums, local opposition, or utility tariff rulings — because plugging a gigawatt of GPUs into an aging grid takes **3 to 7 years**, whereas the chips inside become obsolete in roughly four and a half. [lens:Lens 06 · Infra|/lens/06-macro?section=infra|Data centers & grid queues]",
+            "Even more startling is how fragile the chip-making chain is. Imagine a skyscraper held up by **{{spofNodeCount}} single bolts** where no backup bolt exists. One Dutch company (ASML) gates **95.05%** of non-China leading-edge compute; one Taiwanese foundry (TSMC) fabricates **96.29%** of Q2 2026 H100-equivalent compute — on an island that imports over 94% of its energy and holds just **10–11 days of LNG reserves**. Our 5-cluster compound-shock model puts the 4-year probability (2027–2030) of a severe global silicon halt at **{{shockFourYrLowPct1}}%–{{shockFourYrHighPct1}}%**. [src:src-asml-20f-fy2025|src-asml] [src:src-tsmc-20f-fy2025|src-tsmc]",
+            "Meanwhile, U.S. export controls sparked an awkward double effect with China. On the *hardware* side, China scaled domestic silicon **{{chinaDomesticMultipleX}}×**, yet still holds only **3.71%** of global H100-equivalent compute and **{{chinaModels165Plus}} models** in the ultra-frontier `ECI 165+` tier. On the *economics* side, Chinese labs turned permissive open weights into a margin weapon — driving paid API prices **8.77×–40.32× cheaper** inside the `ECI 125–165` band, squeezing Western lab margins from below. [src:src-p704-deepseek-api-pricing|src-deepseek]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "TSMC Compute Share",
+              "value": "96.29%",
+              "caption": "Of Q2 2026 global H100-equivalent silicon fabricated in one island cluster",
+              "tag": "Lens 06 · 19-node DAG",
+              "accent": "error"
+            },
+            {
+              "label": "ASML EUV Gate",
+              "value": "95.05%",
+              "caption": "Of non-China leading-edge compute gated by one Dutch lithography monopoly",
+              "tag": "Lens 06 · SPOF Audit",
+              "accent": "warning"
+            },
+            {
+              "label": "China Silicon Scale-Up",
+              "value": "{{chinaDomesticMultipleX}}×",
+              "caption": "Domestic growth to 3.71% global share · {{chinaModels165Plus}} models in ECI 165+",
+              "tag": "Lens 06 · Geopolitics",
+              "accent": "info"
+            },
+            {
+              "label": "4-Yr Severe Halt Risk",
+              "value": "{{shockFourYrLowPct}}–{{shockFourYrHighPct}}%",
+              "caption": "E5 structural band (2027–2030) across 5 correlated shock clusters",
+              "tag": "Lens 06 · Compound Shocks",
+              "accent": "secondary"
+            }
+          ]
+        },
+        {
+          "kind": "data_table",
+          "tableId": "chokepoints",
+          "headers": ["Chokepoint Layer", "Concentrated Region", "Concentration", "Outage / Lead Time", "China Parallel Status"]
+        },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "“Export controls froze Chinese AI completely.”",
+              "reality": "They capped China’s ultra-frontier compute cluster (0 models above ECI 165), yet China’s domestic silicon grew 25.99× and open-weight labs like DeepSeek and Qwen undercut Western API prices by 8.8×–40.3× in mid-to-high tiers.",
+              "proofLabel": "Lens 06 · China",
+              "proofHref": "/lens/06-macro?section=geopolitics"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Supply chains do slowly adapt",
+              "detail": "Custom ASICs (Google TPU + AWS Trainium) already handle 24.55% of H100-equivalent compute at just 9.07% of dollar spend; TSMC Arizona N4 reached yield parity; and Hurricane Helene’s Spruce Pine quartz shutdown restarted in 14–27 days with zero wafer halts."
+            },
+            {
+              "headline": "Mutual deterrence lowers worst-case odds",
+              "detail": "China depends on Taiwan/global fabs too (“reverse Silicon Shield”), and temporary mineral truces plus scrap/aluminum substitution dampen immediate embargo shocks."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 06 · Infra & SPOFs", "href": "/lens/06-macro?section=infra", "description": "Interactive 19-node DAG, grid queues & zoning bans." },
+            { "label": "Lens 06 · Geopolitics", "href": "/lens/06-macro?section=geopolitics", "description": "US–China parallel stack, defense floor & sovereign debt." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-03-bubble",
+      "num": "03",
+      "title": "Is the AI Industry a Bubble? And If So, When & How Could It Pop?",
+      "kicker": "Short answer: the technology is 100% real — AND the capital cycle carries genuine, measurable bubble fragilities that look unlike railroads or fiber because GPUs wear out in ~4.5 years.",
+      "isFlagship": true,
+      "lenses": ["Lens 06 · Capital", "Lens 07 · Forecasts", "Lens 14 · Synthesis"],
+      "blocks": [
+        { "kind": "subheading", "text": "1. A technology can be real and still be an overbuilt bubble" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Every time people argue about an “AI bubble,” both sides talk past each other. Skeptics point at soaring valuations and circular deals; optimists point at millions of happy users. History says **both can be true at the exact same time**. British Railways (1847) poured **5.0% of GDP** into tracks and changed the world forever — yet railway stocks still crashed **−66%**. Electric utilities (1929) and telecom fiber (2000) permanently transformed daily life — yet investors absorbed **−80% to −85%** sector drawdowns when too much capacity got built ahead of paying customers. [src:src-perez-technological-revolutions-2002|src-perez]",
+            "Today's generative AI buildout sits at roughly **2.19% of U.S. GDP** in peak CapEx, with the S&P 500's Shiller CAPE ratio peaking at **{{shillerCapePeak}}** (the #2 highest reading in U.S. history, behind only 2000's 44.20; currently **{{shillerCapeLatest}}**, leaving an excess CAPE yield of just **{{excessCapeYieldPct}}%**) and the top 10 stocks carrying **38%–41%** of the index. [src:src-shiller-ie-data-2026|src-shiller]"
+          ]
+        },
+        { "kind": "subheading", "text": "2. The hidden fragility: GPUs age like milk, not like railroads" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "When the telecom bubble popped in 2001, companies went bankrupt — *but the glass fiber in the ground lasted 25+ years*, letting later giants like Google and Netflix grow cheaply on top of it. AI chips are different. Their economic useful life is closer to **4.5 years** (some servers get retired in 3 to 6 years as faster generations arrive). Imagine taking out a massive loan to buy a fleet of racecars that become obsolete before the loan is paid off.",
+            "We can already watch that depreciation clock ticking in live GPU rental markets: on CoreWeave, spot prices sit **−63.6% to −71.3% below** listed on-demand rates (B300 spot down −71.3%, A100 −67.5%), and AWS cut H100/A100 instance pricing by **−25% to −44%**. Meanwhile, the five hyperscalers spent **${{ttmCapexUsdB1}}B** in trailing-12-month CapEx — **{{ttmCapexToDa}}×** their current depreciation charge (${{ttmDaUsdB1}}B) — and hit an annualized pace of **${{latestQAnnCapexUsdB1}}B** in the latest quarter. That pushed trailing free cash flow down to just **+${{ttmFcfUsdB1}}B** (**−${{ttmSbcAdjFcfUsdBAbs1}}B** after stock-based comp, and **−${{latestQAnnFcfUsdBAbs1}}B** annualized in the latest quarter). [src:src-silicon-data-gpu-indices-2026|src-gpu-spot]",
+            "Layered on top of that fast clock are three accounting quirks worth understanding in plain English: (1) **off-balance-sheet leases & SPVs** (special-purpose vehicles that hold data-center debt outside headline numbers) take hyperscaler obligations from **${{tier1DebtUsdB0}}B** (Tier 1 debt, {{tier1ToEbitda}}× EBITDA) all the way up to **${{tier3Pv70UsdB0}}B** (Tier 3 present-value leases, {{tier3Pv70ToEbitda}}×) and **${{tier4NominalUsdB0}}B** nominal ({{tier4NominalToEbitda}}×) — plus **${{netOffBsPoolUsdB1}}B** in net off-balance-sheet contingent pools; (2) **circular financing** ({{circularPoolCount}} large equity-for-compute loops where investors fund AI labs that spend the cash right back buying the investors' cloud chips); and (3) **customer concentration**, where NVIDIA carries **+${{nvdaBackstopsUsdB0}}B** in non-overlapping backstops on top of its core stack. To earn a normal return on all this steel and silicon, the AI industry needs roughly **${{revenueHurdleLowT}}T–${{revenueHurdleHighT}}T per year** in end-user revenue ({{revenueHurdleLowPctGdp}}%–{{revenueHurdleHighPctGdp}}% of U.S. GDP). [src:src-nvidia-10q-q3-fy2027|src-nvda-10q] [src:src-oracle-10q-q2-fy2027|src-orcl-10q]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "5-Hyperscaler CapEx",
+              "value": "${{ttmCapexUsdB0}}B",
+              "caption": "TTM ({{ttmCapexToDa}}× D&A) · latest quarter pace ${{latestQAnnCapexUsdB0}}B/yr",
+              "tag": "SEC EDGAR XBRL · TTM",
+              "accent": "warning"
+            },
+            {
+              "label": "4-Tier Leverage Ladder",
+              "value": "${{tier1DebtUsdB0}}B → ${{tier4NominalUsdB0}}B",
+              "caption": "{{tier1ToEbitda}}× headline debt vs. {{tier3Pv70ToEbitda}}× PV70 leases / {{tier4NominalToEbitda}}× nominal",
+              "tag": "ASC 810 / 842 Audit",
+              "accent": "error"
+            },
+            {
+              "label": "AI Revenue Hurdle",
+              "value": "${{revenueHurdleLowT}}–${{revenueHurdleHighT}}T",
+              "caption": "Annual revenue needed to clear CapEx ({{revenueHurdleLowPctGdp}}%–{{revenueHurdleHighPctGdp}}% GDP)",
+              "tag": "Lens 06 · Demand Check",
+              "accent": "primary"
+            },
+            {
+              "label": "2026 Patience Flip",
+              "value": "{{raised2026Mean5d}}% vs +{{maintained2026Mean5d}}%",
+              "caption": "5-day stock move: raised CapEx (n={{raised2026N}}) vs maintained (n={{maintained2026N}}), p={{perm5dP}}",
+              "tag": "Earnings Reactions",
+              "accent": "secondary"
+            }
+          ]
+        },
+        { "kind": "chart", "chartId": "bubble", "hydration": "visible" },
+        { "kind": "subheading", "text": "3. The 2001 vs. 2008 Contagion Test: Equity crash or banking crisis?" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Not all crashes hurt the economy equally. In **2001**, tech stocks plunged — painful for shareholders and startups, but banks survived. In **2008**, debt tucked inside the banking system froze credit for everyone. Our evidence puts AI in a **hybrid regime**: the core Big-5 hyperscalers still print **${{ttmOcfUsdB0}}B/year** in operating cash flow, which looks much more like cash-rich 2001 than fragile 2008.",
+            "The 2008-style plumbing lives on the *edges*: roughly **${{debtEnd2025UsdT}}T → ~${{debtMid2026UsdT}}T** in listed AI debt, **${{bankNbfiUsdT}}T** in bank lending lines to non-bank financiers, **${{insurerNontradUsdB}}B** in nontraditional insurer liabilities, a **{{capitalWedgeX}}× regulatory capital wedge** between U.S. NAIC rules and EU Solvency II, and levered neoclouds like CoreWeave carrying **${{coreweaveDebtUsdB}}B** in debt with a **${{coreweave2027WallUsdB}}B** maturity wall in 2027. Yet right now, public credit markets remain remarkably calm (HY OAS **{{hyOasBps}} bps**, IG OAS **{{igOasBps}} bps**), private-credit funds lock up ~**{{owlPermCapitalPct}}%** permanent capital (Blue Owl), insurers hold **{{atheneSurrenderPct}}%** surrender-charge shields (Athene), and BIS stress testing shows only a **~{{lifeInsurerHitPct}}%** aggregate U.S. life-insurer capital hit (rising above **{{lifeInsurerP90Pct}}%** only at the fragile 90th percentile tail). [src:src-bis-bulletin-143-2026|src-bis-143] [src:src-fed-fsr-2026-05-leverage|src-fed-fsr] [src:src-coreweave-10q-q3-2026|src-crwv-10q]"
+          ]
+        },
+        { "kind": "subheading", "text": "4. Why it might NOT pop (the steelmanned bull case)" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Honesty requires giving the strongest bull argument its full weight. First, Big Tech is funding most of this out of massive core advertising, cloud, and retail cash machines — not pure borrowed dreams. Second, **30%–50%** of CapEx actually buys 20–30-year buildings, land, and power gear that do not expire in four years. Third, *Jevons paradox* is visibly alive: cheaper tokens push autonomous agents and reasoning loops to burn vastly more tokens per task. Fourth, national security creates a partial **Sovereign Defense Floor**: global military spending hit **${{sipriGlobal2025T}}T** ({{sipriToCapexX}}× FY25 CapEx) — though be careful not to exaggerate it, because disclosed U.S. AI + DARPA defense spending is still just **${{usAiDarpaUsdB}}B** (**{{usSharePct}}%** of hyperscaler CapEx, or up to **{{globalSharePct}}%** globally including allied and Chinese funds). [src:src-p703-sipri-milex-v1-2-xlsx|src-sipri]"
+          ]
+        },
+        { "kind": "subheading", "text": "5. When & how could it pop? (Observable tripwires, never fake dates)" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Nobody — not Wall Street, not AI CEOs, and certainly not an academic observatory — can pick an exact crash date on a calendar. What the data *can* show is the **structural pressure window**: historically, completed infrastructure booms averaged **18 quarters** (range 10–26) before cracking, and AI has now logged **16 quarters** since early 2023. That places **2026–2030** squarely inside the digestion zone. Our preregistered odds assign **{{regimeE30}}%** probability (band {{regimeEBand30}}) to a **Regime E Bubble Reset / Multi-Year Digestion** by 2030 — meaning a slow, choppy CapEx pause and neocloud shakeout is a serious scenario alongside Jagged Tool AI (**{{regimeB30}}%**) and Physical Saturation (**{{regimeD30}}%**)."
+          ]
+        },
+        {
+          "kind": "data_table",
+          "tableId": "tripwires",
+          "title": "Observable Early-Warning Tripwires (2027–2030) — Academic Indicators, Not Trading Signals",
+          "titleAccent": "warning",
+          "headers": ["Tripwire Forecast", "Horizon", "Prereg. Odds", "Uncertainty Band"]
+        },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "“If AI is a bubble, it means AI technology is useless — just like NFTs.”",
+              "reality": "Railways (1847), electricity (1929), and fiber optics (2000) were world-changing — and still suffered 66%–85% crashes. A capital reset clears out overpriced hardware debt without erasing the underlying software revolution.",
+              "proofLabel": "Lens 06 · Bubbles",
+              "proofHref": "/lens/06-macro?section=capital"
+            },
+            {
+              "myth": "“AI is guaranteed to trigger a 2008-style global bank collapse.”",
+              "reality": "Core hyperscalers print ${{ttmOcfUsdB0}}B/yr in operating cash flow, HY spreads sit at {{hyOasBps}} bps, and insurer/PC lock-ups mute overnight bank runs. Contagion risk concentrates in levered neoclouds and SPVs — closer to a 2001 digestion than 2008.",
+              "proofLabel": "BIS Bulletin 143",
+              "proofHref": "/lens/04-timeline?tab=sources&q=src-bis-bulletin-143-2026"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Demand could outgrow the depreciation clock",
+              "detail": "If autonomous software and video agents generate >$1T/yr in profitable enterprise workflows by 2029–2030, hyperscalers absorb today’s CapEx wave without deep write-downs (“soft landing”)."
+            },
+            {
+              "headline": "A100 longevity beats the bear case",
+              "detail": "Even 6.5-year-old A100 GPUs still rent profitably (~$1.29–$1.72/hr) under 7% investment-grade funding costs, extending cash-yield salvage slightly past naive 3-year write-offs."
+            },
+            {
+              "headline": "Sample size caution on earnings reactions",
+              "detail": "Meta accounts for 12 of the 19 CapEx guidance raises in our 2024–2026 event study — so short-window stock penalties (n=7 in 2026) are an early patience signal, not yet ironclad proof of a broad revolt."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 06 · Capital & Credit", "href": "/lens/06-macro?section=capital", "description": "Live CapEx ladder, GPU spot decay, SPVs & bubbles." },
+            { "label": "Lens 07 · Forecasts", "href": "/lens/07-trajectories?section=forecasts", "description": "All preregistered Brier-scored tripwires & bands." },
+            { "label": "Lens 14 · Synthesis", "href": "/lens/14-synthesis?section=bayesian", "description": "Cross-ring Regime E Bayesian coupling & loops." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-04-brains-robotics",
+      "num": "04",
+      "title": "Human Brains vs. Machines (Why AI Writes Code Yet Fumbles Laundry)",
+      "kicker": "The skills humans treat as 'genius' — calculus, legal prose, chess — are evolution's newest hack. What a toddler does effortlessly took 500 million years of physical evolution.",
+      "isFlagship": false,
+      "lenses": ["Lens 08 · Robotics", "Lens 10 · Cognition"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Why can AI pass the bar exam while struggling to fold a wrinkled T-shirt? Biologists trace it to the **Inverse-Moravec Law**. Reading and writing are only **~5,300 years old** — the human brain literally recycles part of its visual system to read words (Dehaene's *neuronal recycling*), and we speak at just ~39 bits per second. By contrast, balance, touch, smell, and hand-eye physics evolved over **55 to 520 million years**, packed directly into our genes through what neuroscientist Anthony Zador calls the *genomic bottleneck*. [src:src-p801-zador-2019|src-zador] [src:src-p801-dehaene-cohen-2007|src-dehaene]",
+            "Across **{{subsystemCount}} peer-reviewed brain subsystems** spanning **{{onsetSpanOom}} orders of magnitude** in evolutionary age, the correlation between skill age and human advantage is strikingly strong (Spearman `ρ = +{{spearmanRho}}`, exact permutation `p = {{oneSidedP}}`; 2-factor `R² = {{twoFactorR2}}`). And power efficiency still tells a humbling story: a human brain runs on roughly **20 watts** (a dim lightbulb), whereas a single frontier accelerator burns ~1,400 watts — a **{{powerPenaltyX}}× power penalty**.",
+            "That exact gap explains the hype chasm in humanoid robots. Industrial robot arms are thriving — **{{ifr2025Installs}}** installed globally in 2025 (**{{ifr2025StockM}}M** operating stock). Yet actual cumulative humanoid deliveries reached roughly **{{q32026Humanoids}}** — a **{{optimusGapX}}× gap** versus Tesla's headline 20,000/week ambition. Across **{{vlaCount}} embodied AI models (VLAs)**, only **{{vlaTeleopDisclosed}}** even disclose how many hours of human teleoperation they needed, and **{{vlaInterventionDisclosed}} of {{vlaCount}}** publish continuous factory intervention rates! At realistic 2030 costs (**${{usHumanoidTco2ShiftUsd}}/yr** on two shifts), humanoids undercut U.S. auto wages (${{usAutoLoadedWageUsd}}/yr loaded) — but *still lose* to China's $12.5k factory wages. [src:src-p503-tesla-10k-fy2025|src-tesla-10k] [src:src-p503-mp-materials-10k-fy2025|src-mp-mat]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Inverse-Moravec Fit",
+              "value": "ρ = +{{spearmanRho}}",
+              "caption": "{{subsystemCount}} brain subsystems · {{onsetSpanOom}} OOM age span · p = {{oneSidedP}}",
+              "tag": "Lens 10 · Peer-Reviewed",
+              "accent": "primary"
+            },
+            {
+              "label": "Cognitive RCT Split",
+              "value": "{{rctPositive}}+ / {{rctNegative}}−",
+              "caption": "Same LLMs boost tutored learning yet erode unguarded judgment & skill",
+              "tag": "Lens 10 · 18 RCTs",
+              "accent": "secondary"
+            },
+            {
+              "label": "Humanoid Hype Gap",
+              "value": "{{optimusGapX}}×",
+              "caption": "Q3 2026 ~{{q32026HumanoidsK}}k units vs. 20k/wk claim · {{vlaInterventionDisclosed}}/{{vlaCount}} VLAs disclose failure %",
+              "tag": "Lens 08 · IFR & SEC",
+              "accent": "warning"
+            },
+            {
+              "label": "Dual-Front Exposure",
+              "value": "{{dualExposedWorkersM}}M workers",
+              "caption": "In 3 overlapping U.S. jobs ({{physicalWorkersM}}M physical) · SPOF-capped U-3: {{usU3Spof2035}}% (2035)",
+              "tag": "Lens 08 · 52 SOCs",
+              "accent": "accent"
+            }
+          ]
+        },
+        { "kind": "chart", "chartId": "moravec", "hydration": "visible" },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "“Using AI makes everyone smarter — or permanently destroys human thinking.”",
+              "reality": "Across 18 controlled trials, outcomes split exactly 9 positive vs. 9 negative: structured AI tutors lifted gains up to +127%–133%, while unguarded auto-answers cut retention/calibration by −15% to −39 pp. The interface design decides.",
+              "proofLabel": "Lens 10 · RCTs",
+              "proofHref": "/lens/10-cognition?section=prosthetics"
+            },
+            {
+              "myth": "“Robots will replace the same share of workers in every country.”",
+              "reality": "Demographics split the world cleanly: aging Japan, Germany, and South Korea face shrinking workforces that absorb robots into full employment, while younger U.S. cohorts face higher SPOF-capped unemployment pressure (6.0% in 2035; 7.7% in 2040).",
+              "proofLabel": "Lens 08 · Dual-Front",
+              "proofHref": "/lens/08-robotics?section=dualfront"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Sparse MoE models close part of the energy gap",
+              "detail": "On bare GPU power alone (excluding datacenter cooling and host servers), sparse mixture-of-experts models like DeepSeek-R1 hit 13.7 bits/Joule — exceeding whole-brain speech output (1.96 bits/J), even though dense models lag."
+            },
+            {
+              "headline": "Physics simulation is speeding up robotics",
+              "detail": "NVIDIA GR00T N1 achieved a 9.4× ratio of synthetic video to real teleoperation data, and simpler 2-DoF gripper bots (Agility Digit) already move >100k commercial warehouse totes without needing 22-DoF hands."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 10 · Cognition", "href": "/lens/10-cognition?section=moravec", "description": "All 12 neural subsystems, bandwidth ladder & 18 RCTs." },
+            { "label": "Lens 08 · Robotics", "href": "/lens/08-robotics?section=tco", "description": "Robot-FTE TCO simulator & 52-SOC dual-front matrix." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-05-people-power",
+      "num": "05",
+      "title": "People, Incentives & Power Equilibria",
+      "kicker": "Why does AI capital concentrate in so few hands — and why do safety promises soften right as commercial stakes climb? Public records point to structural race incentives, not movie villains.",
+      "isFlagship": false,
+      "lenses": ["Lens 09 · People", "Lens 11 · Evolutionary"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "When observers see boardroom coups and breakaway labs, it is tempting to blame personalities. Instead, we audited strictly public records — filings, interviews, essays, and board changes — across **{{figureCount}} key decision-makers**, **{{edgeCount}} relationship edges**, and **{{stanceShiftCount}} documented stance shifts** (respecting the *Goldwater Rule*: zero armchair diagnoses, zero private gossip). What emerges is a remarkably tight small world: **{{giantComponentPct}}%** of connected Western leaders sit inside one giant component, and just **5 central hubs carry {{top5HubFlowPct}}%** of shortest-path flow. Even after dramatic schisms, **{{splinterRecouplePct}}%** of splinter principals re-coupled back to the exact same hyperscaler or silicon hubs within 1–2 hops. [src:src-p604-wiki-removal-sam-altman|src-altman]",
+            "Stated-vs-revealed actions follow money just as predictably. Academic and public-safety figures recorded **{{academicReversalPct1}}%** outright reversals — and hardware chokepoint stewards recorded **{{hardwareStewardReversalPct1}}%**. By contrast, commercial principals reversed **{{commercialReversalPct}}%** of the time — climbing to **{{frontierLeaderReversalPct}}%** among frontier AI lab leaders as open-weight promises turned closed and hard-pause triggers softened. Meanwhile, **${{reverseAcquihireTotalUsdB}}B** moved through reverse-acquihire talent deals built to absorb startups without triggering classic merger reviews. [src:src-p606-oa-jensen-meckling-1976|src-jensen-meckling]",
+            "Stepping back further, evolutionary game theory and neuroscience show why these race dynamics feel so relentless. Across **{{neuromodLoopCount}} conserved neuromodulatory circuits** and **{{equilibriaCaseCount}} niche-construction cases**, humans do not compete merely for cash — we react to status, threat, and uncertainty loops that reward whoever shapes the rules of the game (*performative niche construction*). Explaining an incentive gradient does **not** excuse legal, fiduciary, or antitrust responsibility — it explains why changing one CEO rarely stops a structural arms race without credible outside enforcement. [src:src-p901-schultz-1997|src-schultz]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Western Small World",
+              "value": "{{giantComponentPct}}%",
+              "caption": "Of connected leaders in 1 component · top 5 hubs carry {{top5HubFlowPct}}% flow",
+              "tag": "Lens 09 · {{edgeCount}} edges",
+              "accent": "secondary"
+            },
+            {
+              "label": "Post-Schism Re-Coupling",
+              "value": "{{splinterRecouplePct}}%",
+              "caption": "Splinter principals re-connected to the same hyperscaler/silicon hubs in ≤2 hops",
+              "tag": "Lens 09 · Network Audit",
+              "accent": "warning"
+            },
+            {
+              "label": "Stance Reversal Split",
+              "value": "{{academicReversalPct}}% vs {{frontierLeaderReversalPct}}%",
+              "caption": "Academic/public-safety vs. frontier AI leaders (commercial overall: {{commercialReversalPct}}%)",
+              "tag": "Lens 09 · {{stanceShiftCount}} Shifts",
+              "accent": "error"
+            },
+            {
+              "label": "Reverse-Acquihire Flow",
+              "value": "${{reverseAcquihireTotalUsdB}}B",
+              "caption": "Licensing-for-talent deals structuring around traditional antitrust filings",
+              "tag": "Lens 11 · Power Equilibria",
+              "accent": "info"
+            }
+          ]
+        },
+        {
+          "kind": "pop_neuro_grid",
+          "title": "Pop-Neuroscience Myths Corrected (Peer-Reviewed Precision · Lens 11)"
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Individual agency still bends timing and shape",
+              "detail": "Inside the exact same market pressures, NVIDIA bet early on CUDA, TSMC bound itself to pure-play non-competition, DeepSeek released 29/29 permissive open weights, and Anthropic adopted PBC/LTBT governance — leadership still shapes how a company behaves."
+            },
+            {
+              "headline": "Structural dynamics ≠ moral exoneration",
+              "detail": "Understanding competitive traps helps design better governance and antitrust rules; it never removes fiduciary, disclosure, or statutory duties owed by executives and boards."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 09 · People & Networks", "href": "/lens/09-people?section=network", "description": "Interactive 59-leader graph, hub centrality & stance shifts." },
+            { "label": "Lens 11 · Power Equilibria", "href": "/lens/11-evolutionary?section=simulator", "description": "Replicator-sanction ODE simulator & 21 cases." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-06-bottlenecks-futures",
+      "num": "06",
+      "title": "Today's Hardest Bottlenecks, Possible Breakthroughs & 2027–2040+ Futures",
+      "kicker": "Rather than guessing a single sci-fi destiny, we track 13 concrete bottlenecks, real-world security risks, and five competing future worlds whose odds must add up to 100%.",
+      "isFlagship": false,
+      "lenses": ["Lens 07 · Trajectories", "Lens 14 · Synthesis"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Every flashy AI demo runs into one of **{{blockerCount}} structural bottlenecks** — **{{sev5Count}} rated critical (5/5)**, **{{sev4Count}} high (4/5)**, and **{{sev3Count}} moderate (3/5)**. On the software side, autonomous AI is colliding head-on with computer security: CISA's catalog of actively exploited vulnerabilities surged **+{{cisaKevYoyPct}}% YoY ({{cisaKev2026}} KEVs)** with a **{{kevMedianDays}}-day** median patch deadline versus **{{dbirMedianDays}} days** typical enterprise remediation. Undefended agentic setups fell for prompt-injection attacks **{{agentDojoUndefendedPct}}%** of the time (see EchoLeak, `CVSS {{echoLeakCvss}}`), **{{hfPicklePct}}%** of popular Hugging Face models still expose legacy pickle risk, and AI-flagged fraud hit **${{fbiIc3AiUsdM}}M** in FBI IC3 reports. [src:src-cyber-cisa-kev-catalog-2026|src-cisa-kev] [src:src-agentic-nvd-cve-2025-32711|src-echoleak]",
+            "So where does all of this lead between 2027 and 2040? We track **five mutually exclusive futures** (Regimes A–E), each tied to falsifiable triggers that could prove it wrong: **Regime A — Fast Takeoff ({{regimeA30}}% / {{regimeA40}}%)** if AI starts automating AI research itself past hardware walls; **Regime B — Jagged Tool AI ({{regimeB30}}% / {{regimeB40}}%)**, our leading 2030 baseline, where AI is superhuman at verifiable code/math yet still patchy on open-ended judgment; **Regime C — Multi-Wave S-Curves ({{regimeC30}}% / {{regimeC40}}%)** as post-Transformer architectures unlock new waves; **Regime D — Physical & Institutional Limits ({{regimeD30}}% / {{regimeD40}}%)** when power grids, chips, law, and trust slow deployment; and **Regime E — Bubble Reset / Digestion ({{regimeE30}}% / {{regimeE40}}%)** where financial overbuild triggers a multi-year pause while useful software keeps maturing underneath. [src:src-anthropic-rsp-v3-announcement-2026|src-rsp-v3]"
+          ]
+        },
+        { "kind": "chart", "chartId": "regimes", "hydration": "visible" },
+        {
+          "kind": "data_table",
+          "tableId": "blockers",
+          "title": "Top Critical Bottlenecks (Severity 5/5 & 4/5 Snapshot · {{blockerCount}} Total)",
+          "titleAccent": "muted",
+          "headers": ["Sev", "Ring", "Bottleneck", "Key Observable Indicator"]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Defenders get AI superpowers too",
+              "detail": "DARPA’s AIxCC Finals patched 68% of vulnerabilities at ~$152/task and open-sourced 4 of 7 cyber reasoning systems, while Google CodeMender upstreamed 72 fixes — so security is a race, not a one-way defeat."
+            },
+            {
+              "headline": "Surprise breakthroughs shift odds fast",
+              "detail": "Our 2030/2040 Regime A–E odds are transparent E5 priors meant to be graded by Brier scores as reality unfolds — not fixed predictions."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 07 · Blockers & Security", "href": "/lens/07-trajectories?section=blockers", "description": "All 13 blockers, 39 claim audits & 181 security rows." },
+            { "label": "Lens 14 · Cross-Ring Synthesis", "href": "/lens/14-synthesis?section=loops", "description": "10 feedback loops & all 119 E1–E5 master findings." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-07-software-history",
+      "num": "07",
+      "title": "75 Years of Software History & The AI-Era SaaS Shakeout",
+      "kicker": "Making code cheaper does not hand everyone a goldmine — history shows falling creation cost floods supply, pushes value into distribution and trust, and rewards products people cannot easily walk away from.",
+      "isFlagship": false,
+      "lenses": ["Lens 12 · Software History", "Lens 13 · Post-AI SaaS"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "To understand what happens to software when AI makes writing code nearly free, we looked backward across **78 years**: **{{cohortCount}} surviving and failed products** (avoiding survivorship bias — dead products are counted equally), **{{revocationEventCount}} ownership revocation & law events**, and **{{saasIssuerCount}} public SaaS companies** ({{saasMarketRows}} audited rows). Six clear patterns keep repeating: [src:src-p1001-wd-q7397-software|src-wd-sw]"
+          ]
+        },
+        {
+          "kind": "ordered_list",
+          "items": [
+            "**Complementary assets anchor survivors (L1):** Brand, workflows, data, and channels beat clever code across every platform shift.",
+            "**Cheap creation floods supply (L2):** Steam releases jumped **{{steamSurgeX}}×**, yet median revenue sits at just **${{steamMedianRevUsd}}** — and 80% of Chrome extensions have fewer than 100 users.",
+            "**Lock-in shapes pricing, not immortality (L3):** Adobe, Autodesk, and VMware proved subscriptions boost revenue — but customers revolt when hikes outrun value (Unity).",
+            "**Ownership erodes one-way (L4):** Cloud-revocable models rose from **8.3% to 85.7%**; **{{offlineErosionPct}}%** of offline starters moved toward tethered/cloud, while **{{cloudToOfflineReversals}}/{{cloudStartCount}}** reversed back.",
+            "**Fast typing hits a verification wall (L5):** Emitting code got 100×–866× cheaper, yet bugs, security flaws, and testing still bottleneck production software.",
+            "**AI extends software economics (L6):** It accelerates classic General Purpose Technology lags rather than repealing 75 years of business reality."
+          ]
+        },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "You can already read that shakeout in public SaaS filings. Compare *pre-AI* to *AI-era* performance: classic **per-seat** SaaS saw median valuation multiples drop from **{{perSeatPreEvNtm}}× to {{perSeatAiEvNtm}}×** EV/NTM (a **{{perSeatDiscountPct}}% conditional discount**), net dollar retention slipped from **{{perSeatPreNdr}}% to {{perSeatAiNdr}}%** (versus **{{hybridAiNdr}}%** for hybrid seat+usage peers), and CAC payback stretched from **{{perSeatPreCacMo1}} to {{perSeatAiCacMo1}} months**. At the fragile bottom end, standalone low-priced AI wrappers (`<$50/mo`) show roughly **{{thinWrapperGrrSub50Pct}}% gross retention** — a brutal leaky bucket. [src:src-p1101-sec-cf-adobe|src-adobe] [src:src-p1101-sec-cf-salesforce|src-crm]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "One-Way Cloud Ratchet",
+              "value": "{{offlineErosionPct}}% → 0",
+              "caption": "{{offlineErodedCount}}/{{offlineStartCount}} offline starters moved tethered/cloud · {{cloudToOfflineReversals}}/{{cloudStartCount}} reversed",
+              "tag": "Lens 12 · {{cohortCount}} Products",
+              "accent": "warning"
+            },
+            {
+              "label": "Steam Supply Flood",
+              "value": "{{steamSurgeX}}× / ${{steamMedianRevUsd}}",
+              "caption": "AI-era release surge paired with brutal median revenue tail",
+              "tag": "Lens 12 · Law L2",
+              "accent": "error"
+            },
+            {
+              "label": "Per-Seat SaaS Reset",
+              "value": "{{perSeatDiscountPct}}%",
+              "caption": "EV/NTM {{perSeatPreEvNtm}}× → {{perSeatAiEvNtm}}× · NDR {{perSeatAiNdr}}% vs hybrid {{hybridAiNdr}}%",
+              "tag": "Lens 13 · {{saasIssuerCount}} Issuers",
+              "accent": "primary"
+            },
+            {
+              "label": "CAC Payback Creep",
+              "value": "{{perSeatPreCacMo0}} → {{perSeatAiCacMo0}} mo",
+              "caption": "Thin <$50/mo AI wrappers suffer ~{{thinWrapperGrrSub50Pct}}% gross retention",
+              "tag": "Lens 13 · Saturation",
+              "accent": "secondary"
+            }
+          ]
+        },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "“SaaS is completely dead — every company will vibe-code its own ERP and CRM.”",
+              "reality": "Companies happily dump thin Q&A wrappers, yet regulated systems of record (ERP, CRM, ITSM) keep strong compliance, audit, and liability gravity. Enterprise “build vs. buy” is splitting down the middle, not collapsing to zero.",
+              "proofLabel": "Lens 13 · Panel",
+              "proofHref": "/lens/13-saas-apocalypse?section=panel"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Young AI-native cohorts are right-censored",
+              "detail": "Products launched in 2022–2026 have had fewer years to fail than 1990s desktop software — apparent early survival rates overstate long-run durability."
+            },
+            {
+              "headline": "Cloud convenience has real benefits",
+              "detail": "Not every move to cloud/subscription was pure lock-in: instant security patching, collaboration, and heavy GPU inference costs genuinely require hosted servers for many workloads."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 12 · Software History", "href": "/lens/12-software-history?section=survival", "description": "75-year Kaplan-Meier survival & revocation ratchet." },
+            { "label": "Lens 13 · SaaS Shakeout", "href": "/lens/13-saas-apocalypse?section=panel", "description": "40 public SaaS issuers, NDR attrition & saturation." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-08-builder-playbook",
+      "num": "08",
+      "title": "What Business & Product to Build Today to Peak in 4–5 Years (2026 → 2030/2031)",
+      "kicker": "When writing software gets nearly free, code stops being the moat. Winners build for the slower 4–5 year ecosystem lag — choosing non-code moats, resilient pricing, and capital efficiency that survive a possible AI CapEx digestion.",
+      "isFlagship": true,
+      "lenses": ["Lens 12", "Lens 13 · Archetypes", "Lens 14 · Timing"],
+      "blocks": [
+        { "kind": "subheading", "text": "1. Why “obvious” AI apps get commoditized inside 18 months" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "If a product can be cloned over a weekend using the same foundation-model API and marketed only through SEO blogs, it is already trapped in a vise: upstream model labs absorb its features natively, zero-click AI search squeezes organic traffic (**−34.5% to −58.0%** position-1 CTR drops), and price wars erase margin. Look at our historical pre-inflection windows (cloud 2006–2012, mobile 2008–2014, dev-AI 2016–2022): enduring category leaders spent **4 to 6 years** compounding *non-code* assets — compliance certifications, trusted distribution, historical state, payment rails, or loyal communities — while cheaper compute matured underneath them. [src:src-p706-oa-brynjolfsson-rock-syverson-2021-jcurve|src-jcurve]",
+            "And factor in **Chapter 3's bubble risk**: with a **{{regimeE30}}%** probability of a Regime E digestion and a **46%** preregistered chance of a `≥15%` hyperscaler CapEx cut by 2028, smart builders avoid subsidizing unprofitable token burn with VC cash. Design unit economics that still stand upright if cheap compute subsidies tighten or venture funding freezes for 24 months."
+          ]
+        },
+        { "kind": "subheading", "text": "2. The core trade-off: Non-code moat vs. user ownership sovereignty" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Our matrix evaluates **{{archetypeCount}} post-AI business archetypes** anchored to **{{analogTotalCount}} historical products** ({{analogSurvivorCount}} surviving/acquired; {{offlinePerpetualCount}} offline-perpetual). Crucially, we refuse to mush these four pillars into one fake score (`pooledArchetypeScore: null`), because **no single model wins every axis**: maximum enterprise/rail moats (*Payment Rails*, *Regulated Liability*, *Data Systems of Record*) trade away user ownership sovereignty, while maximum user sovereignty (*Local-First Owned*, *Open-Core Runtime*) trades away lock-in pricing power. Only one archetype fails everywhere: **Thin AI Wrappers & Commodity CRUD SaaS** — our negative control sitting alone at `[1, 1, 1, 1]`."
+          ]
+        },
+        { "kind": "chart", "chartId": "archetypes", "hydration": "visible" },
+        {
+          "kind": "checklist_grid",
+          "columns": [
+            {
+              "badge": "Build Toward (2026 → 2031)",
+              "tone": "success",
+              "items": [
+                "**Verification & Liability Layers:** Audit trails, legal assurance, FDA/SOC2/FedRAMP compliance where you shoulder real risk.",
+                "**Embedded Rails & Historical State:** Payment/ledger flows and proprietary systems of record that accumulate messy multi-year context.",
+                "**Direct / Embedded Distribution:** SDKs, partner channels, hardware bundles, or trusted human communities — not rented SEO clicks.",
+                "**Outcome / Hybrid Pricing:** Align revenue to completed transactions, verified outcomes, or metered value — not vulnerable headcount seats.",
+                "**Sovereign / Local-First Wedges:** Portable files, open standards, and offline-capable trust where cloud-fatigue backlash creates loyalty.",
+                "**Margin Resilience:** Multi-model routing + local/open-weight fallback so API repricing or CapEx resets never wreck your gross margin."
+              ]
+            },
+            {
+              "badge": "Avoid / Negative Controls",
+              "tone": "error",
+              "items": [
+                "**Thin Prompt Wrappers (<$50/mo):** Zero proprietary state, zero switching cost, ~23% gross retention, swallowed in the next model update.",
+                "**SEO-Only Distribution Funnels:** Zero-click AI answers erode top-of-funnel organic discovery before cohorts even pay back CAC.",
+                "**Pure Per-Seat Pricing on Automatable Work:** If your AI helps 5 people do the job of 10, seat pricing punishes you for succeeding.",
+                "**Single-Lab Lock-In + Unbounded Token COGS:** Flat-fee unlimited plans tied to one proprietary API invite sudden margin collapse.",
+                "**Premature Hardware / Robotics Overbets:** Betting a 2027 runway on 20k/week humanoids or 99.9% autonomous kitchen demos ignores physical lag.",
+                "**Trust-Blind “Move Fast” Agents:** Ignoring prompt injection (57.7% undefended baseline) or ZDR privacy walls locks out regulated buyers."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "data_table",
+          "tableId": "archetypes",
+          "title": "All 9 Post-AI Builder Archetypes — Unpooled 1–5 Pillars & Key Failure Modes",
+          "titleAccent": "muted",
+          "headers": ["Archetype", "Code Ins.", "Moat", "Own. Res.", "Dist/CAC", "Peak Window", "Main Risk to Watch"],
+          "controlBadge": "Control"
+        },
+        {
+          "kind": "data_table",
+          "tableId": "unlocks",
+          "title": "2027–2035 Falsification Milestones — Test Your Strategy Against Reality",
+          "titleAccent": "primary",
+          "headers": ["Milestone / Ecosystem Unlock", "Target", "Prereg. Odds", "Band"]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Cheap experiments beat rigid 5-year bets",
+              "detail": "When prototyping costs drop near zero, running small modular bets (real options) lets founders pivot faster than locking into one giant bet before demand proves out."
+            },
+            {
+              "headline": "Post-Transformer leaps could compress timing",
+              "detail": "If a breakthrough architecture resolves reliability or enterprise agent security years earlier than expected, windows pegged to 2030–2031 could open ahead of schedule."
+            },
+            {
+              "headline": "Not financial or startup-investment advice",
+              "detail": "This chapter synthesizes historical software survival, SEC SaaS filings, and preregistered forecasts as academic strategic research — never personalized investment, legal, or career advice."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 13 · Archetype Scorer", "href": "/lens/13-saas-apocalypse?section=archetypes", "description": "Interactive custom weight radar & SMAA rank stability." },
+            { "label": "Lens 12 · Historical Analogs", "href": "/lens/12-software-history?section=ownership", "description": "Ownership ratchets, statutory laws & analog outcomes." },
+            { "label": "Lens 14 · Regime Couplings", "href": "/lens/14-synthesis?section=findings", "description": "Search all 119 E1–E5 empirical findings." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-09-verification",
+      "num": "09",
+      "title": "How This Research Was Verified (Trust & Method)",
+      "kicker": "You do not have to take a single sentence in this guide on faith. Every figure traces back to hashed raw downloads, automated validation gates, and zero-PII operational telemetry.",
+      "isFlagship": false,
+      "lenses": ["Lens 15 · Methodology", "Lens 04 · Source Archive"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Most AI essays mix screenshots, anonymous rumors, and cherry-picked demos. This observatory follows a strict **FAIR reproducible pipeline**: raw upstream data from **{{providerCount}} providers** ({{rawFilesTotal}} files, **{{rawBytesGb}} GB**, {{adaptersZeroAuth}}/{{adaptersTotal}} zero-auth adapters) is screened under PRISMA logs (**{{prismaSweeps}} sweeps**, **{{recordsScreened}}** screened → **{{recordsIncluded}}** included), normalized into strict Zod schemas, and anchored to **{{shaVerifiedCount}}/{{totalSources}}** SHA-256 verified sources across **{{uniqueDomains}}** web domains.",
+            "Every phase passed automated quality and hostile red-team review: **{{cellsAudited}}** zero-gap inventory cells checked with **{{unfilledGaps}} unfilled gaps**, **{{redteamRounds}} red-team rounds** fixing **{{defectsFixed}}/{{defectsFound}}** defects (100%), and **{{ciTestsPassing}} passing CI tests** ({{ciAssertionsPassing}} assertions). No raw benchmark prompts, copyrighted book bodies, weaponized exploits, personal emails, or local workstation paths enter the published dataset — operational telemetry stays strictly anonymized (`{{freezeTag}}` snapshot, {{activeHours180s}} active hrs, {{cacheHitPct}}% token cache hit)."
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "SHA-Verified Sources",
+              "value": "{{shaVerifiedCount}} / {{totalSources}}",
+              "caption": "{{uniqueDomains}} domains · {{waybackCount}} Wayback snapshots",
+              "tag": "Lens 04 & Lens 15",
+              "accent": "accent"
+            },
+            {
+              "label": "Zero-Gap Audits",
+              "value": "{{unfilledGaps}} gaps",
+              "caption": "{{cellsAudited}} inventory cells audited across 10 sweeps",
+              "tag": "Lens 15 · QA Pillar",
+              "accent": "primary"
+            },
+            {
+              "label": "Red-Team Defects Fixed",
+              "value": "{{defectsFixed}} / {{defectsFound}}",
+              "caption": "{{redteamRounds}} hostile audit rounds · {{ciTestsPassing}} CI tests",
+              "tag": "Lens 15 · Hardening",
+              "accent": "secondary"
+            },
+            {
+              "label": "Authored Dossier Corpus",
+              "value": "{{dossierWordsK}}k words",
+              "caption": "{{decisionsLogged}} logged editorial decisions · {{userOverrides}} overrides",
+              "tag": "Lens 15 · Governance",
+              "accent": "warning"
+            }
+          ]
+        },
+        {
+          "kind": "callout",
+          "tone": "info",
+          "text": "**Want to fact-check any number yourself?** Hit [kbd:⌘K] (or click *Jump* in the top bar) to jump straight to any lens, finding, or top-cited source — or open [link:Lens 04 · Source Archive|/lens/04-timeline?tab=sources] to filter all {{totalSources}} sources by domain, SHA hash, and citation count."
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Lens 15 · Ops Telemetry", "href": "/lens/15-methodology?section=qa", "description": "7-pillar crawl, PRISMA, decision, QA & quota observatory." },
+            { "label": "Lens 04 · Source Archive", "href": "/lens/04-timeline?tab=sources", "description": "Search all 4,177 primary sources & Wayback links." },
+            { "label": "Overview Cockpit", "href": "/", "description": "Return to the 15-lens Obsidian Telemetry HUD." }
+          ]
+        }
+      ]
+    }
+  ]
+}

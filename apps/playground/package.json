@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@astrojs/react": "^4.2.4",
-    "@fontsource/jetbrains-mono": "^5.2.0",
     "@tailwindcss/vite": "^4.1.17",
     "astro": "^5.16.4",
     "daisyui": "^5.0.0",

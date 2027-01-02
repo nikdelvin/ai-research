@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { EciPoint, OpennessBucket, ProgressPayload } from '@data/builders/progress'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -97,6 +98,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
     const { o1Chow, markers } = data.breaks
     const makeScatterItem = (pt: EciPoint) => ({
       value: [isoToMs(pt.date), pt.value] as [number, number],
+      ...(pt.isAnchor ? {} : { symbolSize: pt.isFrontier ? 7 : 5.5 }),
       pt
     })
 
@@ -171,8 +173,9 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         name: 'Closed API',
         type: 'scatter',
         symbolSize: 5.5,
+        labelLayout: { hideOverlap: true },
         itemStyle: { color: OPENNESS_COLORS.closed, opacity: 0.78 },
-        z: 3,
+        z: 5,
         data: regularByBucket.closed
       },
       {
@@ -180,7 +183,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         type: 'scatter',
         symbolSize: 5.5,
         itemStyle: { color: OPENNESS_COLORS.open_permissive, opacity: 0.8 },
-        z: 3,
+        z: 5,
         data: regularByBucket.open_permissive
       },
       {
@@ -188,7 +191,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         type: 'scatter',
         symbolSize: 5.5,
         itemStyle: { color: OPENNESS_COLORS.open_restricted, opacity: 0.8 },
-        z: 3,
+        z: 5,
         data: regularByBucket.open_restricted
       }
     )
@@ -211,9 +214,11 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
           name: 'Closed Frontier (n=25)',
           type: 'line',
           showSymbol: false,
+          silent: true,
+          tooltip: { show: false },
           step: 'end',
           lineStyle: { color: '#22d3ee', width: 2, opacity: 0.9 },
-          z: 4,
+          z: 2,
           data: frontierLine
         },
         {
@@ -221,8 +226,9 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
           type: 'line',
           showSymbol: false,
           silent: true,
+          tooltip: { show: false },
           lineStyle: { color: '#94a3b8', width: 1.5, type: 'dashed' },
-          z: 5,
+          z: 3,
           data: preLine
         },
         {
@@ -230,8 +236,9 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
           type: 'line',
           showSymbol: false,
           silent: true,
+          tooltip: { show: false },
           lineStyle: { color: '#fb7185', width: 1.75, type: 'dashed' },
-          z: 5,
+          z: 3,
           data: postLine
         }
       )
@@ -246,7 +253,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
           lineStyle: { width: 1, type: 'dotted' },
           label: {
             color: '#e4e4e7',
-            fontFamily: '"JetBrains Mono", monospace',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 9,
             position: 'insideEndTop',
             distance: 4
@@ -261,17 +268,13 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
     }
 
     return {
-      grid: { left: 48, right: 20, top: 44, bottom: 38 },
+      grid: { left: 50, right: 20, top: 58, bottom: 28 },
       legend: {
         top: 2,
         type: 'scroll',
         itemWidth: 12,
         itemHeight: 8
       },
-      dataZoom: [
-        { type: 'inside', xAxisIndex: 0 },
-        { type: 'slider', xAxisIndex: 0, height: 14, bottom: 4, borderColor: 'rgba(255,255,255,0.1)' }
-      ],
       tooltip: {
         trigger: 'item',
         formatter: (param: unknown) => {
@@ -323,40 +326,44 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
       readonly date: string
       readonly bucket: OpennessBucket
       readonly score: number
+      readonly isSota: boolean
     }
-    const items: BenchItem[] = []
+    const rawItems: Array<Omit<BenchItem, 'isSota'>> = []
     for (const [modelIdx, score] of selectedCurve.points) {
       const tuple = data.benchmarkModels[modelIdx]
       if (!tuple) continue
       const bucket = codeToBucket(tuple[3])
       if (!matchesOpenness(bucket, openness)) continue
-      items.push({ id: tuple[0], name: tuple[1], date: tuple[2], bucket, score })
+      rawItems.push({ id: tuple[0], name: tuple[1], date: tuple[2], bucket, score })
     }
-    items.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score)
+    rawItems.sort((a, b) => a.date.localeCompare(b.date) || b.score - a.score)
 
-    const byBucket: Record<OpennessBucket, Array<{ value: [number, number]; item: BenchItem }>> = {
+    const byBucket: Record<OpennessBucket, Array<{ value: [number, number]; symbolSize: number; item: BenchItem }>> = {
       closed: [],
       open_permissive: [],
       open_restricted: []
     }
     const sotaLine: Array<[number, number]> = []
     let best = Number.NEGATIVE_INFINITY
-    for (const item of items) {
-      const ms = isoToMs(item.date)
-      byBucket[item.bucket].push({ value: [ms, item.score], item })
-      if (item.score > best) {
-        best = item.score
-        sotaLine.push([ms, item.score])
+    for (const raw of rawItems) {
+      const ms = isoToMs(raw.date)
+      const isSota = raw.score > best
+      if (isSota) {
+        best = raw.score
+        sotaLine.push([ms, raw.score])
       }
+      const item: BenchItem = { ...raw, isSota }
+      byBucket[raw.bucket].push({ value: [ms, raw.score], symbolSize: isSota ? 7 : 6, item })
     }
 
-    const minDate = items[0]?.date ?? '2023-01-01'
+    const minDate = rawItems[0]?.date ?? '2023-01-01'
     const series: SeriesOption[] = [
       {
         name: 'Closed API',
         type: 'scatter',
         symbolSize: 6,
         itemStyle: { color: OPENNESS_COLORS.closed, opacity: 0.8 },
+        z: 5,
         data: byBucket.closed
       },
       {
@@ -364,6 +371,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         type: 'scatter',
         symbolSize: 6,
         itemStyle: { color: OPENNESS_COLORS.open_permissive, opacity: 0.8 },
+        z: 5,
         data: byBucket.open_permissive
       },
       {
@@ -371,6 +379,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         type: 'scatter',
         symbolSize: 6,
         itemStyle: { color: OPENNESS_COLORS.open_restricted, opacity: 0.8 },
+        z: 5,
         data: byBucket.open_restricted
       },
       {
@@ -378,8 +387,10 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         type: 'line',
         step: 'end',
         showSymbol: false,
+        silent: true,
+        tooltip: { show: false },
         lineStyle: { color: '#f4f4f5', width: 2 },
-        z: 4,
+        z: 2,
         data: sotaLine,
         ...(selectedCurve.humanBaseline !== null
           ? {
@@ -389,7 +400,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
                 lineStyle: { color: '#fbbf24', width: 1.5, type: 'dashed' },
                 label: {
                   color: '#fbbf24',
-                  fontFamily: '"JetBrains Mono", monospace',
+                  fontFamily: HUD_FONT_FAMILY,
                   fontSize: 10,
                   formatter: `Human ${selectedCurve.humanBaseline}%`
                 },
@@ -401,12 +412,8 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
     ]
 
     return {
-      grid: { left: 48, right: 20, top: 44, bottom: 38 },
+      grid: { left: 50, right: 20, top: 58, bottom: 28 },
       legend: { top: 2, type: 'scroll', itemWidth: 12, itemHeight: 8 },
-      dataZoom: [
-        { type: 'inside', xAxisIndex: 0 },
-        { type: 'slider', xAxisIndex: 0, height: 14, bottom: 4, borderColor: 'rgba(255,255,255,0.1)' }
-      ],
       tooltip: {
         trigger: 'item',
         formatter: (param: unknown) => {
@@ -420,7 +427,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
           }
           return [
             `<strong>${it.name}</strong>`,
-            `Score: ${it.score.toFixed(2)}%`,
+            `Score: ${it.score.toFixed(2)}%${it.isSota ? ' · SOTA' : ''}`,
             `${it.date} · ${OPENNESS_LABEL[it.bucket]}`,
             `<span style="color:#71717a">${selectedCurve.versionLabel} · independent</span>`
           ].join('<br/>')
@@ -484,42 +491,43 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/75 px-3 py-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Capability metric view">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'eci'}
-              className={`tab font-mono-tabular ${view === 'eci' ? 'tab-active text-primary' : ''}`}
-              onClick={() => updateView('eci')}
-            >
-              ECI (n={data.meta.eciCount})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === 'evals'}
-              className={`tab font-mono-tabular ${view === 'evals' ? 'tab-active text-primary' : ''}`}
-              onClick={() => updateView('evals')}
-            >
-              8 Independent Evals
-            </button>
-          </div>
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Capability metric view"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'eci'}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${view === 'eci' ? 'tab-active text-primary' : ''}`}
+            onClick={() => updateView('eci')}
+          >
+            ECI (n={data.meta.eciCount})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={view === 'evals'}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${view === 'evals' ? 'tab-active text-primary' : ''}`}
+            onClick={() => updateView('evals')}
+          >
+            8 Independent Evals
+          </button>
+        </div>
 
-          <fieldset className="flex items-center gap-1 border-0 p-0" aria-label="Filter by openness">
-            {(['all', 'closed', 'open'] as const).map((opt) => (
-              <button
-                key={opt}
-                type="button"
-                aria-pressed={openness === opt}
-                onClick={() => updateOpenness(opt)}
-                className={`btn btn-xs font-mono-tabular uppercase ${openness === opt ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/70'}`}
-              >
-                {opt}
-              </button>
-            ))}
-          </fieldset>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <select
+            aria-label="Filter by openness"
+            value={openness}
+            onChange={(e) => updateOpenness(e.target.value as OpennessFilter)}
+            className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+          >
+            <option value="all">Openness: All</option>
+            <option value="closed">Openness: Closed</option>
+            <option value="open">Openness: Open</option>
+          </select>
 
           {view === 'eci' ? (
             <>
@@ -527,7 +535,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
                 type="button"
                 aria-pressed={showCi === '1'}
                 onClick={() => updateCi(showCi === '1' ? '0' : '1')}
-                className={`btn btn-xs font-mono-tabular ${showCi === '1' ? 'btn-outline border-primary/50 text-primary' : 'btn-ghost border border-base-content/15 text-base-content/60'}`}
+                className={`btn btn-xs font-mono-tabular shrink-0 whitespace-nowrap ${showCi === '1' ? 'btn-outline border-primary/50 text-primary' : 'btn-ghost border border-base-content/15 text-base-content/60'}`}
               >
                 95% CI
               </button>
@@ -535,7 +543,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
                 type="button"
                 aria-pressed={showBreaks}
                 onClick={() => setShowBreaks((prev) => !prev)}
-                className={`btn btn-xs font-mono-tabular ${showBreaks ? 'btn-outline border-error/50 text-error' : 'btn-ghost border border-base-content/15 text-base-content/60'}`}
+                className={`btn btn-xs font-mono-tabular shrink-0 whitespace-nowrap ${showBreaks ? 'btn-outline border-error/50 text-error' : 'btn-ghost border border-base-content/15 text-base-content/60'}`}
               >
                 Breaks
               </button>
@@ -545,7 +553,7 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
               aria-label="Select independent benchmark"
               value={benchSlug}
               onChange={(e) => updateBench(e.target.value as BenchmarkSlug)}
-              className="select select-xs font-mono-tabular border-base-content/20 bg-base-300"
+              className="select select-xs select-bordered font-mono-tabular max-w-[15rem] bg-base-300 pr-8 text-xs"
             >
               {data.benchmarkCurves.map((c) => (
                 <option key={c.slug} value={c.slug}>
@@ -554,18 +562,6 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
               ))}
             </select>
           )}
-        </div>
-
-        <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 text-[10px]">
-          <span className="badge badge-outline badge-xs border-error/40 text-error">
-            o1 Chow F={o1Chow.fStat.toFixed(2)} · p={formatPValue(o1Chow.pValue)} · {o1Chow.slopeRatio.toFixed(2)}×
-          </span>
-          <span className="badge badge-outline badge-xs border-warning/40 text-warning">
-            QA supF={qaPeak.fStat.toFixed(2)} ({qaPeak.label.slice(0, 10)})
-          </span>
-          <span className="badge badge-ghost badge-xs text-base-content/65">
-            DW={durbinWatson?.toFixed(3) ?? '—'} · Late +{lateSlope?.toFixed(2) ?? '—'}/yr
-          </span>
         </div>
       </div>
 
@@ -591,6 +587,18 @@ export const CapabilityHeroChart = ({ data }: CapabilityHeroChartProps) => {
         }
         sourceBadge={view === 'eci' ? 'epoch_eci' : 'evals (indep)'}
       />
+
+      <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 px-1 text-[10px]">
+        <span className="badge badge-outline badge-xs border-error/40 text-error">
+          o1 Chow F={o1Chow.fStat.toFixed(2)} · p={formatPValue(o1Chow.pValue)} · {o1Chow.slopeRatio.toFixed(2)}×
+        </span>
+        <span className="badge badge-outline badge-xs border-warning/40 text-warning">
+          QA supF={qaPeak.fStat.toFixed(2)} ({qaPeak.label.slice(0, 10)})
+        </span>
+        <span className="badge badge-ghost badge-xs text-base-content/65">
+          DW={durbinWatson?.toFixed(3) ?? '—'} · Late +{lateSlope?.toFixed(2) ?? '—'}/yr
+        </span>
+      </div>
     </div>
   )
 }

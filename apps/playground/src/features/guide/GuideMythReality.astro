@@ -10,32 +10,32 @@ export interface MythRealityPair {
 
 interface Props {
   items: readonly MythRealityPair[]
+  mythLabel: string
+  realityLabel: string
 }
 
-const { items } = Astro.props
+const { items, mythLabel, realityLabel } = Astro.props
 ---
 
 <div class="flex flex-col gap-3">
   {
     items.map((pair) => (
       <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div class="relative border border-error/30 bg-base-200/75 p-4">
+        <div class="relative border border-error/30 bg-base-200/85 p-4">
           <div class="mb-1.5 flex items-center gap-2">
-            <span class="badge badge-outline badge-error badge-xs font-mono-tabular uppercase">Common Myth</span>
+            <span class="badge badge-outline badge-error badge-xs font-mono-tabular uppercase">{mythLabel}</span>
           </div>
           <p class="text-sm leading-relaxed text-base-content/85">{pair.myth}</p>
         </div>
 
-        <div class="relative border border-success/30 bg-base-200/75 p-4">
+        <div class="relative border border-success/30 bg-base-200/85 p-4">
           <div class="mb-1.5 flex items-center justify-between gap-2">
-            <span class="badge badge-outline badge-success badge-xs font-mono-tabular uppercase">
-              Empirical Reality
-            </span>
+            <span class="badge badge-outline badge-success badge-xs font-mono-tabular uppercase">{realityLabel}</span>
             {pair.proofHref && pair.proofLabel && (
               <a
                 href={withBase(pair.proofHref)}
                 data-astro-prefetch
-                class="font-mono-tabular text-[10px] text-primary hover:underline"
+                class="font-mono-tabular text-[10px] text-base-content/85 hover:text-base-content hover:underline"
               >
                 {pair.proofLabel} →
               </a>

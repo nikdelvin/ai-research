@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { CorporaPayload } from '@data/builders/corpora'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import { humanizeToken, unpackBooks } from './corpora-engine'
@@ -102,7 +103,7 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
             label: {
               show: true,
               position: 'right',
-              fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+              fontFamily: HUD_FONT_FAMILY,
               fontSize: 9,
               color: '#a1a1aa',
               formatter: (params: unknown) => {
@@ -159,7 +160,7 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
             label: {
               show: true,
               position: 'right',
-              fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+              fontFamily: HUD_FONT_FAMILY,
               fontSize: 9,
               color: '#a1a1aa',
               formatter: (params: unknown) => {
@@ -238,11 +239,11 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
           return `<strong>${categories[idx] ?? ''}</strong><br/>${notes[idx] ?? ''}`
         }
       },
-      grid: { left: 56, right: 24, top: 44, bottom: 48 },
+      grid: { left: 56, right: 24, top: 54, bottom: 52 },
       xAxis: {
         type: 'category',
         data: categories,
-        axisLabel: { fontSize: 10, interval: 0 }
+        axisLabel: { fontSize: 9.5, interval: 0, width: 110, overflow: 'break' }
       },
       yAxis: {
         type: 'value',
@@ -350,8 +351,8 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="join">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70" aria-label="Corpora hero view">
           {(
             [
               ['waves', 'Waves 1→2→3'],
@@ -362,7 +363,9 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
             <button
               key={key}
               type="button"
-              className={`join-item btn btn-xs font-mono-tabular ${heroMode === key ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+              role="tab"
+              aria-selected={heroMode === key}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${heroMode === key ? 'tab-active text-primary' : ''}`}
               onClick={() => {
                 setHeroMode(key)
                 writeUrlParam('heroMode', key, 'waves')
@@ -371,16 +374,6 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
               {label}
             </button>
           ))}
-        </div>
-
-        <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 text-[10px] text-base-content/70">
-          <span className="badge badge-outline badge-xs border-accent/40 text-accent">
-            50-step p=0.95: {ckpt.unverifiedEndToEndPct}% → {ckpt.checkpointedEndToEndPct}% k=5 (
-            {ckpt.reliabilityGainFactor}×)
-          </span>
-          <span className="badge badge-outline badge-xs border-info/40 text-info">
-            MCP 50→5 p=0.98: {mcp.rawGuiSuccessPct}% → {mcp.mcpApiSuccessPct}% ({mcp.gainFactor}×)
-          </span>
         </div>
       </div>
 
@@ -394,6 +387,16 @@ export const CorporaWavesHero = ({ data }: CorporaWavesHeroProps) => {
         csvRows={csvRows}
         csvFilename={`corpora-hero-${heroMode}.csv`}
       />
+
+      <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 px-1 text-[10px] text-base-content/70">
+        <span className="badge badge-outline badge-xs border-accent/40 text-accent">
+          50-step p=0.95: {ckpt.unverifiedEndToEndPct}% → {ckpt.checkpointedEndToEndPct}% k=5 (
+          {ckpt.reliabilityGainFactor}×)
+        </span>
+        <span className="badge badge-outline badge-xs border-info/40 text-info">
+          MCP 50→5 p=0.98: {mcp.rawGuiSuccessPct}% → {mcp.mcpApiSuccessPct}% ({mcp.gainFactor}×)
+        </span>
+      </div>
     </div>
   )
 }

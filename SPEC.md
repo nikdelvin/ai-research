@@ -1,9 +1,9 @@
 # `ai-research` — Master Technical and Scientific Specification
 
-> **Version**: `1.10.0-spec` (13-Paper / 15-Lens / 67-Table / 161-Step Program incl. Ring 3C Paper VIII, Ring 3D Paper IX, Ring 2C Paper X Software History & Ownership, Ring 2D Paper XI AI SaaS Apocalypse & Post-AI Architecture, Paper XII Cross-Domain Epilogue & Ring M Paper XIII Methodological Appendix & Meta-Science of Autonomous Human–AI Research; Phases 2–12 Complete: `87,324` Canonical Rows Across `67` Populated / `67` Registered Tables, `33,545` FTS5 Rows, `4,177/4,177` Local Source `.md` [`282` Open-Cards + `3,895` Digests, `1,468` OpenAlex-Cited], **Ring 1A** `1,199` Deduplicated Models `0 / 17,985` `unfilled_gap` & `9,162` Evals, **Ring 1B** 5-Domain `0 / 1,312` `unfilled_gap`, **Phase 4** 11-Domain `0 / 7,856` `unfilled_gap`, **Phase 5 (Ring 2B)** 10-Domain `0 / 2,846` `unfilled_gap`, **Phase 6 (Ring 3B)** 7-Domain `0 / 3,940` `unfilled_gap`, **Phase 7 (Ring 3A)** 10-Domain `0 / 1,886` `unfilled_gap`, **Phase 8 (Ring 3C)** 7-Domain `0 / 2,118` `unfilled_gap`, **Phase 9 (Ring 3D)** 7-Domain `0 / 2,499` `unfilled_gap`, **Phase 10 (Ring 2C)** 7-Domain `0 / 6,488` `unfilled_gap`, **Phase 11 (Ring 2D)** 8-Domain `0 / 8,648` `unfilled_gap` [`1,446` Entities, `594` Sources (`0` Open-Cards + `594` Digests, `214/214` OpenAlex w/ Count+Velocity = `859,595` Cites, `590` Disk-Verified SHAs + `4` Honest WAF-403/JS `null` SHAs), `679` `saas_market_panel` (`159` `undisclosed_proprietary` NDR), `9` `post_ai_archetypes`, `200` `sup-p1103-*` `software_supply_series` (`75` Series), `31` `software_and_saas_evolution` Forecasts, `17` Phase 11 Vendor/Steward Orgs, `16` Milestones, `9` `P11.*` Findings + `2` `empirically_observed` Mechanisms + `3` Non-Ring-2 Blockers, `11` Ring 2D `content/software/` Files], `90/90` Zero-Auth Zero-Diff Adapters + `1` Optional `.env` Adapter = `91` Adapters, `15/15` Live Observatory Lenses, `87` SQL / `88` JSON Views, `67` Parquet, Croissant `0.12.0-phase12` & Pass `3e` / `4a–4cn` Scientific-Integrity Suite)  
+> **Version**: `1.10.0-spec` (13-Paper / 15-Lens / 67-Table / 180-Step Program incl. Ring 3C Paper VIII, Ring 3D Paper IX, Ring 2C Paper X Software History & Ownership, Ring 2D Paper XI AI SaaS Apocalypse & Post-AI Architecture, Paper XII Cross-Domain Epilogue & Ring M Paper XIII Methodological Appendix & Meta-Science of Autonomous Human–AI Research; Phases 2–12 Complete: `87,324` Canonical Rows Across `67` Populated / `67` Registered Tables, `33,545` FTS5 Rows, `4,177/4,177` Local Source `.md` [`282` Open-Cards + `3,895` Digests, `1,468` OpenAlex-Cited], **Ring 1A** `1,199` Deduplicated Models `0 / 17,985` `unfilled_gap` & `9,162` Evals, **Ring 1B** 5-Domain `0 / 1,312` `unfilled_gap`, **Phase 4** 11-Domain `0 / 7,856` `unfilled_gap`, **Phase 5 (Ring 2B)** 10-Domain `0 / 2,846` `unfilled_gap`, **Phase 6 (Ring 3B)** 7-Domain `0 / 3,940` `unfilled_gap`, **Phase 7 (Ring 3A)** 10-Domain `0 / 1,886` `unfilled_gap`, **Phase 8 (Ring 3C)** 7-Domain `0 / 2,118` `unfilled_gap`, **Phase 9 (Ring 3D)** 7-Domain `0 / 2,499` `unfilled_gap`, **Phase 10 (Ring 2C)** 7-Domain `0 / 6,488` `unfilled_gap`, **Phase 11 (Ring 2D)** 8-Domain `0 / 8,648` `unfilled_gap` [`1,446` Entities, `594` Sources (`0` Open-Cards + `594` Digests, `214/214` OpenAlex w/ Count+Velocity = `859,595` Cites, `590` Disk-Verified SHAs + `4` Honest WAF-403/JS `null` SHAs), `679` `saas_market_panel` (`159` `undisclosed_proprietary` NDR), `9` `post_ai_archetypes`, `200` `sup-p1103-*` `software_supply_series` (`75` Series), `31` `software_and_saas_evolution` Forecasts, `17` Phase 11 Vendor/Steward Orgs, `16` Milestones, `9` `P11.*` Findings + `2` `empirically_observed` Mechanisms + `3` Non-Ring-2 Blockers, `11` Ring 2D `content/software/` Files], `90/90` Zero-Auth Zero-Diff Adapters + `1` Optional `.env` Adapter = `91` Adapters, `15/15` Live Observatory Lenses, `87` SQL / `88` JSON Views, `67` Parquet, Croissant `0.12.0-phase12` & Pass `3e` / `4a–4cn` Scientific-Integrity Suite)  
 > **Status**: Executing Atomic Roadmap ([ROADMAP.md](./ROADMAP.md)) · Clean-Session Guide ([AGENTS.md](./AGENTS.md))  
 > **Scope**: Empirical AI Progression (2017–Present), Global Training-Data Universe, Physical & Macroeconomic Sustainability (1840–Present), Embodied AI & Repetitive-Workspace Labor Replacement (2015–2040+), Long-Durée Historical/Geopolitical Cycles, Documentary Psychobiography & Power Networks (*Figures Behind*), Modular Biological Neural Subsystems & Inverse-Moravec Cognitive Prosthetics (*Paper VIII*), Neuromodulatory Drives & Performative Niche-Construction Power Equilibria (*Paper IX*), History of Software & Digital Ownership Erosion (*Paper X*, `1948–2026+`), AI-Era "SaaS Apocalypse" & `2026–2031` Post-AI Product Architecture (*Paper XI*), Multi-Decade Trajectory Forecasting (2025–2040+), Cross-Domain Coupled-System Synthesis (*Paper XII*), and Meta-Science of Autonomous Human–AI Research (*Paper XIII*)  
-> **Architecture**: Hybrid Data-First Repository (`Bun/TypeScript` + `Zod v4` + `bun:sqlite`/Parquet + Custom `Astro 5 / React 19 / Tailwind v4 / daisyUI v5 / Apache ECharts` Obsidian Telemetry HUD 15-Lens Observatory + `Python/uv/PyMC/Quarto` 13-Paper Statistical Suite)
+> **Architecture**: Unified Web-Native Data-First Repository (`Bun/TypeScript` + `Zod v4` + `bun:sqlite`/Parquet + Custom `Astro 5 / React 19 / Tailwind v4 / daisyUI v5 / Apache ECharts / self-hosted KaTeX` Observatory: `15` Lenses, Bilingual Guide, `13` EN/RU Web-Native Papers & Bilingual `llms.txt`/`.md` Exports)
 
 ---
 
@@ -172,17 +172,17 @@ flowchart LR
     end
 
     subgraph Surfaces["Research and Publication Surfaces"]
-        UI["Custom Astro 5 + React 19\nObsidian Telemetry HUD (15 Lenses)"]
-        CLI["Bun CLI Query and Audit Tool"]
-        SCI["analysis/ and manuscript/\n(Python uv, PyMC IRT, Econometrics,\nQuarto/LaTeX -> Papers I-V)"]
+        UI["Custom Astro 5 + React 19\nObsidian Telemetry HUD\n(15 Lenses, Guide & 13 EN/RU Papers)"]
+        CLI["Bun CLI Query & Analyzers\n(25+ analyze:* + diff + corpus-stats)"]
+        LLM["Static Bilingual llms.txt & .md\n(/llms.txt, /ru/llms.txt,\n/guide.md, /lenses/*.md, /papers/*.md)"]
     end
 
     S1 & S2 & S3 & S4 --> A --> B --> C
     C -- "Human Review and Merge" --> D1 & D2 & D3 & D4 & D5 & D6
     Z -. "Validates" .-> D1 & D2 & D3 & D4 & D5 & D6
     D1 & D2 & D3 & D4 & D5 & D6 --> DB & JSON
-    DB --> CLI & SCI
-    JSON & D6 --> UI
+    DB --> CLI & LLM
+    JSON & D6 --> UI & LLM
 ```
 
 ### 3.2 Target Repository File Structure
@@ -305,34 +305,11 @@ ai-research/
 │   └── cli/                               # Bun CLI (`validate`, `sync`, `build:db`, `query`, `audit`)
 │
 ├── apps/
-│   └── playground/                        # Custom Astro 5 + React 19 Obsidian Telemetry HUD (15 Lenses)
-│
-├── analysis/                              # Isolated Python (uv) Reproducible Statistical Science Layer
-│   ├── pyproject.toml                     # uv lockfile: duckdb, polars, pymc, arviz, scipy, statsmodels
-│   ├── irt_capability.py                  # Bayesian IRT latent capability & structural-break changepoints
-│   ├── growth_accounting.py               # 4-factor growth decomposition & compute-normalized frontiers
-│   ├── domain_variance.py                 # Per-field token × formalization × RLVR mixed-effects models
-│   ├── bubble_cliometrics.py              # Historical CapEx/GDP, depreciation breakeven & demand sims
-│   ├── cognitive_bandwidth.py             # Ring 3C evolutionary-onset vs. silicon-bandwidth regressions
-│   ├── evolutionary_equilibria.py         # Ring 3D replicator dynamics & performative niche lock-in sims
-│   ├── software_history.py                # Ring 2C Kaplan-Meier/Cox survival & ownership-revocability models
-│   ├── saas_apocalypse.py                 # Ring 2D SaaS panel regressions & post-AI archetype sensitivity
-│   ├── bias_and_brier.py                  # Selective reporting bias, Δ_hype & Brier/log-loss calibration
-│   └── figures/                           # Deterministic publication-grade PDF/SVG figures & LaTeX tables
-│
-├── manuscript/                            # Quarto / LaTeX Sources for Concentric 13-Paper Program
-│   ├── paper-1-epochs-scaling/
-│   ├── paper-2-training-data-fields/
-│   ├── paper-3-infra-debt-bubbles/
-│   ├── paper-4-history-geopolitics-tfp/
-│   ├── paper-5-validity-trajectories/
-│   ├── paper-6-robotics-labor-replacement/
-│   ├── paper-7-figures-behind/
-│   ├── paper-8-modular-brains-bandwidth/
-│   ├── paper-9-neurochemistry-power-equilibria/
-│   ├── paper-10-software-history-ownership/
-│   ├── paper-11-saas-apocalypse-post-ai-software/
-│   └── paper-12-cross-domain-synthesis/
+│   └── playground/                        # Custom Astro 5 + React 19 Obsidian Telemetry HUD
+│       ├── src/pages/{,ru/}               # /, /guide, /lens/01..15 & /papers/01..13 (EN + RU)
+│       ├── src/features/papers/           # Shared Web Paper components + self-hosted KaTeX + @media print
+│       ├── scripts/build-llms.ts          # Static EN/RU llms.txt & .md extraction pipeline
+│       └── public/                        # Static /llms.txt, /llms-full.txt, /guide.md, /lenses/*.md, /papers/*.md (+ /ru/)
 │
 ├── staging/                               # Reviewed PR diffs written by sync adapters before canonical merge
 ├── dist/                                  # GITIGNORED derived build outputs (SQLite FTS5, Parquet, JSON, Croissant)
@@ -1094,16 +1071,15 @@ Standardized search query templates used during scheduled sweeps and release-day
 1. **Dual-Track Coverage**: `bun run extract:methodology` ingests both interactive human+agent sessions (Day 0 onward, incl. subagents) and autonomous sidecar runner ticks (Phases `4–13`, incl. subagents), joined with `git log`, `.cache/phase-runner/state.json`, `runs/`, `data/audits/prisma-logs.jsonl`, and compiled SQLite stats.
 2. **Strict Turn-Bounded Active-Time Accounting**: Active agentic duration sums strictly bounded LLM inference + tool execution intervals, excluding human reading/thinking gaps, cron sleep, and quota-wall pauses. Every session publishes deterministic `60s` / `180s` (primary) / `300s` inter-event cap sensitivity bounds (`active_sensitivity_60s_seconds <= active_agentic_seconds <= active_sensitivity_300s_seconds <= wall_clock_seconds`).
 3. **Mechanical Zero-PII Sanitization**: Before writing to `data/methodology/`, session IDs are one-way SHA-hashed (`sess-<12-16 hex>`); all raw prompts, local workstation paths (`/Users/...`, `/home/...`, and local `file:` URIs), email addresses, secrets, and unhashed UUIDs are stripped and mechanically rejected by `.strict()` Zod v4 validators (`packages/schema/src/methodology.ts`).
-4. **Two-Stage Pre-Squash Clean-Room Freeze**: Initial Phases `0–12` telemetry extraction, deterministic `bun run analyze:methodology` metrics, and Lens 15 dashboard views run in `P12.16` (`freeze_tag: "phase12_initial"`), followed by Python/SVG `analysis/methodology_audit.py` and Paper XIII compilation in `P13.25–P13.26`. Immediately before `P13.29` squashes private git history and flips the repo public, `P13.28` executes a final freeze (`--freeze phase13_pre_squash_final`), refreshes `analysis/methodology_audit.py` + Paper XIII + Lens 15 views, and certifies clean-room reproducibility strictly from sanitized `data/methodology/` tables with zero dependency on local brain logs or pre-squash git commits.
+4. **Two-Stage Pre-Squash Clean-Room Freeze**: Initial Phases `0–12` telemetry extraction, deterministic `bun run analyze:methodology` metrics, and Lens 15 dashboard views run in `P12.16` (`freeze_tag: "phase12_initial"`), followed by Web Paper XIII (EN `P13.15` & RU `P13.30`) and `llms.txt`/`.md` exports (`P13.02`). Immediately before `P13.32` squashes private git history and flips the repo public, `P13.31` executes a final freeze (`--freeze phase13_pre_squash_final`), refreshes `bun run analyze:methodology`, Lens 15 (EN/RU), Paper XIII (EN/RU), and `/llms.txt` + `/ru/llms.txt` bundles, and certifies clean-room reproducibility strictly from sanitized `data/methodology/` tables with zero dependency on local brain logs or pre-squash git commits.
 
 ---
 
 ## 13. Statistical Reproducibility, FAIR Compliance, and Concentric 13-Paper Publication Program
 
-### 13.1 Dual-Runtime Boundary Contract
+### 13.1 Unified Bun/TypeScript + Astro Web-Native Runtime Contract
 
-- **Bun + TypeScript (`packages/`, `apps/playground/`)**: Owns all schema definitions (`67` registered tables), upstream ingestion adapters, entity resolution, CI validation, SQLite FTS5 + Parquet export, CLI queries, and static 15-Lens web observatory rendering.
-- **Python (`uv` + `analysis/`, `manuscript/`)**: Strictly read-only consumer of `dist/ai-research.sqlite` and `dist/parquet/*.parquet`. Runs deterministic seeded Bayesian IRT (`PyMC`/`ArviZ`), structural-break changepoint tests, hierarchical mixed-effects variance decomposition, cliometric regressions, robotics unit-economics & dual-front unemployment Monte Carlo simulations (`analysis/robotics_labor.py`), power-network centrality & stance-alignment models (`analysis/figures_network.py`), evolutionary-recency bandwidth regressions (`analysis/cognitive_bandwidth.py`), performative niche-construction replicator-dynamics simulations (`analysis/evolutionary_equilibria.py`), software-history Kaplan-Meier/Cox survival & ownership models (`analysis/software_history.py`), SaaS-apocalypse panel regressions & post-AI archetype sensitivity (`analysis/saas_apocalypse.py`), Brier/log-loss calibration curves, the cross-ring coupled feedback-loop & joint Regime A–E posterior synthesis engine (`analysis/cross_domain_synthesis.py`), and the Ring M meta-science telemetry & quality-assurance audit (`analysis/methodology_audit.py`), exporting publication-ready vector figures (`PDF`/`SVG`) and `LaTeX` tables directly into `manuscript/paper-{1..13}/`.
+- **Bun + TypeScript (`packages/`, `apps/playground/`)**: Single repository runtime owning all `67` registered Zod v4 schemas, upstream ingestion adapters, entity resolution, CI validation, SQLite FTS5 + `dist/parquet/*.parquet` exports (kept FAIR-ready for external Python/DuckDB replication), all 25+ deterministic statistical analyzers (`analyze:*`, `synthesis`, `score-forecasts`, `macro-audit`, `audit-claims`), the static Obsidian Telemetry HUD (`15` lenses, bilingual Executive Guide, `13` EN/RU web-native monographs with self-hosted offline **KaTeX** LaTeX math + interactive **Apache ECharts** + `@media print` PDF styling), and bilingual static **`llms.txt` / `.md` extraction** (`apps/playground/scripts/build-llms.ts`). Standalone Python/`uv`/Quarto PDF compilation is retired from the in-repo Phase 13 build path.
 
 ### 13.2 FAIR Data Compliance and Zenodo Release Discipline
 
@@ -1135,7 +1111,7 @@ Standardized search query templates used during scheduled sweeps and release-day
 
 ### 15.1 Fifteen Core Custom Astro 5 + React 19 Observatory Lenses (*Obsidian Telemetry HUD*)
 
-Built as a static-deployable custom **Astro 5 (`<ClientRouter />` View Transitions + `data-astro-prefetch`) + React 19 + Tailwind v4 + daisyUI v5 (`obsidian-hud` theme) + Apache ECharts (`echarts`)** observatory following **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)**: `1` Executive Overview (`/`) + `15` dedicated routes (`/lens/01-progress` … `/lens/15-methodology`), each backed by a build-time segregated JSON slice (`<= 250 KB/route` derived from `dist/views/*.json`) and `content/` Markdown collections:
+Built as a static-deployable custom **Astro 5 (`<ClientRouter />` View Transitions + `data-astro-prefetch`) + React 19 + Tailwind v4 + daisyUI v5 (`obsidian-hud` theme) + Apache ECharts (`echarts`) + self-hosted offline KaTeX** observatory following **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)**: `1` Executive Overview (`/`, `/ru/`), bilingual Executive Guide (`/guide`, `/ru/guide`), `15` dedicated lens routes (`/lens/01-progress` … `/lens/15-methodology` + `/ru/lens/*`), `13` web-native academic monographs (`/papers` + `/papers/01-epochs-scaling` … `/papers/13-methodology-agentic-science` + `/ru/papers/*`), and static bilingual AI-ready exports (`/llms.txt`, `/llms-full.txt`, `/ru/llms.txt`, `/ru/llms-full.txt`, `/guide.md`, `/lenses/*.md`, `/papers/*.md`, and `/ru/*`), each HTML route backed by a build-time segregated JSON slice (`<= 250 KB/route` derived from `dist/views/*.json`) and `content/` Markdown collections:
 
 1. **Lens 1 — Progress, Epochs, and 4-Factor Growth Explorer**: Interactive Bayesian IRT capability curves with 95% credible intervals, structural-break epoch markers, 4-factor growth decomposition, METR 50%/80% time-horizon curves, benchmark saturation waves, and biological efficiency comparison.
 2. **Lens 2 — Model Lineage and Side-by-Side Diff**: Interactive family genealogy tree (2017 Transformer → modern frontier & open-weight families) + side-by-side comparison of architecture, active/total params, effective context, openness level, release cards, and harness-matched evals.
@@ -1171,8 +1147,9 @@ Built as a static-deployable custom **Astro 5 (`<ClientRouter />` View Transitio
 - `bun run analyze:power-equilibria [--json]` — Run Ring 3D closed-form replicator-dynamics & performative niche-construction phase thresholds (`P9.05`).
 - `bun run analyze:software-history [--json]` — Compute Ring 2C Kaplan-Meier software survival curves, hazard ratios, and ownership-revocability transitions (`P10.09`).
 - `bun run analyze:saas-apocalypse [--json]` — Compute Ring 2D SaaS NDR/multiple/CAC regime shifts and `9`-archetype sensitivity rankings (`P11.08`).
-- `bun run extract:methodology [--freeze <tag>]` — Extract zero-PII dual-track research telemetry, phase rollups, hybrid weekly-quota deltas, and quality-audit records into `data/methodology/` (Ring M — `P12.16` / `P13.28`).
-- `bun run analyze:methodology [--json]` — Run deterministic Ring M active-time sensitivity, token/cost-proxy, PRISMA provenance, and red-team defect-decay suite (`P12.16` / `P13.25`).
+- `bun run extract:methodology [--freeze <tag>]` — Extract zero-PII dual-track research telemetry, phase rollups, hybrid weekly-quota deltas, and quality-audit records into `data/methodology/` (Ring M — `P12.16` / `P13.31`).
+- `bun run analyze:methodology [--json]` — Run deterministic Ring M active-time sensitivity, token/cost-proxy, PRISMA provenance, and red-team defect-decay suite (`P12.16` / `P13.15`).
+- `bun run playground:llms` — Build static bilingual `/llms.txt`, `/llms-full.txt`, `/ru/llms.txt`, `/ru/llms-full.txt`, `/guide.md`, `/lenses/*.md`, and `/papers/*.md` (EN & RU) exports into `apps/playground/public/` (`P13.02` / `P13.17`).
 - `bun run synthesis [--ring <ring>] [--kind <finding_kind>]` — Summarize living `Paper XII` cross-ring feedback loops and verified `E1–E5` findings from `v_synthesis_findings`.
 
 ### 15.3 Explicit Non-Goals (Out of Core Scope)
@@ -1186,7 +1163,7 @@ Built as a static-deployable custom **Astro 5 (`<ClientRouter />` View Transitio
 
 ## 16. Phased Roadmap and First Concrete Steps (Phase 0 to Phase 13)
 
-Execution follows the **Concentric Layered Architecture** so Ring 1 produces working validated data immediately while Rings 2–4, Ring X, and Ring M layer cleanly without stalling delivery. For the granular **160-step atomic work-unit ledger**, clean-session rules, and copy-paste prompts, see **[ROADMAP.md](./ROADMAP.md)**, **[AGENTS.md](./AGENTS.md)**, and **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)**.
+Execution follows the **Concentric Layered Architecture** so Ring 1 produces working validated data immediately while Rings 2–4, Ring X, and Ring M layer cleanly without stalling delivery. For the granular **180-step atomic work-unit ledger**, clean-session rules, and copy-paste prompts, see **[ROADMAP.md](./ROADMAP.md)**, **[AGENTS.md](./AGENTS.md)**, and **[STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)**.
 
 | Phase | Scope & Deliverables | Definition of Done |
 | :--- | :--- | :--- |
@@ -1202,8 +1179,8 @@ Execution follows the **Concentric Layered Architecture** so Ring 1 produces wor
 | **Phase 9: Ring 3D — *Neurochemical Drives, Performative Niche Construction & Power Equilibria* (`P9.01`–`P9.06`)** | Conserved neuromodulatory drive circuits (`neuromodulatory-loops.yaml`), Performative Niche Construction & Active Inference, balanced Power-ESS vs. Nowak/Ostrom/open-weight commons case ledger (`niche-construction-equilibria.jsonl`), structural non-moralism audit, `bun run analyze:power-equilibria`, and pre-registered coordination forecasts (**Paper IX**). | Validated `data/evolutionary-dynamics/` tables + `P9.01`–`P9.06` dossiers + forecasts passing `bun run ci`. |
 | **Phase 10: Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion* (`P10.01`–`P10.10`)** | Dual-layer `1948–2026+` registry supply census + `240–310` balanced surviving/failed cohort across 4 segments, perpetual-to-subscription switch forensics, digital-ownership revocations & laws (*Stop Killing Games*, CA `AB 2426`, EU DCD), 55-yr release-cycle compression, and `bun run analyze:software-history` (**Paper X**). | Validated `data/software/` Ring 2C tables + `P10.01`–`P10.10` dossiers passing `bun run ci`. |
 | **Phase 11: Ring 2D — *AI-Era "SaaS Apocalypse" & 2026–2031 Post-AI Product Architecture* (`P11.01`–`P11.09`)** | Audited `SEC EDGAR` `30+` public SaaS panel, NDR/EV-NTM/CAC/pricing pivots, AI micro-SaaS oversupply/churn, build-vs-buy vs. compliance moats, local-first/open-core resurgence, scored `9`-archetype `2026–2031` builder matrix, `4–5` yr timing framework, `bun run analyze:saas-apocalypse`, and `2027–2035+` forecasts (**Paper XI**). | Validated `data/software/` Ring 2D tables + `P11.01`–`P11.09` dossiers + forecasts passing `bun run ci`. |
-| **Phase 12: 15-Lens Interactive Scientific Report & Segregated Stats Observatory (`P12.01`–`P12.16`)** | `apps/playground/` custom **Astro 5** (`<ClientRouter />`) + React 19 + Tailwind v4/daisyUI v5 (`obsidian-hud`) + Apache ECharts (`echarts`) static observatory (`DESIGN_SYSTEM.md`) implementing `/` + all **15 Core Lenses** (`/lens/01-progress`…`/lens/15-methodology`, `<= 250 KB/route` build-time slices, deterministic `bun run synthesis` in `P12.15`, and `phase12_initial` telemetry + `bun run analyze:methodology` in `P12.16`). Skips Convergence Waves (`0` CW) with `max 2` Red-Team rounds. | Static Astro scientific report built cleanly over `dist/views/*.json` with interactive charts across all 15 Lenses and zero runtime backend. |
-| **Phase 13: Python / Quarto Publication SVG Figures, 13-Paper Monograph Program, CLI Expansion & Public Release Gate (`P13.01`–`P13.29`)** | Isolated Python `uv` `analysis/` suite (`P13.01–P13.12`, `P13.23`, `P13.25` exporting vector SVG/PDF `fig1_*`–`fig13_*`); `manuscript/paper-{1..13}/` Quarto/LaTeX drafts (`P13.13–P13.22`, `P13.24`, `P13.26`); remaining CLI commands (`P13.27`); clean-room red-team audit + final pre-squash Phase `0–13` telemetry freeze (`P13.28`); history squash, private → public flip, static deploy, and Zenodo `v1.0.0` DOI (`P13.29`). | Public static observatory live, all 13 papers & vector SVG figures reproducible from `dist/parquet/*.parquet`, zero PII/license/contamination/Goldwater/pop-neuroscience/survivorship violations. |
+| **Phase 12: 15-Lens Interactive Observatory, Bilingual Guide & Russian Localization (`P12.01`–`P12.33`)** | `apps/playground/` custom **Astro 5** (`<ClientRouter />`) + React 19 + Tailwind v4/daisyUI v5 (`obsidian-hud`) + Apache ECharts (`echarts`) static observatory (`DESIGN_SYSTEM.md`) implementing `/` + all **15 Core Lenses** (`P12.01–P12.16`, `<= 250 KB/route` slices, `bun run synthesis`, `phase12_initial` telemetry & `bun run analyze:methodology`), plus Phase 12B bilingual `/guide` & `/ru/guide`, header `EN | RU` switcher, `/ru/`, and RU lens localizations (`P12.17–P12.33`). | `34/34` bilingual routes (`/` + `/guide` + `15` lenses × `EN`/`RU`) built cleanly over `dist/views/*.json` with zero runtime backend. |
+| **Phase 13: Web-Native 13-Paper Monograph Program (EN/RU), Bilingual `llms.txt`/MD Extraction, CLI Parity & Public Release Gate (`P13.01`–`P13.32`)** | Phase 13A: Astro Web Papers shell + offline KaTeX + `@media print` (`P13.01`), bilingual `llms.txt`/`.md` static extraction & Copy/Download controls (`P13.02`), `13` atomic EN web papers (`P13.03–P13.15`), and remaining CLI commands `diff`/`corpus-stats` (`P13.16`). Phase 13B: `/ru/papers` index + `13` RU web papers & RU `llms.txt`/`.md` parity (`P13.17–P13.30`). Phase 13C: clean-room red-team audit + final pre-squash `phase13_pre_squash_final` freeze (`P13.31`), history squash, private → public flip, static deploy & Zenodo `v1.0.0` DOI (`P13.32`). | Public bilingual observatory live (`62/62` EN+RU routes + `62/62` static `.md` / `llms.txt` exports), all 13 papers reproducible from canonical `data/` + `dist/parquet/*.parquet`, zero PII/license/contamination/Goldwater/pop-neuroscience/survivorship violations. |
 
 ### Pre-Public Release Gate (Private Development → Clean Public Launch)
 

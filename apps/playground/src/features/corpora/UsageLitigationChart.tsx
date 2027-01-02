@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { CorporaPayload } from '@data/builders/corpora'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -47,7 +48,7 @@ export const UsageLitigationChart = ({ data }: UsageLitigationChartProps) => {
           trigger: 'axis',
           axisPointer: { type: 'shadow' }
         },
-        grid: { left: 112, right: 24, top: 40, bottom: 28 },
+        grid: { left: 112, right: 24, top: 56, bottom: 28 },
         xAxis: {
           type: 'value',
           name: 'Events',
@@ -133,7 +134,7 @@ export const UsageLitigationChart = ({ data }: UsageLitigationChartProps) => {
             label: {
               show: true,
               position: 'top',
-              fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+              fontFamily: HUD_FONT_FAMILY,
               fontSize: 10,
               color: '#f4f4f5',
               formatter: (params: unknown) => {
@@ -168,10 +169,11 @@ export const UsageLitigationChart = ({ data }: UsageLitigationChartProps) => {
           return `<strong>${row.tier}</strong><br/>Pre-LLaMA-1 (≤2023-02-27): ${row.preLlama1}<br/>Post-LLaMA-1: ${row.postLlama1}${note}`
         }
       },
-      grid: { left: 48, right: 20, top: 40, bottom: 32 },
+      grid: { left: 48, right: 20, top: 56, bottom: 32 },
       xAxis: {
         type: 'category',
-        data: cliffRows.map((r) => (r.tier === 'E4' ? 'E4 (Contested)' : r.tier))
+        data: cliffRows.map((r) => (r.tier === 'E4' ? 'E4 (Contested)' : r.tier)),
+        axisLabel: { interval: 0, fontSize: 10 }
       },
       yAxis: {
         type: 'value',

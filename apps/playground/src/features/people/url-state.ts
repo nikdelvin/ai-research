@@ -16,9 +16,6 @@ export type AgencyHeroMode = (typeof AGENCY_HERO_MODES)[number]
 export const GRAPH_LAYOUTS = ['force', 'circular'] as const
 export type GraphLayout = (typeof GRAPH_LAYOUTS)[number]
 
-export const NODE_SIZE_MODES = ['betweenness', 'degree'] as const
-export type NodeSizeMode = (typeof NODE_SIZE_MODES)[number]
-
 export const PEOPLE_TABLE_TABS = ['figures', 'edges', 'shifts', 'cases'] as const
 export type PeopleTableTab = (typeof PEOPLE_TABLE_TABS)[number]
 

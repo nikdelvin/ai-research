@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { OverviewPayload, RegimeProbabilityPoint } from '@data/builders/overview'
 import { withBase } from '@lib/base-path'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -219,7 +220,7 @@ export const OverviewDeck = ({ overview }: OverviewDeckProps) => {
             show: true,
             position: 'right',
             color: '#a1a1aa',
-            fontFamily: '"JetBrains Mono", monospace',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 10,
             formatter: (param: unknown) => {
               const v = (param as { value?: number }).value ?? 0

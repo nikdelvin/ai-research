@@ -1,5 +1,6 @@
 import { HudChart } from '@components/HudChart'
 import type { MethodologyPayload } from '@data/builders/methodology'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -67,7 +68,7 @@ const GOV_LABELS: Readonly<Record<GovHeroMode, string>> = {
 }
 
 const monoAxis = {
-  axisLabel: { color: '#a1a1aa', fontFamily: 'JetBrains Mono', fontSize: 10 },
+  axisLabel: { color: '#a1a1aa', fontFamily: HUD_FONT_FAMILY, fontSize: 10 },
   axisLine: { lineStyle: { color: 'rgba(255,255,255,0.12)' } },
   splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)' } }
 }
@@ -120,7 +121,7 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
           sourceBadge: 'v_methodology_sessions',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' } },
+            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY } },
             grid: { left: 50, right: 20, top: 40, bottom: 38 },
             xAxis: { type: 'category', data: phaseHours.map((r) => `P${r.phase}`), ...monoAxis },
             yAxis: { type: 'value', name: 'h', ...monoAxis },
@@ -142,7 +143,7 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
           sourceBadge: 'v_methodology_phase_metrics',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' } },
+            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY } },
             grid: { left: 58, right: 20, top: 40, bottom: 38 },
             xAxis: { type: 'category', data: p12Metrics.map((m) => `P${m.phaseNumber}`), ...monoAxis },
             yAxis: { type: 'value', name: 'M tok', ...monoAxis },
@@ -173,7 +174,7 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
           sourceBadge: 'quota-log + 2f OLS',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' } },
+            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY } },
             grid: { left: 52, right: 20, top: 40, bottom: 38 },
             xAxis: { type: 'category', data: p12Metrics.map((m) => `P${m.phaseNumber}`), ...monoAxis },
             yAxis: { type: 'value', name: '% wk', ...monoAxis },
@@ -214,7 +215,7 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
         sourceBadge: 'v_methodology_sessions',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' } },
+          legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY } },
           grid: { left: 48, right: 20, top: 40, bottom: 38 },
           xAxis: { type: 'category', data: bins, ...monoAxis },
           yAxis: { type: 'value', name: 'ticks', ...monoAxis },
@@ -328,12 +329,12 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
           sourceBadge: 'v_methodology_quality_audits',
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' } },
+            legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY } },
             grid: { left: 48, right: 20, top: 40, bottom: 44 },
             xAxis: {
               type: 'category',
               data: rtRows.map((a) => `P${a.phase}R${a.roundOrWave}`),
-              axisLabel: { color: '#a1a1aa', fontFamily: 'JetBrains Mono', fontSize: 9, rotate: 45 },
+              axisLabel: { color: '#a1a1aa', fontFamily: HUD_FONT_FAMILY, fontSize: 9, rotate: 45 },
               axisLine: monoAxis.axisLine
             },
             yAxis: { type: 'value', name: 'defects', ...monoAxis },
@@ -399,7 +400,7 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
         sourceBadge: 'v_methodology_quality_audits',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' } },
+          legend: { top: 4, textStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY } },
           grid: { left: 48, right: 20, top: 40, bottom: 38 },
           xAxis: { type: 'category', data: decaySeries.map((d) => `P${d.phase}`), ...monoAxis },
           yAxis: { type: 'value', name: 'defects', ...monoAxis },
@@ -497,8 +498,12 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded border border-white/10 bg-[#111114] p-2">
-        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Lens 15 telemetry pillars">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          role="tablist"
+          aria-label="Lens 15 telemetry pillars"
+        >
           {METHODOLOGY_SECTIONS.map((sec) => (
             <button
               key={sec}
@@ -510,93 +515,109 @@ export const MethodologyHeroDeck = ({ data }: MethodologyHeroDeckProps) => {
                 writeUrlParam('section', sec, 'compute')
                 dispatchMethodologySection(sec)
               }}
-              className={`btn btn-xs font-mono-tabular ${section === sec ? 'btn-primary' : 'btn-ghost text-base-content/65'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === sec ? 'tab-active text-primary' : 'text-base-content/65'}`}
             >
               {SECTION_LABELS[sec]}
             </button>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {section === 'compute' && (
-            <div className="mr-2 flex items-center gap-1 border-r border-white/10 pr-2">
-              <span className="font-mono-tabular text-[10px] text-base-content/50 uppercase">Cap:</span>
+            <select
+              aria-label="Turn-gap active-time cap"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={cap}
+              onChange={(e) => {
+                const next = e.target.value as (typeof TURN_GAP_CAPS)[number]
+                setCap(next)
+                writeUrlParam('cap', next, '180')
+                dispatchMethodologyCap(next)
+              }}
+            >
               {TURN_GAP_CAPS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => {
-                    setCap(c)
-                    writeUrlParam('cap', c, '180')
-                    dispatchMethodologyCap(c)
-                  }}
-                  className={`btn btn-xs font-mono-tabular ${cap === c ? 'btn-accent' : 'btn-ghost text-base-content/60'}`}
-                >
-                  {c}s
-                </button>
+                <option key={c} value={c}>
+                  Cap: {c}s
+                </option>
               ))}
-            </div>
+            </select>
           )}
 
-          {section === 'compute' &&
-            COMPUTE_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setComputeMode(m)
-                  writeUrlParam('computeHero', m, 'hours')
-                }}
-                className={`btn btn-xs font-mono-tabular ${computeMode === m ? 'btn-outline btn-primary' : 'btn-ghost text-base-content/60'}`}
-              >
-                {COMPUTE_LABELS[m]}
-              </button>
-            ))}
+          {section === 'compute' && (
+            <select
+              aria-label="Select compute chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={computeMode}
+              onChange={(e) => {
+                const next = e.target.value as ComputeHeroMode
+                setComputeMode(next)
+                writeUrlParam('computeHero', next, 'hours')
+              }}
+            >
+              {COMPUTE_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {COMPUTE_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
 
-          {section === 'corpus' &&
-            CORPUS_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setCorpusMode(m)
-                  writeUrlParam('corpusHero', m, 'cache')
-                }}
-                className={`btn btn-xs font-mono-tabular ${corpusMode === m ? 'btn-outline btn-primary' : 'btn-ghost text-base-content/60'}`}
-              >
-                {CORPUS_LABELS[m]}
-              </button>
-            ))}
+          {section === 'corpus' && (
+            <select
+              aria-label="Select corpus chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={corpusMode}
+              onChange={(e) => {
+                const next = e.target.value as CorpusHeroMode
+                setCorpusMode(next)
+                writeUrlParam('corpusHero', next, 'cache')
+              }}
+            >
+              {CORPUS_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {CORPUS_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
 
-          {section === 'qa' &&
-            QA_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setQaMode(m)
-                  writeUrlParam('qaHero', m, 'decay')
-                }}
-                className={`btn btn-xs font-mono-tabular ${qaMode === m ? 'btn-outline btn-primary' : 'btn-ghost text-base-content/60'}`}
-              >
-                {QA_LABELS[m]}
-              </button>
-            ))}
+          {section === 'qa' && (
+            <select
+              aria-label="Select QA chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={qaMode}
+              onChange={(e) => {
+                const next = e.target.value as QaHeroMode
+                setQaMode(next)
+                writeUrlParam('qaHero', next, 'decay')
+              }}
+            >
+              {QA_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {QA_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
 
-          {section === 'governance' &&
-            GOV_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => {
-                  setGovMode(m)
-                  writeUrlParam('govHero', m, 'decisions')
-                }}
-                className={`btn btn-xs font-mono-tabular ${govMode === m ? 'btn-outline btn-primary' : 'btn-ghost text-base-content/60'}`}
-              >
-                {GOV_LABELS[m]}
-              </button>
-            ))}
+          {section === 'governance' && (
+            <select
+              aria-label="Select governance chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={govMode}
+              onChange={(e) => {
+                const next = e.target.value as GovHeroMode
+                setGovMode(next)
+                writeUrlParam('govHero', next, 'decisions')
+              }}
+            >
+              {GOV_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {GOV_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
 

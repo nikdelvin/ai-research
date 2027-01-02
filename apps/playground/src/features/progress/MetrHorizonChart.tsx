@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { MetrFitSummary, MetrPoint, ProgressPayload } from '@data/builders/progress'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -154,7 +155,7 @@ export const MetrHorizonChart = ({ data }: MetrHorizonChartProps) => {
           lineStyle: { color: '#fbbf24', width: 1, type: 'dotted' },
           label: {
             color: '#fbbf24',
-            fontFamily: '"JetBrains Mono", monospace',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 9,
             formatter: 'o1'
           },
@@ -164,9 +165,10 @@ export const MetrHorizonChart = ({ data }: MetrHorizonChartProps) => {
     ]
 
     return {
-      grid: { left: 48, right: 16, top: 38, bottom: 28 },
+      grid: { left: 48, right: 16, top: 52, bottom: 28 },
       legend: {
         top: 2,
+        type: 'scroll',
         data: ['p50 Horizon', 'p80 Horizon', 'p50 Fit', 'p80 Fit']
       },
       tooltip: {

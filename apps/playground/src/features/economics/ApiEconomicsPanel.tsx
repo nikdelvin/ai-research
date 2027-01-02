@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { EconomicsPayload } from '@data/builders/economics'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import { formatUsd, type OpennessCode } from './pareto-engine'
@@ -76,8 +77,8 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
         })
       }
       return {
-        grid: { top: 40, right: 18, bottom: 42, left: 52, containLabel: true },
-        legend: { top: 4, itemWidth: 10, itemHeight: 10 },
+        grid: { top: 56, right: 18, bottom: 44, left: 52, containLabel: true },
+        legend: { top: 2, type: 'scroll', itemWidth: 10, itemHeight: 10 },
         tooltip: {
           trigger: 'item',
           formatter: (params: unknown) => {
@@ -110,13 +111,13 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
           name: 'Epoch ECI',
           nameLocation: 'middle',
           nameGap: 26,
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' },
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY },
           min: 105
         },
         yAxis: {
           type: 'log',
           name: 'Min $/M (log)',
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' },
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY },
           axisLabel: { formatter: (v: number) => formatUsd(v) }
         },
         series: (['L0', 'L1', 'L2', 'L4'] as const)
@@ -159,7 +160,7 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
           name: 'Max / Min Host Price (×)',
           nameLocation: 'middle',
           nameGap: 20,
-          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' }
+          nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY }
         },
         yAxis: {
           type: 'category',
@@ -178,7 +179,7 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
               show: true,
               position: 'right',
               color: '#a1a1aa',
-              fontFamily: 'JetBrains Mono',
+              fontFamily: HUD_FONT_FAMILY,
               fontSize: 9,
               formatter: (p: { value: unknown }) => `${Number(p.value).toFixed(1)}×`
             }
@@ -210,7 +211,7 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
         name: 'Silicon / Human Speed Ratio (×, log)',
         nameLocation: 'middle',
         nameGap: 24,
-        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: 'JetBrains Mono' }
+        nameTextStyle: { color: '#a1a1aa', fontSize: 10, fontFamily: HUD_FONT_FAMILY }
       },
       yAxis: {
         type: 'category',
@@ -229,7 +230,7 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
             show: true,
             position: 'right',
             color: '#a1a1aa',
-            fontFamily: 'JetBrains Mono',
+            fontFamily: HUD_FONT_FAMILY,
             fontSize: 9,
             formatter: (p: { value: unknown }) => {
               const v = Number(p.value)
@@ -299,8 +300,12 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-1.5">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="API economics view">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="API economics view"
+        >
           {(
             [
               ['eci', `ECI vs $/M (${eciMatched.length})`],
@@ -314,17 +319,12 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
               role="tab"
               aria-selected={apiView === key}
               onClick={() => updateView(key)}
-              className={`tab font-mono-tabular ${apiView === key ? 'tab-active text-primary' : ''}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${apiView === key ? 'tab-active text-primary' : ''}`}
             >
               {label}
             </button>
           ))}
         </div>
-
-        <span className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/65">
-          {data.meta.pricingPaidHosts2026}/{data.meta.pricingHosts2026} paid/all hosts · {data.meta.cachePricedRows2026}{' '}
-          cached
-        </span>
       </div>
 
       <HudChart
@@ -337,6 +337,13 @@ export const ApiEconomicsPanel = ({ data }: ApiEconomicsPanelProps) => {
         csvRows={csvRows}
         csvFilename={`api-economics-${apiView}.csv`}
       />
+
+      <div className="flex flex-wrap items-center gap-1.5 px-1">
+        <span className="badge badge-outline badge-xs font-mono-tabular border-base-content/20 text-base-content/65">
+          {data.meta.pricingPaidHosts2026}/{data.meta.pricingHosts2026} paid/all hosts · {data.meta.cachePricedRows2026}{' '}
+          cached
+        </span>
+      </div>
     </div>
   )
 }

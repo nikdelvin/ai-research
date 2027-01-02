@@ -1,7 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { SoftwareHistoryPayload } from '@data/builders/software-history'
 import type { CsvPrimitive } from '@lib/csv-export'
-import { HUD_PALETTE } from '@lib/echarts-theme'
+import { HUD_FONT_FAMILY, HUD_PALETTE } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -614,7 +614,7 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
                 bottom: 20,
                 emphasis: { focus: 'adjacency' },
                 lineStyle: { color: 'gradient', curveness: 0.45, opacity: 0.45 },
-                label: { color: '#e4e4e7', fontFamily: '"JetBrains Mono", monospace', fontSize: 10 },
+                label: { color: '#e4e4e7', fontFamily: HUD_FONT_FAMILY, fontSize: 10 },
                 nodeGap: 10,
                 data: monSankey.nodes.map((n, i) => ({
                   name: n.name,
@@ -773,7 +773,7 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
               bottom: 20,
               emphasis: { focus: 'adjacency' },
               lineStyle: { color: 'gradient', curveness: 0.45, opacity: 0.5 },
-              label: { color: '#e4e4e7', fontFamily: '"JetBrains Mono", monospace', fontSize: 10 },
+              label: { color: '#e4e4e7', fontFamily: HUD_FONT_FAMILY, fontSize: 10 },
               data: ownSankey.nodes.map((n, i) => ({
                 name: n.name,
                 depth: n.depth,
@@ -971,8 +971,12 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
 
   return (
     <section className="flex flex-col gap-3" aria-label="Lens 12 hero observatory">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/60 p-2">
-        <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Software history sections">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          role="tablist"
+          aria-label="Software history sections"
+        >
           {SECTION_TABS.map((tab) => {
             const active = section === tab.id
             return (
@@ -981,7 +985,7 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
                 type="button"
                 role="tab"
                 aria-selected={active}
-                className={`btn btn-xs font-mono-tabular ${active ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+                className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${active ? 'tab-active text-primary' : 'text-base-content/65'}`}
                 onClick={() => handleSection(tab.id)}
               >
                 {tab.label}
@@ -990,72 +994,99 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1">
-          {section === 'supply' &&
-            SUP_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular text-[10px] ${supHero === m ? 'btn-secondary' : 'btn-ghost border border-base-content/10'}`}
-                onClick={() => {
-                  setSupHero(m)
-                  writeUrlParam('supHero', m, 'timeline')
-                }}
-              >
-                {SUP_LABELS[m]}
-              </button>
-            ))}
-          {section === 'survival' &&
-            SURV_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular text-[10px] ${survHero === m ? 'btn-secondary' : 'btn-ghost border border-base-content/10'}`}
-                onClick={() => {
-                  setSurvHero(m)
-                  writeUrlParam('survHero', m, 'segment')
-                }}
-              >
-                {SURV_LABELS[m]}
-              </button>
-            ))}
-          {section === 'monetization' &&
-            MON_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular text-[10px] ${monHero === m ? 'btn-secondary' : 'btn-ghost border border-base-content/10'}`}
-                onClick={() => {
-                  setMonHero(m)
-                  writeUrlParam('monHero', m, 'sankey')
-                }}
-              >
-                {MON_LABELS[m]}
-              </button>
-            ))}
-          {section === 'ownership' &&
-            OWN_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular text-[10px] ${ownHero === m ? 'btn-secondary' : 'btn-ghost border border-base-content/10'}`}
-                onClick={() => {
-                  setOwnHero(m)
-                  writeUrlParam('ownHero', m, 'ratchet')
-                }}
-              >
-                {OWN_LABELS[m]}
-              </button>
-            ))}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {section === 'supply' && (
+            <select
+              aria-label="Select supply chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={supHero}
+              onChange={(e) => {
+                const next = e.target.value as SupHeroMode
+                setSupHero(next)
+                writeUrlParam('supHero', next, 'timeline')
+              }}
+            >
+              {SUP_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {SUP_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'survival' && (
+            <select
+              aria-label="Select survival chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={survHero}
+              onChange={(e) => {
+                const next = e.target.value as SurvHeroMode
+                setSurvHero(next)
+                writeUrlParam('survHero', next, 'segment')
+              }}
+            >
+              {SURV_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {SURV_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'monetization' && (
+            <select
+              aria-label="Select monetization chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={monHero}
+              onChange={(e) => {
+                const next = e.target.value as MonHeroMode
+                setMonHero(next)
+                writeUrlParam('monHero', next, 'sankey')
+              }}
+            >
+              {MON_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {MON_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'ownership' && (
+            <select
+              aria-label="Select ownership chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={ownHero}
+              onChange={(e) => {
+                const next = e.target.value as OwnHeroMode
+                setOwnHero(next)
+                writeUrlParam('ownHero', next, 'ratchet')
+              }}
+            >
+              {OWN_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {OWN_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
+
+      <HudChart
+        title={chartConfig.title}
+        subtitle={chartConfig.subtitle}
+        sourceBadge={chartConfig.sourceBadge}
+        option={chartConfig.option}
+        heightPx={420}
+        ariaLabel={chartConfig.title}
+        csvRows={chartConfig.csvRows}
+        csvFilename={chartConfig.csvFilename}
+      />
 
       {section === 'supply' && supHero === 'timeline' && (
         <div className="flex flex-wrap items-center gap-2 border border-base-content/10 bg-base-200/40 px-3 py-2 text-xs">
           <span className="font-mono-tabular text-[10px] uppercase text-base-content/60">Isolated Series:</span>
           <select
             aria-label="Select supply series metric"
-            className="select select-xs select-bordered font-mono-tabular max-w-md bg-base-300 text-xs"
+            className="select select-xs select-bordered font-mono-tabular w-full max-w-lg min-w-0 truncate bg-base-300 pr-8 text-xs sm:w-auto"
             value={selectedMetric}
             onChange={(e) => handleMetricChange(e.target.value)}
           >
@@ -1132,17 +1163,6 @@ export const SoftwareHistoryHeroDeck = ({ data }: SoftwareHistoryHeroDeckProps) 
           </span>
         </div>
       )}
-
-      <HudChart
-        title={chartConfig.title}
-        subtitle={chartConfig.subtitle}
-        sourceBadge={chartConfig.sourceBadge}
-        option={chartConfig.option}
-        heightPx={420}
-        ariaLabel={chartConfig.title}
-        csvRows={chartConfig.csvRows}
-        csvFilename={chartConfig.csvFilename}
-      />
     </section>
   )
 }

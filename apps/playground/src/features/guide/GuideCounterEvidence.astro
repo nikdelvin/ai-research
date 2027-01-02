@@ -5,16 +5,17 @@ export interface GuideCounterPoint {
 }
 
 interface Props {
-  title?: string
+  title: string
+  badgeLabel: string
   items: readonly GuideCounterPoint[]
 }
 
-const { title = 'What Could Prove Us Wrong? (Counter-Evidence & Limits)', items } = Astro.props
+const { title, badgeLabel, items } = Astro.props
 ---
 
 <details class="collapse collapse-arrow border border-warning/25 bg-base-200/70">
   <summary class="collapse-title font-display flex items-center gap-2 py-3 text-sm font-semibold text-base-content">
-    <span class="badge badge-outline badge-warning badge-xs font-mono-tabular uppercase">Steelman</span>
+    <span class="badge badge-outline badge-warning badge-xs font-mono-tabular uppercase">{badgeLabel}</span>
     <span>{title}</span>
   </summary>
   <div class="collapse-content pt-0 pb-4">

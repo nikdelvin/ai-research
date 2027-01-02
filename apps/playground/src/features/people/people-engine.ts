@@ -552,6 +552,158 @@ export const computeCohortArcSeedPositions = (
 }
 
 /**
+ * Deterministic Verlet spring-gravity-repulsion layout matching ECharts `forceHelper.js`
+ * with zero `Math.random()`. Centers at `(0, 0)` and isotropically scales into `[-300, 300]`
+ * so ECharts renders with `layout: 'none'` (eliminating `SymbolDraw` animation desync).
+ */
+export const computeForceNodePositions = (
+  figures: readonly FigureRecord[],
+  edges: readonly EdgeRecord[],
+  cohortOrder: readonly FigureCohort[]
+): ReadonlyMap<string, { readonly x: number; readonly y: number }> => {
+  const seeds = computeCohortArcSeedPositions(figures, cohortOrder)
+  const n = figures.length
+  if (n === 0) return new Map()
+
+  const idxById = new Map<string, number>(figures.map((f, i) => [f.id, i]))
+  const px = new Float64Array(n)
+  const py = new Float64Array(n)
+  const ppx = new Float64Array(n)
+  const ppy = new Float64Array(n)
+
+  for (let i = 0; i < n; i += 1) {
+    const f = figures[i]
+    const seed = f ? seeds.get(f.id) : undefined
+    const x = seed?.x ?? 0
+    const y = seed?.y ?? 0
+    px[i] = x
+    py[i] = y
+    ppx[i] = x
+    ppy[i] = y
+  }
+
+  const simEdges: { readonly a: number; readonly b: number; readonly d: number }[] = []
+  for (const e of edges) {
+    const a = idxById.get(e.sourceFigureId)
+    const b = idxById.get(e.targetFigureId)
+    if (a === undefined || b === undefined || a === b) continue
+    simEdges.push({ a, b, d: e.tensionOrAlliance === 'tension_or_schism' ? 58 : 125 })
+  }
+
+  const rep = 240
+  const gravity = 0.14
+  let friction = 0.6
+
+  while (friction >= 0.01) {
+    for (const e of simEdges) {
+      const dx = (px[e.b] ?? 0) - (px[e.a] ?? 0)
+      const dy = (py[e.b] ?? 0) - (py[e.a] ?? 0)
+      const len = Math.hypot(dx, dy)
+      if (len < 1e-6) continue
+      const diff = (len - e.d) * 0.5 * friction
+      const nx = (dx / len) * diff
+      const ny = (dy / len) * diff
+      px[e.a] = (px[e.a] ?? 0) + nx
+      py[e.a] = (py[e.a] ?? 0) + ny
+      px[e.b] = (px[e.b] ?? 0) - nx
+      py[e.b] = (py[e.b] ?? 0) - ny
+    }
+
+    for (let i = 0; i < n; i += 1) {
+      px[i] = (px[i] ?? 0) + (0 - (px[i] ?? 0)) * gravity * friction
+      py[i] = (py[i] ?? 0) + (0 - (py[i] ?? 0)) * gravity * friction
+    }
+
+    for (let i = 0; i < n; i += 1) {
+      const x1 = px[i] ?? 0
+      const y1 = py[i] ?? 0
+      for (let j = i + 1; j < n; j += 1) {
+        let dx = (px[j] ?? 0) - x1
+        let dy = (py[j] ?? 0) - y1
+        let d = Math.hypot(dx, dy)
+        if (d < 1e-6) {
+          dx = Math.cos(i + j * 1.7) * 0.5
+          dy = Math.sin(i + j * 1.7) * 0.5
+          d = 1
+        }
+        const repFact = (rep * 2) / d / d
+        const rx = dx * repFact
+        const ry = dy * repFact
+        ppx[i] = (ppx[i] ?? 0) + rx
+        ppy[i] = (ppy[i] ?? 0) + ry
+        ppx[j] = (ppx[j] ?? 0) - rx
+        ppy[j] = (ppy[j] ?? 0) - ry
+      }
+    }
+
+    for (let i = 0; i < n; i += 1) {
+      const vx = (px[i] ?? 0) - (ppx[i] ?? 0)
+      const vy = (py[i] ?? 0) - (ppy[i] ?? 0)
+      const nx = (px[i] ?? 0) + vx * friction
+      const ny = (py[i] ?? 0) + vy * friction
+      px[i] = nx
+      py[i] = ny
+      ppx[i] = nx
+      ppy[i] = ny
+    }
+
+    friction *= 0.992
+  }
+
+  let minX = Number.POSITIVE_INFINITY
+  let maxX = Number.NEGATIVE_INFINITY
+  let minY = Number.POSITIVE_INFINITY
+  let maxY = Number.NEGATIVE_INFINITY
+  for (let i = 0; i < n; i += 1) {
+    const x = px[i] ?? 0
+    const y = py[i] ?? 0
+    if (x < minX) minX = x
+    if (x > maxX) maxX = x
+    if (y < minY) minY = y
+    if (y > maxY) maxY = y
+  }
+
+  const cx = (minX + maxX) / 2
+  const cy = (minY + maxY) / 2
+  const span = Math.max(maxX - minX, maxY - minY, 1)
+  const scale = 600 / span
+
+  const out = new Map<string, { x: number; y: number }>()
+  for (let i = 0; i < n; i += 1) {
+    const f = figures[i]
+    if (!f) continue
+    out.set(f.id, {
+      x: Math.round(((px[i] ?? 0) - cx) * scale * 10) / 10,
+      y: Math.round(((py[i] ?? 0) - cy) * scale * 10) / 10
+    })
+  }
+  return out
+}
+
+/**
+ * Even circular placement sharing the exact `[-300, 300]` centered coordinate frame
+ * of `computeForceNodePositions` so Force ↔ Circular morphs cleanly in lockstep.
+ */
+export const computeCircularNodePositions = (
+  orderedFigures: readonly FigureRecord[],
+  radius = 300
+): ReadonlyMap<string, { readonly x: number; readonly y: number }> => {
+  const n = orderedFigures.length
+  const out = new Map<string, { x: number; y: number }>()
+  if (n === 0) return out
+  for (let i = 0; i < n; i += 1) {
+    const f = orderedFigures[i]
+    if (!f) continue
+    const angle = (i / n) * Math.PI * 2 - Math.PI / 2
+    out.set(f.id, {
+      x: Math.round(Math.cos(angle) * radius * 10) / 10,
+      y: Math.round(Math.sin(angle) * radius * 10) / 10
+    })
+  }
+  return out
+}
+
+/**
  * Assigns symmetric ECharts `curveness` offsets across parallel undirected edge pairs
  * so all 13 multiplex pairs remain visually separable instead of stacking identically.
  */

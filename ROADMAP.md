@@ -1,7 +1,7 @@
 # `ROADMAP.md` — Atomic Step-by-Step Research Execution Ledger
 
 > **Master Specification**: [SPEC.md](./SPEC.md) · **Clean-Session Rules**: [AGENTS.md](./AGENTS.md) · **Copy-Paste Prompts**: [STEP_PROMPT_TEMPLATE.md](./STEP_PROMPT_TEMPLATE.md)  
-> **Execution Discipline**: Every individual data source, evidence ledger, theory validation, statistical model, manuscript, and observatory lens is isolated into its own numbered atomic step (`P0.01`–`P13.29`) so each can be planned, interrogated (`/plan /grill-me`), inspected against live data, cross-verified, and reflected upon cleanly in its own session.
+> **Execution Discipline**: Every individual data source, evidence ledger, theory validation, web paper, localization step, and observatory lens is isolated into its own numbered atomic step (`P0.01`–`P13.32`) so each can be planned, interrogated (`/plan /grill-me`), inspected against live data, cross-verified, and reflected upon cleanly in its own session.
 
 ---
 
@@ -21,9 +21,9 @@
 | **Phase 9** | Ring 3D — *Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria* (**Paper IX**) | `P9.01`–`P9.06` (6) | 6 / 6 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 10** | Ring 2C — *History of Software, Distribution Regimes & Digital Ownership Erosion (`1948–2026+`)* (**Paper X**) | `P10.01`–`P10.10` (10) | 10 / 10 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
 | **Phase 11** | Ring 2D — *AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture* (**Paper XI**) | `P11.01`–`P11.09` (9) | 9 / 9 | **Complete (Zero-Gap Convergence W1–W4 Complete)** |
-| **Phase 12** | **15-Lens** Interactive Scientific Report & Segregated Stats Observatory (Custom Astro 5 HUD + React 19 + Tailwind v4/daisyUI v5 + Apache ECharts; `0` CW, `max 2` RT) | `P12.01`–`P12.16` (16) | 1 / 16 | In Progress |
-| **Phase 13** | Python (`uv`/PyMC) Publication SVG Figures, **13-Paper** Quarto Monograph Program, CLI Expansion, Final Pre-Squash Audit & Public Release Gate | `P13.01`–`P13.29` (29) | 0 / 29 | Pending |
-| **Total** | **Full Concentric 13-Paper & 15-Lens Program** | **160 Atomic Steps** | **116 / 160** | **Phases 0–11 Complete · Phase 12 In Progress (`P12.01` Done)** |
+| **Phase 12** | **15-Lens** Interactive Scientific Report & Segregated Stats Observatory (Custom Astro 5 HUD + React 19 + Tailwind v4/daisyUI v5 + Apache ECharts; `0` CW, `max 2` RT) + Phase 12B Russian Localization | `P12.01`–`P12.33` (33) | 17 / 33 | In Progress |
+| **Phase 13** | Web-Native **13-Paper** Monograph Program (EN/RU), Bilingual `llms.txt`/MD Extraction, CLI Parity, Final Pre-Squash Audit & Public Release Gate | `P13.01`–`P13.32` (32) | 0 / 32 | Pending |
+| **Total** | **Full Concentric 13-Paper & 15-Lens Bilingual Program** | **180 Atomic Steps** | **132 / 180** | **Phases 0–11 Complete · Phase 12 In Progress (`17/33` Done)** |
 
 ---
 
@@ -38,7 +38,7 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 5. **Reflect, Refine & Record Findings**: Update `SPEC.md` hypotheses if empirical data warrants it; author curated Markdown dossiers under `content/` for every `[THEORY]`, `[EVIDENCE]`, `[DOSSIER]`, and `[AUDIT]` step.
 6. **Merge, Verify CI & Update Ledger**: Merge reviewed outputs into `data/` / `content/`, update [ATTRIBUTION.md](./ATTRIBUTION.md) if needed, run `bun run ci` (`0` errors), and check off `[x]` with date and concise notes below.
 
-**Tag Legend**: `[INFRA]` Pipeline/tooling · `[DATA]` Single upstream source adapter & backfill · `[EVIDENCE]` Documentary/legal/policy evidence sweep · `[THEORY]` Empirical thesis validation & dossier · `[DOSSIER]` Curated entity dossiers · `[AUDIT]` Skeptical claim/methodology audit · `[FORECAST]` Pre-registered Brier-scored predictions · `[STATS]` Python/PyMC statistical model · `[PAPER]` Peer-reviewable manuscript · `[UI]` Observatory lens · `[CLI]` Analytical CLI command · `[RELEASE]` Public squash & Zenodo launch.
+**Tag Legend**: `[INFRA]` Pipeline/tooling · `[DATA]` Single upstream source adapter & backfill · `[EVIDENCE]` Documentary/legal/policy evidence sweep · `[THEORY]` Empirical thesis validation & dossier · `[DOSSIER]` Curated entity dossiers · `[AUDIT]` Skeptical claim/methodology audit · `[FORECAST]` Pre-registered Brier-scored predictions · `[STATS]` Bun/TS quantitative model · `[PAPER]` Web-native academic monograph · `[PAPER+I18N]` Russian web-paper translation · `[UI]` Observatory lens · `[UI+I18N]` Russian observatory localization · `[CLI]` Analytical CLI command · `[RELEASE]` Public squash & Zenodo launch.
 
 ---
 
@@ -790,7 +790,7 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
 
 ---
 
-## Phase 12 — 15-Lens Interactive Scientific Report & Segregated Stats Observatory (16 Steps)
+## Phase 12 — 15-Lens Interactive Scientific Report & Segregated Stats Observatory (33 Steps — 16 Core English + 17 Russian Localization & Bilingual Guide)
 
 > **Phase 12 QA Profile & UI Spec**: `16/16` steps complete (`0.12.0-phase12`: `87,324` rows, `67/67` populated tables, `87` SQL / `88` JSON views, `67` Parquet exports, `33,545` FTS5 rows, `15/15` live Observatory lenses). Pure stats segregation & UI rendering over canonical tables (`dist/ai-research.sqlite`, `dist/views/*.json`), governed verbatim by **[apps/playground/DESIGN_SYSTEM.md](./apps/playground/DESIGN_SYSTEM.md)** (Obsidian Telemetry HUD, hybrid `/` + `15` `/lens/*` Astro 5 `<ClientRouter />` routes, `<= 250 KB/route` build-time JSON slices). **Skips Convergence Waves `W1–W4`** (`0` ticks) and runs **`CHECKPOINT_1 → REDTEAM (R1/2 remediated, max 2 rounds) → CHECKPOINT_2`**.
 
@@ -890,151 +890,266 @@ To start any step in a fresh session, copy the matching prompt from [STEP_PROMPT
   - **Objective & Gate**: Run `bun run extract:methodology --write --freeze phase12_initial` (appending `P9.06–P12.15` ticks, live `.cache/phase-runner/quota-log.jsonl` `observed_gate_delta` rows, and clean-room-safe zero-PII aggregate snapshots of **all 7 Lens 15 Research Operations Telemetry pillars** from `apps/playground/DESIGN_SYSTEM.md` §6.3 — crawl/cache scale, primary web sources/SHA/Wayback/`citation_count` totals, PRISMA funnel & canonical DB/Parquet/dossier yield, `runs/` & `/grill-me` concordance, zero-gap convergence/red-team/CI hardening, runner/Git/outbox velocity, and active-time/tokens/cost/hybrid-quota stats), populate `decisions.yaml` (`SPEC v1.0 → v1.10+`) & `quality-audits.jsonl`, add `v_methodology_quality_audits` + deterministic `bun run analyze:methodology`, build the `<= 250 KB` 5-band Obsidian Telemetry HUD (`DESIGN_SYSTEM.md`) Lens 15 dashboard rendering all 7 pillars identically in clean-room clones without `.cache/`, certify zero-PII enforcement, and pass full static production build + per-route `<= 250 KB` slice audit of `apps/playground/`.
   - **Completed**: `2027-01-01` — Closed Phase 12 & populated `67/67` canonical tables (`100%`, `87,324` rows, `33,545` FTS5 rows, `87` SQL / `88` JSON views, `67` Parquet exports): added `MethodologyOpsSnapshotSchema.strict()` + `assertZeroPii` (keeping `DATASET_MANIFEST === 67` locked), fixed all `5` audited bugs in `methodology-telemetry.ts` (balanced-brace `runner:next` parser fixing `P9-RT1` & `P11-CW4` with `0` `OPS` leaks post-`P9.05`, strict rollback guard eliminating false flags on committed ticks, active self-tick exclusion, `summary.counts.sources` + real inventory/cumulative metrics, freeze-scoped `content/methodology/phase-0-to-12-tick-telemetry.md` preserving `phase-0-to-9-tick-telemetry.md` & `328` locked baseline rows verbatim), added `v_methodology_quality_audits`, Validator Pass `4cn`, and read-only `bun run analyze:methodology` (`pooledCrossUnitEfficiencyScore: null`, `zeroPII: PASS`); froze `phase12_initial` (`451` sessions: `432` productive / `19` overhead / `2` legacy pre-fix w/ commit, `110` `observed_gate_delta`, `84.24h` net `[60s=72.15h, 300s=88.12h]` / `88.19h` gross / `91.62h` std `*/2` wall, `301.4M` in / `3,698.9M` cache / `35.60M` out `92.47%` hit, `$1,266.49` mid `[$693.11–$2,441.43]`, `246.68%` wk equiv `[65.79% obs + 180.89% est]`), `16` curated `SPEC v1.0.0–v1.10.4` decisions (`7/7` cats, `4/4` initiators), `67` quality audits (`5/5` kinds: `46` RT rounds / `762` checks / `174/174` fixed w/ `5` unitemized `P2-R3` flagged honestly, `10` inventories / `55,578` cells / `0` gaps, `5` PRISMA bands, `5` validator milestones, `1` clean-room static gate), and clean-room `data/methodology/ops-snapshots.json` (`179` providers `2.02 GB` / `91` adapters, `4,177` sources / `624` domains / `4,107` SHA / `70` WAF null / `4.81M` cites, `210` PRISMA sweeps, `620` `/grill-me` decisions `607` literal / `617` Option-0 = `99.52%`, `353` commits / `124` outbox, `874` tests / `183,526` asserts); shipped `/lens/15-methodology` (`LENSES[14].status='live'`, `15/15` live lenses, `index.astro` caveat #1 synced to `67/67`, single clean-room `methodology.json` `125,671 B` = `49.09%` of `256,000 B`, `4` sub-tabs covering all 7 pillars + `60s/180s/300s` toggle, `4`-tab CSV explorer, `5`-bullet `CounterEvidenceDrawer` + `METHODOLOGY_SCOPE_NOTICE`); hardened `verify-build.ts` (`16/16` routes, `15/15` live placeholder-free, `26` slices/shards `<= 256,000 B` totaling `4,647,769 B`, `84` assets, `0` CDN/email/secret/local-path hits); `astro check` (`203` files, `0` errors/`0` warnings), `playground:ci` & `bun run ci` pass; `DESIGN_SYSTEM.md`, `content/people/*`, non-Ring-M `data/`, and `../portfolio` untouched.
 
+### Phase 12B — Bilingual Executive Guide & Russian Localization (`P12.17–P12.33`)
+
+> **Shared Localization Contract (`P12.17–P12.33`)**: Every translated route MUST use **ONE single UI** (`src/pages/[...locale]/...`) driven by per-route JSON packs under `apps/playground/src/i18n/locales/<lang>/` (`chrome.json`, `guide.json`, `overview.json`, `lenses/*.json`) with checked `{{var}}` interpolation and safe inline tokens — reusing the exact existing `<lens>.json` / `guide.json` data slice (`<= 250 KB/route`, zero duplicate builders, zero `isRu` ternaries, zero duplicated `src/pages/ru/` or `src/features/<domain>-ru/` folders). Register live routes in `SUPPORTED_LOCALES` (`apps/playground/src/i18n/locales.ts`), preserve `LENSES.length === 15` and `searchIndex.totalLenses === 15`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages` + `verify-build`.
+
+- [x] **`P12.17`** `[UI+I18N]` **Build N-Locale JSON i18n Engine, Unify `/guide` & `/ru/guide` on `[...locale]/guide.astro` & Adaptive Header Language Switcher**
+  - **Depends On**: `P12.16`
+  - **Target Files**: `apps/playground/src/i18n/*`, `apps/playground/src/i18n/locales/{en,ru}/{chrome,guide}.json`, `apps/playground/src/pages/[...locale]/guide.astro`, `apps/playground/src/features/guide/*`, `apps/playground/src/components/HudTopbar.astro`, `apps/playground/src/layouts/HudLayout.astro`, `apps/playground/src/config/lenses.ts`, `apps/playground/src/data/builders/overview.ts`, `apps/playground/src/lib/i18n.ts`, `apps/playground/scripts/{check-i18n,scaffold-locale,verify-build}.ts`, `apps/playground/DESIGN_SYSTEM.md`, `apps/playground/test/{i18n,guide-page}.test.ts`
+  - **Objective & Gate**: Replace PR #3's duplicated `guide-ru` stack AND inline `isRu` ternaries with a self-contained N-locale JSON i18n engine (`SUPPORTED_LOCALES`, static `[...locale]/guide.astro`, `RichText.astro`, checked `{{var}}` interpolation, adaptive `HudTopbar` switcher switching pills → dropdown at `4+` locales, `hreflang` alternates, `bun run playground:i18n:check` & `bun run playground:i18n:new <lang>`), keeping `LENSES.length === 15`, `Guide (20)` palette tab, and `18/18` verified routes under `base=/` and `base=/ai-research`.
+  - **Completed**: `2027-01-02` — Deleted `guide-ru.ts`, `guide-ru.json`, `src/features/guide-ru/`, `guide-ru-page.test.ts`, `.guide-prose` CSS, `src/pages/guide.astro`, and `src/pages/ru/guide.astro`; shipped `src/i18n/{locales,types,runtime,load,validate,README}.*` + `{en,ru}/{chrome,guide}.json`, single `src/pages/[...locale]/guide.astro`, zero-ternary `src/features/guide/*` + `RichText.astro` + `guide-vars.ts`, adaptive `HudTopbar` switcher + `hreflang` in `HudLayout`, dynamic `overview.ts` search index, `playground:i18n:{check,new}` scripts, `verify-build.ts` uninterpolated-token gate, updated `DESIGN_SYSTEM.md §7.5–§7.6`, and `i18n.test.ts` + `guide-page.test.ts`.
+
+- [ ] **`P12.18`** `[UI+I18N]` **Localize Executive Overview (`/ru/`) & Persistent HUD Chrome (`HudSidebar`, `HudTopbar`, `CommandPalette`, `LensFooterNav`)**
+  - **Depends On**: `P12.17`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/index.astro`, `apps/playground/src/i18n/locales/{en,ru}/overview.json`, `apps/playground/src/i18n/locales/{en,ru}/chrome.json`, `apps/playground/src/features/overview/OverviewDeck.tsx`, `apps/playground/src/components/{HudSidebar,HudTopbar,LensFooterNav}.astro`, `apps/playground/src/components/CommandPalette.tsx`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Replace `src/pages/index.astro` with single `[...locale]/index.astro` reusing `overview.json` + JSON message packs, localize persistent rail/topbar/footer/palette labels from `chrome.json`, append `'/'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.19`** `[UI+I18N]` **Localize Lens 01 (`/ru/lens/01-progress`) — Progress, Epochs & 4-Factor Growth**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/01-progress.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/01-progress.json`, `apps/playground/src/features/progress/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `progress.json` + zero-ternary components driven by `lenses/01-progress.json`, add `'/lens/01-progress'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.20`** `[UI+I18N]` **Localize Lens 02 (`/ru/lens/02-lineage`) — Model Lineage Tree & Side-by-Side Diff**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/02-lineage.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/02-lineage.json`, `apps/playground/src/features/lineage/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `lineage.json` + zero-ternary components driven by `lenses/02-lineage.json`, add `'/lens/02-lineage'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.21`** `[UI+I18N]` **Localize Lens 03 (`/ru/lens/03-economics`) — Economics, Pareto & Proliferation Lag**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/03-economics.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/03-economics.json`, `apps/playground/src/features/economics/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `economics.json` + zero-ternary components driven by `lenses/03-economics.json`, add `'/lens/03-economics'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.22`** `[UI+I18N]` **Localize Lens 04 (`/ru/lens/04-timeline`) — Unified Timeline & Source Archive**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/04-timeline.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/04-timeline.json`, `apps/playground/src/features/timeline/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `timeline.json` + existing shards (`sources-*.json`) driven by `lenses/04-timeline.json`, add `'/lens/04-timeline'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.23`** `[UI+I18N]` **Localize Lens 05 (`/ru/lens/05-corpora`) — Training Data Universe & E1–E5 Ledger**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/05-corpora.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/05-corpora.json`, `apps/playground/src/features/corpora/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `corpora.json` + zero-ternary components driven by `lenses/05-corpora.json`, add `'/lens/05-corpora'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.24`** `[UI+I18N]` **Localize Lens 06 (`/ru/lens/06-macro`) — Infra, SPOFs, Credit & Long-Durée Macro**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/06-macro.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/06-macro.json`, `apps/playground/src/features/macro/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `macro.json` + zero-ternary components driven by `lenses/06-macro.json`, preserve non-investment-advice disclaimer, add `'/lens/06-macro'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.25`** `[UI+I18N]` **Localize Lens 07 (`/ru/lens/07-trajectories`) — Audits, Security & Preregistered Forecasts**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/07-trajectories.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/07-trajectories.json`, `apps/playground/src/features/trajectories/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `trajectories.json` + zero-ternary components driven by `lenses/07-trajectories.json`, preserve defensive-only security & non-investment notices, add `'/lens/07-trajectories'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.26`** `[UI+I18N]` **Localize Lens 08 (`/ru/lens/08-robotics`) — Embodied AI, Robotics & Labor Front**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/08-robotics.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/08-robotics.json`, `apps/playground/src/features/robotics/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `robotics.json` + zero-ternary components driven by `lenses/08-robotics.json`, add `'/lens/08-robotics'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.27`** `[UI+I18N]` **Localize Lens 09 (`/ru/lens/09-people`) — Figures Behind & Power Networks**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/09-people.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/09-people.json`, `apps/playground/src/features/people/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `people.json` + zero-ternary components driven by `lenses/09-people.json`, preserve Goldwater Rule notice, add `'/lens/09-people'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.28`** `[UI+I18N]` **Localize Lens 10 (`/ru/lens/10-cognition`) — Modular Brains & Cognitive Prosthetics**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/10-cognition.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/10-cognition.json`, `apps/playground/src/features/cognition/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `cognition.json` + zero-ternary components driven by `lenses/10-cognition.json`, preserve neurobiological precision & anti-pooling notices, add `'/lens/10-cognition'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.29`** `[UI+I18N]` **Localize Lens 11 (`/ru/lens/11-evolutionary`) — Neurochemical Drives & Power Equilibria**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/11-evolutionary.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/11-evolutionary.json`, `apps/playground/src/features/evolutionary/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `evolutionary.json` + zero-ternary components driven by `lenses/11-evolutionary.json`, preserve anti-pop-neuroscience & accountability notices, add `'/lens/11-evolutionary'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.30`** `[UI+I18N]` **Localize Lens 12 (`/ru/lens/12-software-history`) — Software Supply & Ownership Erosion**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/12-software-history.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/12-software-history.json`, `apps/playground/src/features/software-history/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `software-history.json` + zero-ternary components driven by `lenses/12-software-history.json`, preserve anti-survivorship caveats, add `'/lens/12-software-history'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.31`** `[UI+I18N]` **Localize Lens 13 (`/ru/lens/13-saas-apocalypse`) — AI-Era SaaS & Post-AI Archetypes**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/13-saas-apocalypse.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/13-saas-apocalypse.json`, `apps/playground/src/features/saas-apocalypse/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `saas-apocalypse.json` + zero-ternary components driven by `lenses/13-saas-apocalypse.json`, preserve non-investment-advice notice, add `'/lens/13-saas-apocalypse'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.32`** `[UI+I18N]` **Localize Lens 14 (`/ru/lens/14-synthesis`) — Cross-Domain Synthesis Epilogue**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/14-synthesis.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/14-synthesis.json`, `apps/playground/src/features/synthesis/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `synthesis.json` + existing shards (`findings-*.json`) driven by `lenses/14-synthesis.json`, add `'/lens/14-synthesis'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P12.33`** `[UI+I18N]` **Localize Lens 15 (`/ru/lens/15-methodology`) — Research Operations & Telemetry**
+  - **Depends On**: `P12.18`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/lens/15-methodology.astro`, `apps/playground/src/i18n/locales/{en,ru}/lenses/15-methodology.json`, `apps/playground/src/features/methodology/*`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Reuse `methodology.json` + zero-ternary components driven by `lenses/15-methodology.json`, preserve zero-PII scope notice, add `'/lens/15-methodology'` to `ru.readyRoutes`, and pass `playground:i18n:check` + `verify-build` across all `34/34` bilingual routes (`/` + `/guide` + `15` lenses × `EN`/`RU`).
+
 ---
 
-## Phase 13 — Reproducible Python/Quarto Publication SVG Figures, 13-Paper Monograph Program, CLI Expansion & Public Release Gate (29 Steps)
+## Phase 13 — Web-Native 13-Paper Monograph Program (EN/RU), Bilingual `llms.txt`/MD Extraction, CLI Parity & Public Release Gate (32 Steps)
 
-- [ ] **`P13.01`** `[INFRA]` **Bootstrap Isolated Python (`uv` + DuckDB/Polars + PyMC/ArviZ + Quarto) Analysis Layer**
-  - **Depends On**: `P1.01`, `P2.15`, `P3.11`, `P4.32`, `P5.09`, `P6.06`, `P7.06`, `P8.06`, `P9.06`, `P10.10`, `P11.09`
-  - **Target Files**: `analysis/pyproject.toml`, `analysis/common.py`, `analysis/README.md`
-  - **Objective & Gate**: Install `uv` + reproducible Python lockfile reading strictly from `dist/parquet/*.parquet` and `dist/ai-research.sqlite`, with smoke tests verifying zero mutation of `data/`.
+> **Architecture Decision (`2027-01-02`)**: Phase 13 is **100% Bun/TS + Astro web-native** — replacing standalone Python/`uv`/PyMC/Quarto PDF generation (`analysis/*.py`, `manuscript/paper-{1..13}/`, `fig*_*.pdf`) with all 13 full academic papers rendered natively inside `apps/playground/` using our 25+ audited Bun/TS analyzers (`analyze:*`, `synthesis`, `score-forecasts`), existing build-time JSON slices (`<= 250 KB/route`), interactive **Apache ECharts**, self-hosted offline **KaTeX** LaTeX math (zero external CDNs, `withBase()` safe), and `@media print` PDF styling. Every **Paper (`I–XIII`)**, **Executive Guide (`/guide`, `/ru/guide`)**, and **Lens (`01–15`)** also exports static AI-ready `.md` files indexed via `/llms.txt`, `/llms-full.txt`, `/ru/llms.txt`, and `/ru/llms-full.txt`.
 
-- [ ] **`P13.02`** `[STATS]` **Implement Bayesian IRT Latent Capability & Structural-Break Changepoint Models (`fig1_*` SVG/PDF)**
+### Phase 13A — Web Papers Engine, Bilingual `llms.txt`/MD Pipeline, 13 English Academic Web Papers & CLI Parity (`P13.01`–`P13.16`)
+
+- [ ] **`P13.01`** `[INFRA]` **Astro Web Papers Shell, Self-Hosted KaTeX Math, Shared Paper Components, `/papers` Index & `@media print` PDF**
+  - **Depends On**: `P12.17`
+  - **Target Files**: `apps/playground/package.json`, `apps/playground/src/features/papers/*`, `apps/playground/src/pages/papers/index.astro`, `apps/playground/src/config/papers.ts`, `apps/playground/src/styles/hud.css`, `apps/playground/src/components/HudSidebar.astro`, `apps/playground/src/components/CommandPalette.tsx`, `apps/playground/scripts/verify-build.ts`
+  - **Objective & Gate**: Bundle `katex` + local WOFF2 fonts/CSS offline (`withBase()` subpath safe, zero external CDNs), build shared `apps/playground/src/features/papers/` components (monograph header, BibTeX/DOI citation block, sticky section TOC, figure caption/data-table wrapper, inline/display KaTeX math helper, `@media print` PDF stylesheet), add `/papers` index + `Papers` entry in `HudSidebar` & `CommandPalette` (keeping `LENSES.length === 15` untouched), and extend `verify-build.ts` for offline KaTeX font parity.
+
+- [ ] **`P13.02`** `[INFRA]` **Bilingual `llms.txt` & Static Markdown Extraction Pipeline (EN + RU) + In-Page Copy/Download MD Controls**
   - **Depends On**: `P13.01`
-  - **Target Files**: `analysis/irt_capability.py`, `analysis/figures/fig1_*`
-  - **Objective & Gate**: Run seeded PyMC/ArviZ 2PL IRT (extending Epoch ECI with 95% CrI, R-hat < 1.01) and piecewise structural-break/Chow tests testing whether RLVR/Epoch 4 bent the latent progress slope, exporting publication vector SVG/PDF figures.
+  - **Target Files**: `apps/playground/scripts/build-llms.ts`, `apps/playground/src/components/MarkdownExportActions.tsx`, `apps/playground/public/{llms.txt,llms-full.txt,guide.md}`, `apps/playground/public/ru/{llms.txt,llms-full.txt,guide.md}`, `apps/playground/public/lenses/*.md`, `apps/playground/public/ru/lenses/*.md`, `apps/playground/public/papers/*.md`, `apps/playground/public/ru/papers/*.md`, `package.json`, `apps/playground/scripts/verify-build.ts`
+  - **Objective & Gate**: Add `apps/playground/scripts/build-llms.ts` (`bun run playground:llms`, wired into `playground:data`) emitting static zero-PII/zero-CDN manifests & Markdown artifacts: `/llms.txt`, `/llms-full.txt`, `/ru/llms.txt`, `/ru/llms-full.txt`, `/guide.md`, `/ru/guide.md`, `/lenses/01..15.md`, `/ru/lenses/*.md` (dynamically synced with `LOCALIZED_ROUTES`), and `/papers/*.md` / `/ru/papers/*.md` (raw `$...$`/`$$...$$` LaTeX math, Markdown tables, chart-data summaries, BibTeX). Add reusable `Copy MD` / `Download .md` action pill to Guide, Lens, and Paper headers, link `/llms.txt` in navigation/palette, and add `verify-build.ts` + unit tests checking zero broken links, zero emails/PII, and `/ai-research/` subpath parity.
 
-- [ ] **`P13.03`** `[STATS]` **Implement 4-Factor Growth Accounting, Biological Baseline & Compute-Normalized Pareto Models (`fig2_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P13.02`
-  - **Target Files**: `analysis/growth_accounting.py`, `analysis/figures/fig2_*`
-  - **Objective & Gate**: Decompose latent capability growth across Compute × Algorithms × Data × Test-Time Compute, compute ARC-AGI/SWE compute-normalized frontiers, 3-stage proliferation lags, and biological ~20W/sample-efficiency ratios.
+- [ ] **`P13.03`** `[PAPER]` **Draft & Publish Paper I (*Capability Epochs, 4-Factor Growth & Compute-Normalized Progress*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P2.15`, `P12.02`, `P12.04`
+  - **Target Files**: `apps/playground/src/pages/papers/01-epochs-scaling.astro`, `apps/playground/src/features/papers/paper-01/*`, `apps/playground/public/papers/01-epochs-scaling.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/01-epochs-scaling` + static `.md` reusing `analyze:ring1a` and Lens `01–03` slices (`<= 250 KB/route`), covering PRISMA-AI flow, 4-factor growth accounting, Bayesian IRT/ECI equations in KaTeX, compute-normalized Pareto & 3-stage proliferation lags, biological `~20W` baseline, interactive ECharts figures, BibTeX, and *Limitations & Threats to Validity*.
 
-- [ ] **`P13.04`** `[STATS]` **Implement Per-Field Token × Formalization × RLVR Mixed-Effects Variance Decomposition (`fig3_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P3.11`
-  - **Target Files**: `analysis/domain_variance.py`, `analysis/figures/fig3_*`
-  - **Objective & Gate**: Fit hierarchical mixed-effects regressions with `tokens_low`/`mid`/`high` sensitivity sweeps testing partial variance explained by token stock vs. formalization vs. RLVR verifiability vs. contamination.
+- [ ] **`P13.04`** `[PAPER]` **Draft & Publish Paper II (*Global Training Data Universe, Scientific Field Token Budgets, Copyright Moats & Wave 3 Telemetry*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P3.10`, `P3.11`, `P3.12`, `P3.13`, `P3.14`, `P12.06`
+  - **Target Files**: `apps/playground/src/pages/papers/02-training-data-fields.astro`, `apps/playground/src/features/papers/paper-02/*`, `apps/playground/public/papers/02-training-data-fields.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/02-training-data-fields` + static `.md` reusing `analyze:fields` and Lens `05` slice (`<= 250 KB/route`), covering OpenAlex/CORE `16,260`/Scolary/SWH/Common Crawl/Open Corpora/E1–E5 ledger, copyright litigation & licensing moats, `28` field token budgets × formalization × RLVR verifiability, AI-Slopification, Wave 3 computer-use telemetry, and *Limitations & Threats to Validity*.
 
-- [ ] **`P13.05`** `[STATS]` **Implement CapEx/GDP Cliometrics, Shiller CAPE/Equity Cycles, SPV & Private-Credit Reconsolidation, Empirical GPU Depreciation & Automation-Demand Simulations (`fig4_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.21`, `P4.22`, `P4.23`, `P7.06`
-  - **Target Files**: `analysis/bubble_cliometrics.py`, `analysis/figures/fig4_*`
-  - **Objective & Gate**: Generate quantitative comparative vector SVG/PDF figures overlaying AI CapEx % GDP, re-consolidated SPV & private-credit contagion leverage, empirical GPU spot-price salvage decay, customer-concentration stress (NVIDIA top-5), Shiller CAPE & S&P 500 concentration cycles, quarterly CapEx-reaction sentiment, depreciation breakeven curves, JST sovereign debt headroom, and 3-equilibrium labor-demand sensitivity bounds.
+- [ ] **`P13.05`** `[PAPER]` **Draft & Publish Paper III (*Physical Infrastructure, Forensic SPVs/Private Credit, Empirical GPU Depreciation, Tech-Bubble Cliometrics & Automation-Demand Paradox*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P4.13`, `P4.14`, `P4.15`, `P4.16`, `P4.17`, `P4.21`, `P4.22`, `P4.23`, `P12.07`
+  - **Target Files**: `apps/playground/src/pages/papers/03-infra-debt-bubbles.astro`, `apps/playground/src/features/papers/paper-03/*`, `apps/playground/public/papers/03-infra-debt-bubbles.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/03-infra-debt-bubbles` + static `.md` reusing `analyze:spof`, `macro-audit`, `analyze:bubbles`, `analyze:demand` and Lens `06` slice (`<= 250 KB/route`), synthesizing data-center GW/grid queues, 19-node hardware SPOF DAG, SEC XBRL debt/SPVs/private-credit contagion (`2001` vs `2008`), reverse-acquihire/SBC governance forensics, GPU spot depreciation, 1840–2025 bubble cliometrics, macro demand equilibria, and non-investment-advice notice.
 
-- [ ] **`P13.06`** `[STATS]` **Implement Selective Reporting Bias, `Δ_hype`, RCT Gap, Security-Audit Metrics & Brier/Log-Loss Calibration Suite (`fig5_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P4.24`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P5.09`, `P8.06`, `P9.06`, `P11.09`
-  - **Target Files**: `analysis/bias_and_brier.py`, `analysis/figures/fig5_*`
-  - **Objective & Gate**: Compute File-Drawer Reporting Bias indices, funnel-plot asymmetry tests for `self_reported` vs. `independent` evals, RCT reality gaps, quantitative AI security-domain vulnerability/mitigation scorecards, and proper Brier/log-loss scoring pipelines across all forecast domains.
+- [ ] **`P13.06`** `[PAPER]` **Draft & Publish Paper IV (*Long-Durée Cycles, Sovereign Headroom, Geopolitics, China Parallel Stack & Metascience*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P7.04`, `P7.06`, `P12.07`
+  - **Target Files**: `apps/playground/src/pages/papers/04-history-geopolitics-tfp.astro`, `apps/playground/src/features/papers/paper-04/*`, `apps/playground/public/papers/04-history-geopolitics-tfp.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/04-history-geopolitics-tfp` + static `.md` reusing `analyze:china-stack`, `analyze:long-duree` and Lens `06` slice (`<= 250 KB/route`), covering Kondratiev/Perez waves, JST sovereign debt headroom, demographics/OECD labor-tax shock, SIPRI defense floor, China parallel silicon & open-weight margin weapon, Apprenticeship Cliff, Penn World Table TFP, and *Limitations & Threats to Validity*.
 
-- [ ] **`P13.07`** `[STATS]` **Implement Robotics Unit-Economics Breakeven, 8-Sector Replacement S-Curves & Dual-Front Unemployment Simulations (`fig6_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P5.01`, `P5.04`, `P5.05`, `P5.07`, `P5.08`, `P7.02`
-  - **Target Files**: `analysis/robotics_labor.py`, `analysis/figures/fig6_*`
-  - **Objective & Gate**: Fit IFR industrial + humanoid adoption curves, compute Monte Carlo robot-FTE TCO vs. regional wage breakeven bands across US/China/EU/Japan-Korea, generate 8-sector O*NET replacement S-curves (`2026–2040+`), and simulate dual-front (cognitive + physical) U-3/U-6 unemployment and labor-tax sensitivity trajectories.
+- [ ] **`P13.07`** `[PAPER]` **Draft & Publish Paper V (*Measurement Validity, 6-Domain AI Security Pillar, 13 Structural Bottlenecks & 2025–2040+ Trajectories*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P4.24`, `P4.25`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`, `P4.32`, `P12.08`
+  - **Target Files**: `apps/playground/src/pages/papers/05-validity-trajectories.astro`, `apps/playground/src/features/papers/paper-05/*`, `apps/playground/public/papers/05-validity-trajectories.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/05-validity-trajectories` + static `.md` reusing `audit-claims`, `analyze:rcts`, `analyze:{cyber,agentic,weights,cbrn,alignment,identity-military}`, `score-forecasts` and Lens `07` slice (`<= 250 KB/route`), covering File-Drawer bias, `Δ_hype`, defensive-only 6-domain AI Security Pillar, 13 blockers, 5 competing Regimes (`A–E`) with bidirectional falsification, and Brier-scored forecasts.
 
-- [ ] **`P13.08`** `[STATS]` **Implement Power-Network Centrality, Mentor-Diaspora Cascades & Stated-vs-Revealed-Preference Quantitative Analysis (`fig7_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P6.04`, `P6.05`, `P6.06`
-  - **Target Files**: `analysis/figures_network.py`, `analysis/figures/fig7_*`
-  - **Objective & Gate**: Compute graph centrality, bridging-brokerage scores, lab-schism cascades, cohort voting-control concentration, and longitudinal stated-vs-revealed stance alignment metrics from `key_figures`, `figure_relationships`, and `figure_stance_shifts`.
+- [ ] **`P13.08`** `[PAPER]` **Draft & Publish Paper VI (*Embodied AI, Robotics Scaling, Unemployment Dynamics & Repetitive-Workspace Labor Replacement*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P5.03`, `P5.07`, `P5.08`, `P5.09`, `P12.09`
+  - **Target Files**: `apps/playground/src/pages/papers/06-robotics-labor-replacement.astro`, `apps/playground/src/features/papers/paper-06/*`, `apps/playground/public/papers/06-robotics-labor-replacement.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/06-robotics-labor-replacement` + static `.md` reusing `analyze:robotics-*`, `analyze:dual-front` and Lens `08` slice (`<= 250 KB/route`), uniting IFR industrial ground truth vs. humanoid hype (`Tesla Optimus 20k/week`), VLA & Wave 3B teleop bottlenecks, robotics hardware SPOFs, 4-region comparative unemployment, O*NET 8-sector replacement S-curves, TCO breakeven, and Dual-Front equilibria.
 
-- [ ] **`P13.09`** `[STATS]` **Implement Evolutionary-Recency Inverse-Moravec Regression, Genomic-Bottleneck & Human–AI Bandwidth Models (`fig8_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P8.01`, `P8.02`, `P8.05`
-  - **Target Files**: `analysis/cognitive_bandwidth.py`, `analysis/figures/fig8_*`
-  - **Objective & Gate**: Fit seeded evolutionary-onset vs. silicon-to-human bandwidth regressions over `brain_subsystems` and `human_ai_bandwidth` (reporting 95% CrI/CI, sensitivity sweeps over onset bounds, and cognitive-offloading vs. synergy meta-analysis).
+- [ ] **`P13.09`** `[PAPER]` **Draft & Publish Paper VII (*Figures Behind: Biographies, Documentary Psychobiography, Worldview Evolution, Governance Forensics & Power Networks*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P6.04`, `P6.05`, `P6.06`, `P12.10`
+  - **Target Files**: `apps/playground/src/pages/papers/07-figures-behind.astro`, `apps/playground/src/features/papers/paper-07/*`, `apps/playground/public/papers/07-figures-behind.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/07-figures-behind` + static `.md` reusing `analyze:people-network`, `analyze:stance-shifts`, `analyze:agency-structure` and Lens `09` slice (`<= 250 KB/route`), strictly enforcing Goldwater-Rule documentary psychobiography across all 7 decision-maker cohorts, mentor/diaspora lineages, boardroom schisms, stated-vs-revealed stance shifts, and agency-vs-structure synthesis.
 
-- [ ] **`P13.10`** `[STATS]` **Implement Performative Niche Construction & Power-vs-Altruism Replicator-Dynamics Monte Carlo Simulator (`fig9_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P9.03`, `P9.05`
-  - **Target Files**: `analysis/evolutionary_equilibria.py`, `analysis/figures/fig9_*`
-  - **Objective & Gate**: Run deterministic seeded replicator-dynamics simulations with endogenous performative payoff drift, Gaussian population trait variance, and Nowak/Ostrom/open-weight cooperative-escape phase diagrams over `neuromodulatory_loops` and `niche_construction_equilibria`.
+- [ ] **`P13.10`** `[PAPER]` **Draft & Publish Paper VIII (*Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P8.05`, `P8.06`, `P12.11`
+  - **Target Files**: `apps/playground/src/pages/papers/08-modular-brains-bandwidth.astro`, `apps/playground/src/features/papers/paper-08/*`, `apps/playground/public/papers/08-modular-brains-bandwidth.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/08-modular-brains-bandwidth` + static `.md` reusing `analyze:cognition` and Lens `10` slice (`<= 250 KB/route`), uniting modular biological neural subsystems, Genomic Bottleneck priors vs. cultural neuronal recycling, human vs. silicon bandwidth ceilings, Inverse-Moravec KaTeX regressions & `18,480`-partition permutation results, Extended-Mind vs. atrophy RCTs, and *Threats to Validity*.
 
-- [ ] **`P13.11`** `[STATS]` **Implement Software History Survival Curves (Kaplan-Meier / Cox) & Ownership-Revocability Models (`fig10_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P10.01`, `P10.02`, `P10.05`, `P10.09`
-  - **Target Files**: `analysis/software_history.py`, `analysis/figures/fig10_*`
-  - **Objective & Gate**: Fit seeded Kaplan-Meier survival curves, Cox proportional hazards across the 4 software segments, left-truncation sensitivity checks, and ownership-revocability transition matrices from `software_supply_series` and `software_product_cohort`.
+- [ ] **`P13.11`** `[PAPER]` **Draft & Publish Paper IX (*Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P9.05`, `P9.06`, `P12.12`
+  - **Target Files**: `apps/playground/src/pages/papers/09-neurochemistry-power-equilibria.astro`, `apps/playground/src/features/papers/paper-09/*`, `apps/playground/public/papers/09-neurochemistry-power-equilibria.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/09-neurochemistry-power-equilibria` + static `.md` reusing `analyze:power-equilibria` and Lens `11` slice (`<= 250 KB/route`), uniting conserved neuromodulatory drive loops (with explicit pop-neuroscience myth corrections), Performative Niche Construction / Active Inference, coupled replicator–niche ODE equations in KaTeX, Power-ESS vs. Nowak/Ostrom/open-weight cooperative escape diagrams, structural non-moralism, and *Threats to Validity*.
 
-- [ ] **`P13.12`** `[STATS]` **Implement SaaS Apocalypse Panel Regressions, Code-vs-Distribution Elasticity & Post-AI Archetype Models (`fig11_*` SVG/PDF)**
-  - **Depends On**: `P13.01`, `P11.01`, `P11.02`, `P11.06`, `P11.08`
-  - **Target Files**: `analysis/saas_apocalypse.py`, `analysis/figures/fig11_*`
-  - **Objective & Gate**: Run panel regressions over `saas_market_panel` (`NDR`, `EV/NTM`, `CAC payback`, seat vs. usage/outcome cohorts), AI-era supply-shock structural-break tests, and weight-sensitivity rankings across all `9` `post_ai_archetypes`.
+- [ ] **`P13.12`** `[PAPER]` **Draft & Publish Paper X (*History of Software, Distribution Regimes & the Erosion of Digital Ownership, 1948–2026+*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P10.09`, `P10.10`, `P12.13`
+  - **Target Files**: `apps/playground/src/pages/papers/10-software-history-ownership.astro`, `apps/playground/src/features/papers/paper-10/*`, `apps/playground/public/papers/10-software-history-ownership.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/10-software-history-ownership` + static `.md` reusing `analyze:software-history` and Lens `12` slice (`<= 250 KB/route`), uniting the 75-year dual-layer supply census & `296`-product balanced survival cohort, Kaplan-Meier / Cox PH / Aalen-Johansen math in KaTeX, monetization switches, digital-ownership revocations & statutory laws, left-truncation bounds, and *Threats to Validity*.
 
-- [ ] **`P13.13`** `[PAPER]` **Draft & Compile Paper I (*Capability Epochs, 4-Factor Growth & Compute-Normalized Progress*)**
-  - **Depends On**: `P13.02`, `P13.03`
-  - **Target Files**: `manuscript/paper-1-epochs-scaling/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript with PRISMA-AI flow, reproducible vector PDF/SVG figures, LaTeX tables, and explicit Limitations & Threats to Validity.
+- [ ] **`P13.13`** `[PAPER]` **Draft & Publish Paper XI (*The AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture*)**
+  - **Depends On**: `P13.01`, `P13.02`, `P11.08`, `P11.09`, `P12.14`
+  - **Target Files**: `apps/playground/src/pages/papers/11-saas-apocalypse-post-ai-software.astro`, `apps/playground/src/features/papers/paper-11/*`, `apps/playground/public/papers/11-saas-apocalypse-post-ai-software.md`
+  - **Objective & Gate**: Publish full English web monograph at `/papers/11-saas-apocalypse-post-ai-software` + static `.md` reusing `analyze:saas-apocalypse` and Lens `13` slice (`<= 250 KB/route`), uniting SEC EDGAR public SaaS forensics, AI micro-SaaS oversupply/churn, build-vs-buy vs. incumbent moats, local-first resurgence, CES/Baumol KaTeX elasticity equations, the scored `9`-archetype `2026–2031` builder matrix, pre-registered forecasts, non-investment-advice notice, and *Threats to Validity*.
 
-- [ ] **`P13.14`** `[PAPER]` **Draft & Compile Paper II (*Global Training Data Universe, Scientific Field Token Budgets, Copyright Moats & Wave 3 Telemetry*)**
-  - **Depends On**: `P13.04`, `P3.10`, `P3.12`, `P3.13`
-  - **Target Files**: `manuscript/paper-2-training-data-fields/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript covering OpenAlex/CORE 16,260/Scolary/SWH/Common Crawl/Open Corpora/E1–E5 ledger, copyright litigation & licensing moats, Top-5 fields, AI-Slopification, and Wave 3 computer-use telemetry.
+- [ ] **`P13.14`** `[PAPER]` **Draft & Publish Paper XII (*Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs & the Unified Verdict on 2017–2040+ AI*)**
+  - **Depends On**: `P12.15`, `P13.03`, `P13.04`, `P13.05`, `P13.06`, `P13.07`, `P13.08`, `P13.09`, `P13.10`, `P13.11`, `P13.12`, `P13.13`
+  - **Target Files**: `apps/playground/src/pages/papers/12-cross-domain-synthesis.astro`, `apps/playground/src/features/papers/paper-12/*`, `apps/playground/public/papers/12-cross-domain-synthesis.md`, `content/synthesis/cross-domain-epilogue.md`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`
+  - **Objective & Gate**: Reconcile final `data/synthesis/{mechanisms.yaml,findings.jsonl}` via deterministic Bun/TS `bun run synthesis` coupling all 11 foundational monographs, write `content/synthesis/cross-domain-epilogue.md`, and publish full English capstone web monograph at `/papers/12-cross-domain-synthesis` + static `.md` (`<= 250 KB/route` reusing Lens `14` slice & shards) with SafeBayes joint Regime `A–E` posterior equations in KaTeX, confirmed empirical laws, falsified myths, and 2027–2040+ checkpoints.
 
-- [ ] **`P13.15`** `[PAPER]` **Draft & Compile Paper III (*Physical Infrastructure, Forensic SPVs/Private Credit, Empirical GPU Depreciation, Tech-Bubble Cliometrics & Automation-Demand Paradox*)**
-  - **Depends On**: `P13.05`, `P4.17`
-  - **Target Files**: `manuscript/paper-3-infra-debt-bubbles/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript synthesizing data-center GW/grid queues, 19-node hardware SPOF DAG, SEC XBRL debt/SPVs/private-credit contagion, reverse-acquihire/SBC governance forensics, empirical GPU spot-price depreciation, 1840–2025 bubble cliometrics, and macroeconomic demand equilibria.
+- [ ] **`P13.15`** `[PAPER]` **Draft & Publish Paper XIII (*Methodological Appendix & Meta-Science of Autonomous Human–AI Research*)**
+  - **Depends On**: `P12.16`, `P13.14`
+  - **Target Files**: `apps/playground/src/pages/papers/13-methodology-agentic-science.astro`, `apps/playground/src/features/papers/paper-13/*`, `apps/playground/public/papers/13-methodology-agentic-science.md`, `content/methodology/autonomous-research-methodology-audit.md`
+  - **Objective & Gate**: Write `content/methodology/autonomous-research-methodology-audit.md` and publish full English methodological web monograph at `/papers/13-methodology-agentic-science` + static `.md` reusing `bun run analyze:methodology`, `data/methodology/`, and Lens `15` slice (`<= 250 KB/route`), covering roadmap evolution (`5 → 13` papers), 6-Stage Loop + 2-tick autonomous architecture, `60s/180s/300s` active hours, tokens/cost/hybrid weekly-quota forensics, PRISMA/SHA hygiene, automation lessons (`gate.sh`), and *Threats to Validity of Agentic Science*.
 
-- [ ] **`P13.16`** `[PAPER]` **Draft & Compile Paper IV (*Long-Durée Cycles, Geopolitics, China Parallel Stack & Metascience*) & Paper V (*Validity, AI Security Pillar, Bottlenecks & 2025–2040+ Trajectories*)**
-  - **Depends On**: `P7.04`, `P7.06`, `P13.05`, `P13.06`, `P4.26`, `P4.27`, `P4.28`, `P4.29`, `P4.30`, `P4.31`
-  - **Target Files**: `manuscript/paper-4-history-geopolitics-tfp/`, `manuscript/paper-5-validity-trajectories/`
-  - **Objective & Gate**: Complete Papers IV & V unifying Ring 3 secular cycles, autonomous military/escalation dynamics & China parallel silicon/open-weight margin dynamics with Ring 4 claim audits, the 6-part AI Security Pillar, 13 bottlenecks, 5 competing regimes (A–E), bidirectional falsification tables, and pre-registered forecasts.
+- [ ] **`P13.16`** `[CLI]` **Complete Remaining Analytical CLI Commands (`diff`, `corpus-stats` & `playground:llms` Parity)**
+  - **Depends On**: `P2.15`, `P3.11`, `P13.02`
+  - **Target Files**: `packages/cli/src/commands/*.ts`, `packages/cli/src/index.ts`, `package.json`
+  - **Objective & Gate**: Implement the remaining `SPEC.md` §15.2 terminal commands (`diff <model-a> <model-b>` and `corpus-stats [--field <id>]`) with deterministic unit tests and verify `bun run playground:llms` parity across CLI & build outputs.
 
-- [ ] **`P13.17`** `[PAPER]` **Draft & Compile Paper VI (*Embodied AI, Robotics Scaling, Unemployment Dynamics & Repetitive-Workspace Labor Replacement*)**
-  - **Depends On**: `P5.03`, `P5.07`, `P5.08`, `P5.09`, `P13.07`
-  - **Target Files**: `manuscript/paper-6-robotics-labor-replacement/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript uniting IFR industrial ground truth vs. humanoid hype (`Tesla Optimus 20k/week` audit), VLA & Wave 3B teleop bottlenecks, robotics hardware SPOFs (NdFeB magnets, actuators, tactile hands), 4-region comparative unemployment & O*NET 8-sector replacement curves (`2026–2040+`), and Dual-Front cognitive + physical automation equilibria.
+### Phase 13B — Russian Translation of Academic Web Papers & RU `llms.txt`/MD Parity (`P13.17`–`P13.30`)
 
-- [ ] **`P13.18`** `[PAPER]` **Draft & Compile Paper VII (*Figures Behind: Biographies, Documentary Psychobiography, Worldview Evolution, Governance Forensics & Power Networks*)**
-  - **Depends On**: `P6.01`, `P6.02`, `P6.03`, `P6.04`, `P6.05`, `P6.06`, `P13.08`
-  - **Target Files**: `manuscript/paper-7-figures-behind/`
-  - **Objective & Gate**: Full Quarto/LaTeX manuscript adhering strictly to Goldwater-Rule documentary psychobiography and revealed-preference forensics across all 7 decision-maker cohorts, synthesizing mentor/diaspora lineages, boardroom schisms, longitudinal worldview shifts, founder voting-control governance, and agency-vs-structure empirical evidence.
+> **Shared Localization Contract (`P13.17–P13.30`)**: Every translated web paper MUST use **ONE single UI** (`src/pages/[...locale]/papers/...`) driven by per-paper JSON packs under `apps/playground/src/i18n/locales/<lang>/papers/*.json` reusing the exact same build-time JSON slices, KaTeX equations, and zero-ternary `src/features/papers/*` + Apache ECharts islands (zero duplicated builders, zero `isRu` ternaries, zero duplicated `src/pages/ru/papers/` folders). Register routes in `SUPPORTED_LOCALES` (`apps/playground/src/i18n/locales.ts`), emit matching `/ru/papers/*.md` included in `/ru/llms.txt` and `/ru/llms-full.txt`, preserve `LENSES.length === 15`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.19`** `[PAPER]` **Draft & Compile Paper VIII (*Modular Brains, Evolutionary Recency & Inverse-Moravec Cognitive Prosthetics*)**
-  - **Depends On**: `P8.01`, `P8.02`, `P8.03`, `P8.04`, `P8.05`, `P8.06`, `P13.09`
-  - **Target Files**: `manuscript/paper-8-modular-brains-bandwidth/`
-  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript unifying modular biological neural subsystems, Genomic Bottleneck priors vs. cultural neuronal recycling (`~5,300 yr` writing vs. `~500M yr` sensorimotor vision), human vs. silicon symbolic bandwidth ceilings, Extended-Mind synergy vs. cognitive offloading RCTs, bidirectional falsification criteria, and Threats to Validity.
+- [ ] **`P13.17`** `[UI+I18N]` **Localize `/ru/papers` Index, Paper Layout Chrome, BibTeX/Copy-MD Controls & `/ru/llms.txt` Wiring**
+  - **Depends On**: `P12.18`, `P13.01`, `P13.02`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/index.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/index.json`, `apps/playground/src/features/papers/*`, `apps/playground/src/i18n/locales.ts`, `apps/playground/scripts/build-llms.ts`
+  - **Objective & Gate**: Serve `/papers` and `/ru/papers` from one `[...locale]/papers/index.astro` driven by `papers/index.json`, add `'/papers'` to `ru.readyRoutes`, localize BibTeX/Copy-MD/Download-`.md` controls and `@media print` headers, wire `/ru/papers/*.md` indexing into `/ru/llms.txt` and `/ru/llms-full.txt`, and pass `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.20`** `[PAPER]` **Draft & Compile Paper IX (*Neurochemical Drives, Performative Niche Construction & Evolutionary Power Equilibria*)**
-  - **Depends On**: `P9.01`, `P9.02`, `P9.03`, `P9.04`, `P9.05`, `P9.06`, `P13.10`
-  - **Target Files**: `manuscript/paper-9-neurochemistry-power-equilibria/`
-  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting conserved neuromodulatory drive loops (with explicit pop-neuroscience corrections), Performative Niche Construction / Active Inference / intergenerational imitation, Power-ESS vs. Nowak/Ostrom/open-weight cooperative escape phase diagrams, structural non-moralism of frontier AI capital concentration, and Threats to Validity.
+- [ ] **`P13.18`** `[PAPER+I18N]` **Localize Paper I (`/ru/papers/01-epochs-scaling` & `/ru/papers/01-epochs-scaling.md`)**
+  - **Depends On**: `P13.17`, `P13.03`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/01-epochs-scaling.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/01-epochs-scaling.json`, `apps/playground/public/ru/papers/01-epochs-scaling.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/01-epochs-scaling.json` reusing single `[...locale]/papers/01-epochs-scaling.astro`, KaTeX math & ECharts islands, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.21`** `[PAPER]` **Draft & Compile Paper X (*History of Software, Distribution Regimes & the Erosion of Digital Ownership, 1948–2026+*)**
-  - **Depends On**: `P10.01`, `P10.02`, `P10.05`, `P10.06`, `P10.07`, `P10.09`, `P10.10`, `P13.11`
-  - **Target Files**: `manuscript/paper-10-software-history-ownership/`
-  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting the 75-year dual-layer software supply & 240–310 product survival cohort, monetization switches, digital-ownership revocation & statutory laws, release-cycle compression, left-truncation/survivorship bounds, and Threats to Validity.
+- [ ] **`P13.19`** `[PAPER+I18N]` **Localize Paper II (`/ru/papers/02-training-data-fields` & `/ru/papers/02-training-data-fields.md`)**
+  - **Depends On**: `P13.17`, `P13.04`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/02-training-data-fields.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/02-training-data-fields.json`, `apps/playground/public/ru/papers/02-training-data-fields.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/02-training-data-fields.json` reusing single `[...locale]/papers/02-training-data-fields.astro`, KaTeX math & ECharts islands, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.22`** `[PAPER]` **Draft & Compile Paper XI (*The AI-Era "SaaS Apocalypse", Marginal-Code Collapse & 2026–2031 Post-AI Product Architecture*)**
-  - **Depends On**: `P11.01`, `P11.02`, `P11.04`, `P11.05`, `P11.06`, `P11.07`, `P11.08`, `P11.09`, `P13.12`
-  - **Target Files**: `manuscript/paper-11-saas-apocalypse-post-ai-software/`
-  - **Objective & Gate**: Full hypothesis-driven Quarto/LaTeX manuscript uniting SEC EDGAR public SaaS forensics, AI micro-SaaS oversupply/churn, build-vs-buy vs. incumbent moats, local-first resurgence, the scored `9`-archetype `2026–2031` builder matrix, pre-registered forecasts, non-investment-advice notice, and Threats to Validity.
+- [ ] **`P13.20`** `[PAPER+I18N]` **Localize Paper III (`/ru/papers/03-infra-debt-bubbles` & `/ru/papers/03-infra-debt-bubbles.md`)**
+  - **Depends On**: `P13.17`, `P13.05`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/03-infra-debt-bubbles.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/03-infra-debt-bubbles.json`, `apps/playground/public/ru/papers/03-infra-debt-bubbles.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/03-infra-debt-bubbles.json` reusing single `[...locale]/papers/03-infra-debt-bubbles.astro`, KaTeX math & ECharts islands, preserving non-investment-advice notice, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.23`** `[STATS]` **Implement Cross-Ring Coupled Feedback-Loop Python Model, Meta-Analytic Effect Synthesis & Joint Regime A–E Posterior Engine (`fig12_*` SVG/PDF)**
-  - **Depends On**: `P12.15`, `P13.02`, `P13.03`, `P13.04`, `P13.05`, `P13.06`, `P13.07`, `P13.08`, `P13.09`, `P13.10`, `P13.11`, `P13.12`, `P13.13`, `P13.14`, `P13.15`, `P13.16`, `P13.17`, `P13.18`, `P13.19`, `P13.20`, `P13.21`, `P13.22`
-  - **Target Files**: `analysis/cross_domain_synthesis.py`, `analysis/figures/fig12_*`, `data/synthesis/mechanisms.yaml`, `data/synthesis/findings.jsonl`
-  - **Objective & Gate**: Quantitatively couple empirical outputs across all 11 foundational papers in Python/PyMC (capabilities, data exhaustion, CapEx/SPVs, robotics/unemployment, geopolitics/China stack, key-figure governance, modular-brain bandwidth, neurochemical/power-ESS equilibria, software history/ownership, SaaS-apocalypse/post-AI strategy, and security/validity), compute cross-ring feedback-loop sensitivities, finalize the complete `E1–E5` living findings & falsified-myths ledger (`findings.jsonl`), and estimate joint Bayesian Regime A–E posterior odds with vector SVG/PDF figures.
+- [ ] **`P13.21`** `[PAPER+I18N]` **Localize Paper IV (`/ru/papers/04-history-geopolitics-tfp` & `/ru/papers/04-history-geopolitics-tfp.md`)**
+  - **Depends On**: `P13.17`, `P13.06`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/04-history-geopolitics-tfp.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/04-history-geopolitics-tfp.json`, `apps/playground/public/ru/papers/04-history-geopolitics-tfp.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/04-history-geopolitics-tfp.json` reusing single `[...locale]/papers/04-history-geopolitics-tfp.astro`, KaTeX math & ECharts islands, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.24`** `[PAPER]` **Draft & Compile Paper XII (*Cross-Domain Epilogue: Coupled Feedback Loops, Scientific Breakthroughs & the Unified Verdict on 2017–2040+ AI*)**
-  - **Depends On**: `P13.13`, `P13.14`, `P13.15`, `P13.16`, `P13.17`, `P13.18`, `P13.19`, `P13.20`, `P13.21`, `P13.22`, `P13.23`
-  - **Target Files**: `manuscript/paper-12-cross-domain-synthesis/`, `content/synthesis/cross-domain-epilogue.md`
-  - **Objective & Gate**: Full flagship capstone Quarto/LaTeX epilogue manuscript uniting all 11 monographs into one coherent scientific verdict: confirmed empirical laws, major cross-domain breakthroughs and paradoxes, conventional myths refuted by audited data, coupled feedback-loop architecture, joint Regime A–E probabilities, and pre-registered 2027–2040+ falsification checkpoints.
+- [ ] **`P13.22`** `[PAPER+I18N]` **Localize Paper V (`/ru/papers/05-validity-trajectories` & `/ru/papers/05-validity-trajectories.md`)**
+  - **Depends On**: `P13.17`, `P13.07`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/05-validity-trajectories.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/05-validity-trajectories.json`, `apps/playground/public/ru/papers/05-validity-trajectories.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/05-validity-trajectories.json` reusing single `[...locale]/papers/05-validity-trajectories.astro`, KaTeX math & ECharts islands, preserving defensive-only security & non-investment notices, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.25`** `[STATS]` **Implement Paper XIII Python Meta-Science Statistical Suite (`analysis/methodology_audit.py` + `fig13_*` SVG/PDF)**
-  - **Depends On**: `P12.16`, `P13.01`
-  - **Target Files**: `analysis/methodology_audit.py`, `analysis/figures/fig13_*`
-  - **Objective & Gate**: Compute active-vs-idle duration distributions across `60s`/`180s`/`300s` gap thresholds, plan/implement/convergence/red-team cycle models, token/cache-hit & API-equivalent compute-cost proxy bands, hybrid weekly-quota consumption (`calibrated_2factor_estimate` for `P0.01–P9.05` vs. `observed_gate_delta` from `gate.sh` `.cache/phase-runner/quota-log.jsonl` for `P9.06–P13.24`), PRISMA/SHA-256 provenance funnel, red-team round compression (`10 → 4`, Phase 12 `2`-round UI profile) & defect-fix taxonomy, and roadmap-growth chronology (`5 → 13` papers, zero cross-unit pooled grand mean) with publication SVG/PDF figures.
+- [ ] **`P13.23`** `[PAPER+I18N]` **Localize Paper VI (`/ru/papers/06-robotics-labor-replacement` & `/ru/papers/06-robotics-labor-replacement.md`)**
+  - **Depends On**: `P13.17`, `P13.08`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/06-robotics-labor-replacement.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/06-robotics-labor-replacement.json`, `apps/playground/public/ru/papers/06-robotics-labor-replacement.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/06-robotics-labor-replacement.json` reusing single `[...locale]/papers/06-robotics-labor-replacement.astro`, KaTeX math & ECharts islands, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.26`** `[PAPER]` **Draft & Compile Paper XIII (*Methodological Appendix & Meta-Science of Autonomous Human–AI Research*)**
-  - **Depends On**: `P13.24`, `P13.25`
-  - **Target Files**: `manuscript/paper-13-methodology-agentic-science/`, `content/methodology/autonomous-research-methodology-audit.md`
-  - **Objective & Gate**: Full Quarto/LaTeX methodological monograph covering vision & roadmap evolution (`5 → 13` papers), mega-Phase 4 vs. 1-paper phases, zero-auth source hygiene, 6-Stage Loop + 2-tick autonomous `/grill-me`/`/plan` → implement + 4-wave convergence (0 CW on Phase 12 UI) + red-team architecture, active hours, compute/cost & hybrid weekly-quota forensics (`P0.01–P9.05` calibrated vs. `P9.06–P13.26` live `gate.sh` observed deltas), automation reliability lessons (`gate.sh`), and rigorous *Threats to Validity of Agentic Science* (sycophancy, search/paywall bias, self-red-team blind spots, clean-room replication).
+- [ ] **`P13.24`** `[PAPER+I18N]` **Localize Paper VII (`/ru/papers/07-figures-behind` & `/ru/papers/07-figures-behind.md`)**
+  - **Depends On**: `P13.17`, `P13.09`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/07-figures-behind.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/07-figures-behind.json`, `apps/playground/public/ru/papers/07-figures-behind.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/07-figures-behind.json` reusing single `[...locale]/papers/07-figures-behind.astro`, KaTeX math & ECharts islands, preserving Goldwater Rule notice, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.27`** `[CLI]` **Expand Remaining Analytical CLI Commands (`diff`, `corpus-stats`, `macro-audit`, `audit-claims`, `score-forecasts`, `analyze:cognition`, `analyze:power-equilibria`, `analyze:software-history`, `analyze:saas-apocalypse`, `extract:methodology`, `analyze:methodology`, `synthesis`)**
-  - **Depends On**: `P2.15`, `P3.11`, `P4.21`, `P4.25`, `P4.32`, `P5.09`, `P6.05`, `P8.05`, `P9.05`, `P10.09`, `P11.08`, `P12.15`, `P12.16`, `P13.23`, `P13.25`
-  - **Target Files**: `packages/cli/src/commands/*.ts`, `packages/cli/src/index.ts`
-  - **Objective & Gate**: Deliver all remaining terminal research inspection commands specified in `SPEC.md` §15.2 with deterministic unit tests.
+- [ ] **`P13.25`** `[PAPER+I18N]` **Localize Paper VIII (`/ru/papers/08-modular-brains-bandwidth` & `/ru/papers/08-modular-brains-bandwidth.md`)**
+  - **Depends On**: `P13.17`, `P13.10`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/08-modular-brains-bandwidth.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/08-modular-brains-bandwidth.json`, `apps/playground/public/ru/papers/08-modular-brains-bandwidth.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/08-modular-brains-bandwidth.json` reusing single `[...locale]/papers/08-modular-brains-bandwidth.astro`, KaTeX math & ECharts islands, preserving neurobiological precision & anti-pooling notices, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.28`** `[AUDIT]` **End-to-End Red-Team Peer Review, Final Pre-Squash Phase `0–13` Telemetry Freeze (`Paper XIII` & Lens 15 Refresh), Full Revalidation & Clean-Room Reproducibility Audit**
-  - **Depends On**: `P12.16`, `P13.13`, `P13.14`, `P13.15`, `P13.16`, `P13.17`, `P13.18`, `P13.19`, `P13.20`, `P13.21`, `P13.22`, `P13.24`, `P13.26`, `P13.27`
-  - **Target Files**: All `data/`, `content/`, `analysis/`, `manuscript/`, `apps/playground/`
-  - **Objective & Gate**: Execute final pre-squash telemetry freeze (`bun run extract:methodology --write --freeze phase13_pre_squash_final`) refreshing all **7 Lens 15 Research Operations Telemetry pillars** (`apps/playground/DESIGN_SYSTEM.md` §6.3: crawl/cache scale, validated sources/SHA/Wayback/`citation_count`, PRISMA funnel & DB/Parquet/dossier yield, `runs/` & `/grill-me`, convergence/red-team/CI, runner/Git/outbox velocity, and active-time/tokens/cost/hybrid-quota) along with `analysis/methodology_audit.py` + Paper XIII + Lens 15 views before history squash, verify zero PII/local paths/secrets across `data/methodology/`, confirm a fresh clean-room clone passes `bun run ci` and reproduces every figure across all 13 papers and all 7 Lens 15 pillars strictly from sanitized canonical tables without `.cache/`, local brain logs, or pre-squash git commits, verify strict copyright/metadata-only/anti-contamination/Goldwater-Rule/anti-pop-neuroscience/anti-survivorship compliance with 0 violations, and confirm all `ATTRIBUTION.md` entries.
+- [ ] **`P13.26`** `[PAPER+I18N]` **Localize Paper IX (`/ru/papers/09-neurochemistry-power-equilibria` & `/ru/papers/09-neurochemistry-power-equilibria.md`)**
+  - **Depends On**: `P13.17`, `P13.11`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/09-neurochemistry-power-equilibria.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/09-neurochemistry-power-equilibria.json`, `apps/playground/public/ru/papers/09-neurochemistry-power-equilibria.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/09-neurochemistry-power-equilibria.json` reusing single `[...locale]/papers/09-neurochemistry-power-equilibria.astro`, KaTeX math & ECharts islands, preserving anti-pop-neuroscience & accountability notices, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
 
-- [ ] **`P13.29`** `[RELEASE]` **Pre-Public Release Gate: History Squash, Private → Public Flip, Static Deploy & Zenodo `v1.0.0` DOI**
-  - **Depends On**: `P13.28`
+- [ ] **`P13.27`** `[PAPER+I18N]` **Localize Paper X (`/ru/papers/10-software-history-ownership` & `/ru/papers/10-software-history-ownership.md`)**
+  - **Depends On**: `P13.17`, `P13.12`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/10-software-history-ownership.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/10-software-history-ownership.json`, `apps/playground/public/ru/papers/10-software-history-ownership.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/10-software-history-ownership.json` reusing single `[...locale]/papers/10-software-history-ownership.astro`, KaTeX math & ECharts islands, preserving anti-survivorship caveats, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P13.28`** `[PAPER+I18N]` **Localize Paper XI (`/ru/papers/11-saas-apocalypse-post-ai-software` & `/ru/papers/11-saas-apocalypse-post-ai-software.md`)**
+  - **Depends On**: `P13.17`, `P13.13`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/11-saas-apocalypse-post-ai-software.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/11-saas-apocalypse-post-ai-software.json`, `apps/playground/public/ru/papers/11-saas-apocalypse-post-ai-software.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/11-saas-apocalypse-post-ai-software.json` reusing single `[...locale]/papers/11-saas-apocalypse-post-ai-software.astro`, KaTeX math & ECharts islands, preserving non-investment-advice notice, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P13.29`** `[PAPER+I18N]` **Localize Paper XII (`/ru/papers/12-cross-domain-synthesis` & `/ru/papers/12-cross-domain-synthesis.md`)**
+  - **Depends On**: `P13.17`, `P13.14`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/12-cross-domain-synthesis.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/12-cross-domain-synthesis.json`, `apps/playground/public/ru/papers/12-cross-domain-synthesis.md`, `apps/playground/src/i18n/locales.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/12-cross-domain-synthesis.json` reusing single `[...locale]/papers/12-cross-domain-synthesis.astro`, SafeBayes KaTeX math & ECharts islands, added to `ru.readyRoutes`, passing `playground:i18n:check` + `playground:ci` + `playground:pages`.
+
+- [ ] **`P13.30`** `[PAPER+I18N]` **Localize Paper XIII (`/ru/papers/13-methodology-agentic-science` & `/ru/papers/13-methodology-agentic-science.md`) & Full Bilingual Parity Audit**
+  - **Depends On**: `P13.17`, `P13.15`
+  - **Target Files**: `apps/playground/src/pages/[...locale]/papers/13-methodology-agentic-science.astro`, `apps/playground/src/i18n/locales/{en,ru}/papers/13-methodology-agentic-science.json`, `apps/playground/public/ru/papers/13-methodology-agentic-science.md`, `apps/playground/src/i18n/locales.ts`, `apps/playground/scripts/verify-build.ts`
+  - **Objective & Gate**: Exact 1:1 Russian translation in `papers/13-methodology-agentic-science.json` reusing single `[...locale]/papers/13-methodology-agentic-science.astro` & ECharts islands, preserving zero-PII scope notice, added to `ru.readyRoutes`; certify `62/62` bilingual HTML routes (`31` EN + `31` RU: `/`, `/guide`, `15` lenses, `/papers`, `13` papers × `EN`/`RU`) and `62/62` EN/RU `llms.txt`/`.md` artifacts under both `base=/` and `base=/ai-research` with `playground:i18n:check` passing.
+
+### Phase 13C — Final Pre-Squash Audit & Pre-Public Release Gate (`P13.31`–`P13.32`)
+
+- [ ] **`P13.31`** `[AUDIT]` **End-to-End Red-Team Peer Review, Final Pre-Squash Phase `0–13` Telemetry Freeze (`phase13_pre_squash_final`), Full Revalidation & Clean-Room Reproducibility Audit**
+  - **Depends On**: `P12.33`, `P13.15`, `P13.16`, `P13.30`
+  - **Target Files**: All `data/`, `content/`, `packages/`, `apps/playground/`
+  - **Objective & Gate**: Execute final pre-squash telemetry freeze (`bun run extract:methodology --write --freeze phase13_pre_squash_final`) refreshing all **7 Lens 15 Research Operations Telemetry pillars** (`apps/playground/DESIGN_SYSTEM.md` §6.3) along with `bun run analyze:methodology`, Lens 15 (EN & RU), Paper XIII (EN & RU), and `/llms.txt` + `/llms-full.txt` + `/ru/llms.txt` + `/ru/llms-full.txt` bundles before history squash; verify zero PII/local paths/secrets/emails across `data/methodology/` and all static `.md`/`llms.txt` exports; confirm a fresh clean-room clone passes `bun run ci`, `bun run playground:ci`, and `bun run playground:pages` reproducing all `15` lenses (EN/RU), `13` web papers (EN/RU), Executive Guide (EN/RU), and all 7 Lens 15 pillars strictly from sanitized canonical tables without `.cache/`, local brain logs, or pre-squash git commits; verify copyright/metadata-only/anti-contamination/Goldwater-Rule/anti-pop-neuroscience/anti-survivorship compliance with `0` violations and confirm all `ATTRIBUTION.md` entries.
+
+- [ ] **`P13.32`** `[RELEASE]` **Pre-Public Release Gate: History Squash, Private → Public Flip, Static Deploy & Zenodo `v1.0.0` DOI**
+  - **Depends On**: `P13.31`
   - **Target Files**: Git repository & release tag `v1.0.0`
   - **Objective & Gate**: Squash private development history into a single clean release commit, scan full tree for zero secrets or raw third-party blobs, switch `nikdelvin/ai-research` from `PRIVATE` to `PUBLIC`, deploy static observatory (Cloudflare Pages / GitHub Pages), and mint persistent Zenodo `v1.0.0` DOI.

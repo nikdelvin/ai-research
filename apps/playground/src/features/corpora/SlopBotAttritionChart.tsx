@@ -36,7 +36,7 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
           animationDuration: 260,
           legend: { top: 2, right: 10 },
           tooltip: { trigger: 'axis' },
-          grid: { left: 48, right: 20, top: 40, bottom: 32 },
+          grid: { left: 48, right: 20, top: 56, bottom: 32 },
           xAxis: { type: 'category', data: data.botImperva.map((r) => r[0]) },
           yAxis: {
             type: 'value',
@@ -72,7 +72,7 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
         animationDuration: 260,
         legend: { top: 2, right: 10 },
         tooltip: { trigger: 'axis' },
-        grid: { left: 48, right: 20, top: 40, bottom: 32 },
+        grid: { left: 48, right: 20, top: 56, bottom: 32 },
         xAxis: { type: 'category', data: data.botCfMonthly.map((r) => r[0]) },
         yAxis: {
           type: 'value',
@@ -133,7 +133,7 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
           animationDuration: 260,
           legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
           tooltip: { trigger: 'axis' },
-          grid: { left: 48, right: 20, top: 44, bottom: 32 },
+          grid: { left: 48, right: 20, top: 56, bottom: 32 },
           xAxis: { type: 'category', data: years },
           yAxis: {
             type: 'value',
@@ -210,7 +210,7 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
         animationDuration: 260,
         legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
         tooltip: { trigger: 'axis' },
-        grid: { left: 52, right: 20, top: 44, bottom: 32 },
+        grid: { left: 52, right: 20, top: 56, bottom: 38 },
         xAxis: {
           type: 'category',
           name: 'Gen t',
@@ -274,7 +274,7 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
       animationDuration: 260,
       legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
       tooltip: { trigger: 'axis' },
-      grid: { left: 48, right: 20, top: 44, bottom: 36 },
+      grid: { left: 48, right: 20, top: 56, bottom: 36 },
       xAxis: {
         type: 'category',
         data: data.commonCrawl.map((r) => r[1].slice(0, 7)),
@@ -299,7 +299,15 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
             silent: true,
             symbol: 'none',
             lineStyle: { color: '#fb7185', type: 'dashed', width: 1 },
-            label: { formatter: 'Clean-Room Cut (2022-11)', color: '#fb7185', fontSize: 9, position: 'insideEndTop' },
+            label: {
+              formatter: 'Clean-Room Cut (2022-11)',
+              color: '#fb7185',
+              fontSize: 9,
+              position: 'insideStartBottom',
+              backgroundColor: 'rgba(10,10,10,0.9)',
+              padding: [2, 5],
+              borderRadius: 0
+            },
             data: [{ xAxis: '2022-11' }]
           }
         },
@@ -396,8 +404,8 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="join">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70" aria-label="Slop and bot view">
           {(
             [
               ['cc', 'CC (131)'],
@@ -409,7 +417,9 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
             <button
               key={key}
               type="button"
-              className={`join-item btn btn-xs font-mono-tabular ${slopView === key ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
+              role="tab"
+              aria-selected={slopView === key}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${slopView === key ? 'tab-active text-primary' : ''}`}
               onClick={() => {
                 setSlopView(key)
                 writeUrlParam('slopView', key, 'cc')
@@ -420,42 +430,30 @@ export const SlopBotAttritionChart = ({ data }: SlopBotAttritionChartProps) => {
           ))}
         </div>
 
-        {slopView === 'bots' && (
-          <div className="join">
-            <button
-              type="button"
-              className={`join-item btn btn-xs font-mono-tabular ${botCadence === 'cf_monthly' ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-              onClick={() => setBotCadence('cf_monthly')}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {slopView === 'bots' && (
+            <select
+              aria-label="Bot telemetry cadence"
+              value={botCadence}
+              onChange={(e) => setBotCadence(e.target.value as 'cf_monthly' | 'imperva_annual')}
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
             >
-              CF Monthly
-            </button>
-            <button
-              type="button"
-              className={`join-item btn btn-xs font-mono-tabular ${botCadence === 'imperva_annual' ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-              onClick={() => setBotCadence('imperva_annual')}
+              <option value="cf_monthly">CF Monthly</option>
+              <option value="imperva_annual">Imperva Annual</option>
+            </select>
+          )}
+          {slopView === 'qa' && (
+            <select
+              aria-label="Q&A collapse cadence"
+              value={qaCadence}
+              onChange={(e) => setQaCadence(e.target.value as 'monthly' | 'annual')}
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
             >
-              Imperva Annual
-            </button>
-          </div>
-        )}
-        {slopView === 'qa' && (
-          <div className="join">
-            <button
-              type="button"
-              className={`join-item btn btn-xs font-mono-tabular ${qaCadence === 'monthly' ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-              onClick={() => setQaCadence('monthly')}
-            >
-              SO Monthly (143)
-            </button>
-            <button
-              type="button"
-              className={`join-item btn btn-xs font-mono-tabular ${qaCadence === 'annual' ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-              onClick={() => setQaCadence('annual')}
-            >
-              5-Site Annual
-            </button>
-          </div>
-        )}
+              <option value="monthly">SO Monthly (143)</option>
+              <option value="annual">5-Site Annual</option>
+            </select>
+          )}
+        </div>
       </div>
 
       <HudChart

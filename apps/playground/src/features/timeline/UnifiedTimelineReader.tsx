@@ -783,7 +783,7 @@ export const UnifiedTimelineReader = ({ data }: UnifiedTimelineReaderProps) => {
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-2 rounded-box border border-base-content/10 bg-base-100/70 p-3 text-[11px]">
+                    <div className="mt-2 border border-base-content/10 bg-base-100/70 p-3 text-[11px]">
                       <div className="font-mono-tabular grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                         <div>
                           <span className="text-base-content/50">License: </span>

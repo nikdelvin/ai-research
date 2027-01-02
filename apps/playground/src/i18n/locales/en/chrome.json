@@ -1,0 +1,32 @@
+{
+  "topbar": {
+    "openNavAria": "Open lens navigation",
+    "toggleRailAria": "Toggle sidebar navigation rail",
+    "drawerToggleAria": "Toggle navigation drawer",
+    "primaryNavAria": "Primary observatory sections",
+    "navOverview": "Overview",
+    "navGuide": "Guide",
+    "navLenses": "Lenses",
+    "navPapers": "Papers",
+    "railLensesTab": "Lenses",
+    "railPapersTab": "Papers",
+    "railPapersHint": "Web monographs — unpublished papers open their live lens.",
+    "railExportsLabel": "AI Exports",
+    "statsSummary": "{{totalRows}} rows · 13 Papers · 15 Lenses",
+    "languageSwitcherAria": "Language switcher",
+    "switchTo": "Switch to {{nativeName}}",
+    "fallbackTooltip": "{{englishName}} version opens {{fallbackHref}}",
+    "jumpLabel": "Jump",
+    "jumpAria": "Open quick-jump palette"
+  },
+  "guide": {
+    "chapterLabel": "Chapter",
+    "flagshipBadge": "Flagship Deep-Dive",
+    "kpiHeading": "What the Data Actually Shows",
+    "commonMyth": "Common Myth",
+    "empiricalReality": "Empirical Reality",
+    "steelmanBadge": "Steelman",
+    "counterEvidenceTitle": "What Could Prove Us Wrong? (Counter-Evidence & Limits)",
+    "exploreRawData": "Explore the Raw Data"
+  }
+}

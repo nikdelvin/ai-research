@@ -195,56 +195,46 @@ export const BioBaselineChart = ({ data }: BioBaselineChartProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/75 px-3 py-1.5">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Biological baseline mode">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={bioMode === 'pretrain'}
-              className={`tab font-mono-tabular ${bioMode === 'pretrain' ? 'tab-active text-primary' : ''}`}
-              onClick={() => updateBioMode('pretrain')}
-            >
-              Pre-Training
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={bioMode === 'inference'}
-              className={`tab font-mono-tabular ${bioMode === 'inference' ? 'tab-active text-primary' : ''}`}
-              onClick={() => updateBioMode('inference')}
-            >
-              Inference (n={inferenceEnergyProxy.nRuns})
-            </button>
-          </div>
-
-          {bioMode === 'inference' && (
-            <fieldset className="flex items-center gap-1 border-0 p-0" aria-label="Energy per token assumption">
-              {J_PER_TOK_MODES.map((j) => (
-                <button
-                  key={j}
-                  type="button"
-                  aria-pressed={jPerTok === j}
-                  onClick={() => updateJPerTok(j)}
-                  className={`btn btn-xs font-mono-tabular ${jPerTok === j ? 'btn-outline border-warning/60 text-warning' : 'btn-ghost border border-base-content/15 text-base-content/65'}`}
-                >
-                  {j} J/t
-                </button>
-              ))}
-            </fieldset>
-          )}
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Biological baseline mode"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={bioMode === 'pretrain'}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${bioMode === 'pretrain' ? 'tab-active text-primary' : ''}`}
+            onClick={() => updateBioMode('pretrain')}
+          >
+            Pre-Training
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={bioMode === 'inference'}
+            className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${bioMode === 'inference' ? 'tab-active text-primary' : ''}`}
+            onClick={() => updateBioMode('inference')}
+          >
+            Inference (n={inferenceEnergyProxy.nRuns})
+          </button>
         </div>
 
-        <div className="font-mono-tabular text-[10px]">
-          {bioMode === 'pretrain' ? (
-            <span className="badge badge-outline badge-xs border-accent/40 text-accent">
-              {lastTok?.maxTokensT.toFixed(0) ?? '—'}T tok · {lastMw?.maxPowerMw.toFixed(2) ?? '—'} MW vs{' '}
-              {humanRef.brainPowerWatts}W
-            </span>
-          ) : (
-            <span className="badge badge-outline badge-xs border-warning/40 text-warning">
-              {jPerTok} J/t → med {activeMedX ?? '—'}× · max {activeMaxX ?? '—'}×
-            </span>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {bioMode === 'inference' && (
+            <select
+              aria-label="Energy per token assumption"
+              value={jPerTok}
+              onChange={(e) => updateJPerTok(e.target.value as (typeof J_PER_TOK_MODES)[number])}
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+            >
+              {J_PER_TOK_MODES.map((j) => (
+                <option key={j} value={j}>
+                  {j} J/tok
+                </option>
+              ))}
+            </select>
           )}
         </div>
       </div>
@@ -263,6 +253,19 @@ export const BioBaselineChart = ({ data }: BioBaselineChartProps) => {
         ariaLabel={`Log-scale biological efficiency comparison chart in ${bioMode} mode`}
         sourceBadge={bioMode === 'pretrain' ? 'compute' : 'terminal-bench'}
       />
+
+      <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 px-1 text-[10px]">
+        {bioMode === 'pretrain' ? (
+          <span className="badge badge-outline badge-xs border-accent/40 text-accent">
+            {lastTok?.maxTokensT.toFixed(0) ?? '—'}T tok · {lastMw?.maxPowerMw.toFixed(2) ?? '—'} MW vs{' '}
+            {humanRef.brainPowerWatts}W
+          </span>
+        ) : (
+          <span className="badge badge-outline badge-xs border-warning/40 text-warning">
+            {jPerTok} J/t → med {activeMedX ?? '—'}× · max {activeMaxX ?? '—'}×
+          </span>
+        )}
+      </div>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { TrajectoriesPayload } from '@data/builders/trajectories'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -145,8 +146,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           option: {
             animationDuration: 240,
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, right: 12 },
-            grid: { left: 48, right: 20, top: 44, bottom: 38 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 48, right: 20, top: 54, bottom: 38 },
             xAxis: { type: 'category', data: regimeIds.map((id) => REGIME_LABELS[id] ?? id) },
             yAxis: { type: 'value', name: 'Prob (%)', max: 40 },
             series: [
@@ -173,8 +174,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           option: {
             animationDuration: 240,
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, right: 12 },
-            grid: { left: 48, right: 20, top: 44, bottom: 42 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 48, right: 20, top: 54, bottom: 42 },
             xAxis: { type: 'category', data: buckets.map((b) => humanizeToken(b.bucket)) },
             yAxis: { type: 'value', name: 'Forecasts' },
             series: [
@@ -217,8 +218,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
             trigger: 'axis',
             axisPointer: { type: 'shadow' }
           },
-          grid: { left: 195, right: 32, top: 18, bottom: 28 },
-          xAxis: { type: 'value', min: 0, max: 5, interval: 1, name: 'Sev 1–5' },
+          grid: { left: 195, right: 92, top: 24, bottom: 42 },
+          xAxis: { type: 'value', min: 0, max: 5, interval: 1, name: 'Sev 1–5', nameLocation: 'middle', nameGap: 26 },
           yAxis: {
             type: 'category',
             inverse: true,
@@ -243,7 +244,7 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
                 },
                 color: '#a1a1aa',
                 fontSize: 9,
-                fontFamily: 'JetBrains Mono'
+                fontFamily: HUD_FONT_FAMILY
               }
             }
           ]
@@ -269,8 +270,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           option: {
             animationDuration: 240,
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, right: 12 },
-            grid: { left: 48, right: 20, top: 44, bottom: 48 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 48, right: 20, top: 54, bottom: 48 },
             xAxis: {
               type: 'category',
               data: pillars.map((p) => p.label.replace(/^P\d\s/, `P${p.pillarId[1]} `)),
@@ -358,9 +359,9 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
         option: {
           animationDuration: 240,
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, right: 12 },
-          grid: { left: 175, right: 24, top: 40, bottom: 28 },
-          xAxis: { type: 'value', name: 'Audits' },
+          legend: { top: 2, type: 'scroll' },
+          grid: { left: 175, right: 28, top: 54, bottom: 44 },
+          xAxis: { type: 'value', name: 'Audits', nameLocation: 'middle', nameGap: 26, axisLabel: { show: true } },
           yAxis: {
             type: 'category',
             inverse: true,
@@ -420,8 +421,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           option: {
             animationDuration: 240,
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, right: 12 },
-            grid: { left: 48, right: 20, top: 44, bottom: 34 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 48, right: 20, top: 54, bottom: 34 },
             xAxis: { type: 'category', data: labs.map((l) => l.orgId) },
             yAxis: { type: 'value', name: 'pp / %' },
             series: [
@@ -465,8 +466,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           option: {
             animationDuration: 240,
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, right: 12 },
-            grid: { left: 52, right: 20, top: 44, bottom: 48 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 52, right: 20, top: 54, bottom: 48 },
             xAxis: {
               type: 'category',
               data: holdout.map((h) => `${h.label} (n=${h.matchedModelCount})`),
@@ -508,8 +509,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           option: {
             animationDuration: 240,
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, right: 12 },
-            grid: { left: 48, right: 20, top: 44, bottom: 48 },
+            legend: { top: 2, type: 'scroll' },
+            grid: { left: 48, right: 20, top: 54, bottom: 48 },
             xAxis: {
               type: 'category',
               data: rctChasm.map((c) => c.benchmarkName),
@@ -564,9 +565,9 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
               return `${d[2]}<br/>${d[3]}<br/>Ind: ${d[0]}% · SR: ${d[1]}% · Δ: ${d[4] > 0 ? '+' : ''}${d[4]}pp`
             }
           },
-          legend: { top: 4, right: 12 },
-          grid: { left: 52, right: 24, top: 44, bottom: 40 },
-          xAxis: { type: 'value', name: 'Independent Avg (%)', min: 0, max: 100 },
+          legend: { top: 2, type: 'scroll' },
+          grid: { left: 56, right: 28, top: 56, bottom: 48 },
+          xAxis: { type: 'value', name: 'Independent Avg (%)', nameLocation: 'middle', nameGap: 28, min: 0, max: 100 },
           yAxis: { type: 'value', name: 'Self-Reported Max (%)', min: 0, max: 100 },
           series: [
             {
@@ -614,9 +615,9 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
         option: {
           animationDuration: 240,
           tooltip: { trigger: 'item' },
-          legend: { top: 4, right: 12 },
-          grid: { left: 52, right: 24, top: 44, bottom: 40 },
-          xAxis: { type: 'value', name: 'Mean Forecast p', min: 0, max: 1 },
+          legend: { top: 2, type: 'scroll' },
+          grid: { left: 52, right: 24, top: 54, bottom: 48 },
+          xAxis: { type: 'value', name: 'Mean Forecast p', nameLocation: 'middle', nameGap: 26, min: 0, max: 1 },
           yAxis: { type: 'value', name: 'Observed Rate', min: 0, max: 1 },
           series: [
             {
@@ -695,9 +696,9 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
         option: {
           animationDuration: 240,
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, right: 12 },
-          grid: { left: 200, right: 24, top: 40, bottom: 28 },
-          xAxis: { type: 'value', name: 'Forecasts' },
+          legend: { top: 2, type: 'scroll' },
+          grid: { left: 200, right: 24, top: 54, bottom: 44 },
+          xAxis: { type: 'value', name: 'Forecasts', nameLocation: 'middle', nameGap: 26 },
           yAxis: {
             type: 'category',
             inverse: true,
@@ -741,8 +742,8 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
       option: {
         animationDuration: 240,
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-        legend: { top: 4, right: 12 },
-        grid: { left: 52, right: 52, top: 44, bottom: 38 },
+        legend: { top: 2, type: 'scroll' },
+        grid: { left: 52, right: 52, top: 54, bottom: 38 },
         xAxis: {
           type: 'category',
           data: resolvedTypes.map((t) => `${humanizeToken(t.forecasterType)} (n=${t.resolvedCount})`)
@@ -785,14 +786,14 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
 
   return (
     <section className="flex flex-col gap-3" aria-label="Ring 4 trajectories hero controls and chart">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-2">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70">
           {(
             [
               ['blockers', 'Blockers & Regimes'],
-              ['security', 'AI Security Matrix'],
+              ['security', 'AI Security'],
               ['audits', 'Claims & RCTs'],
-              ['forecasts', 'Forecasts & Brier']
+              ['forecasts', 'Forecasts']
             ] as const
           ).map(([key, label]) => (
             <button
@@ -800,7 +801,7 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
               type="button"
               role="tab"
               aria-selected={section === key}
-              className={`tab font-mono-tabular text-[11px] ${section === key ? 'tab-active text-primary' : 'text-base-content/65'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap text-[11px] ${section === key ? 'tab-active text-primary' : 'text-base-content/65'}`}
               onClick={() => handleSectionSelect(key)}
             >
               {label}
@@ -808,103 +809,75 @@ export const TrajectoriesHeroDeck = ({ data }: TrajectoriesHeroDeckProps) => {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           {section === 'blockers' && (
-            <div className="join">
-              {(
-                [
-                  ['severity', '13 Blockers'],
-                  ['regimes', '2030/40 Simplex'],
-                  ['horizons', '5 Horizons']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`join-item btn btn-xs font-mono-tabular ${blkHero === key ? 'btn-error' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setBlkHero(key)
-                    writeUrlParam('blkHero', key, 'severity')
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="Select blockers chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={blkHero}
+              onChange={(e) => {
+                const next = e.target.value as BlkHeroMode
+                setBlkHero(next)
+                writeUrlParam('blkHero', next, 'severity')
+              }}
+            >
+              <option value="severity">13 Blockers</option>
+              <option value="regimes">2030/40 Simplex</option>
+              <option value="horizons">5 Horizons</option>
+            </select>
           )}
 
           {section === 'security' && (
-            <div className="join">
-              {(
-                [
-                  ['matrix', '8×4 Matrix'],
-                  ['incidents', '19 Incidents'],
-                  ['models', 'HB & Control']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`join-item btn btn-xs font-mono-tabular ${secHero === key ? 'btn-warning' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setSecHero(key)
-                    writeUrlParam('secHero', key, 'matrix')
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="Select security chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={secHero}
+              onChange={(e) => {
+                const next = e.target.value as SecHeroMode
+                setSecHero(next)
+                writeUrlParam('secHero', next, 'matrix')
+              }}
+            >
+              <option value="matrix">8×4 Matrix</option>
+              <option value="incidents">19 Incidents</option>
+              <option value="models">HB & Control</option>
+            </select>
           )}
 
           {section === 'audits' && (
-            <div className="join">
-              {(
-                [
-                  ['deltahype', 'Δ_hype (144)'],
-                  ['filedrawer', 'File-Drawer'],
-                  ['holdout', 'Holdouts (5)'],
-                  ['chasm', 'Chasm (8)']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`join-item btn btn-xs font-mono-tabular ${audHero === key ? 'btn-info' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setAudHero(key)
-                    writeUrlParam('audHero', key, 'deltahype')
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="Select audits chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={audHero}
+              onChange={(e) => {
+                const next = e.target.value as AudHeroMode
+                setAudHero(next)
+                writeUrlParam('audHero', next, 'deltahype')
+              }}
+            >
+              <option value="deltahype">Δ_hype (144)</option>
+              <option value="filedrawer">File-Drawer</option>
+              <option value="holdout">Holdouts (5)</option>
+              <option value="chasm">Chasm (8)</option>
+            </select>
           )}
 
           {section === 'forecasts' && (
-            <div className="join">
-              {(
-                [
-                  ['brier', 'Brier (n=26)'],
-                  ['murphy', 'Murphy Exact'],
-                  ['divergence', '37 Spreads'],
-                  ['domains', '12 Domains']
-                ] as const
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`join-item btn btn-xs font-mono-tabular ${fcHero === key ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setFcHero(key)
-                    writeUrlParam('fcHero', key, 'brier')
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <select
+              aria-label="Select forecasts chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={fcHero}
+              onChange={(e) => {
+                const next = e.target.value as FcHeroMode
+                setFcHero(next)
+                writeUrlParam('fcHero', next, 'brier')
+              }}
+            >
+              <option value="brier">Brier (n=26)</option>
+              <option value="murphy">Murphy Exact</option>
+              <option value="divergence">37 Spreads</option>
+              <option value="domains">12 Domains</option>
+            </select>
           )}
         </div>
       </div>

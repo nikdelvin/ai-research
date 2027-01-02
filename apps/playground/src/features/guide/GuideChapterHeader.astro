@@ -6,21 +6,21 @@ interface Props {
   kicker: string
   isFlagship?: boolean
   lenses: readonly string[]
+  chapterLabel: string
+  flagshipBadge: string
 }
 
-const { id, num, title, kicker, isFlagship = false, lenses } = Astro.props
+const { id, num, title, kicker, isFlagship = false, lenses, chapterLabel, flagshipBadge } = Astro.props
 ---
 
 <header id={id} class="scroll-mt-20 border-t border-base-content/15 pt-10">
   <div class="mb-2.5 flex flex-wrap items-center gap-2">
-    <span class="badge badge-outline badge-primary badge-sm font-mono-tabular uppercase">
-      Chapter {num}
+    <span class="badge badge-outline badge-sm font-mono-tabular border-base-content/45 text-base-content uppercase">
+      {chapterLabel} {num}
     </span>
     {
       isFlagship && (
-        <span class="badge badge-soft badge-warning badge-sm font-mono-tabular uppercase">
-          Flagship Deep-Dive
-        </span>
+        <span class="badge badge-soft badge-warning badge-sm font-mono-tabular uppercase">{flagshipBadge}</span>
       )
     }
     <div class="flex flex-wrap items-center gap-1">

@@ -153,7 +153,7 @@ Usage:
   bun run inventory:phase10 [--json] [--write] [--html <path>]  Generate 7-domain Phase 10 epistemic coverage inventory & HTML explorer
   bun run inventory:phase11 [--json] [--write] [--html <path>]  Generate 8-domain Phase 11 epistemic coverage inventory & HTML explorer
   bun run runner:status [--json]                                Show Autonomous Phase Runner (Phases 4-13) state & remaining steps
-  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P13.29)
+  bun run runner:next [--json]                                  Compute exact next autonomous work unit (hard-blocks P13.32)
   bun run runner:lock [--owner <id>] [--ttl-minutes 90] [--json] Acquire atomic overlap lock (exits 2 if another tick is active)
   bun run runner:unlock [--lock-id <id>] [--force] [--json]     Release active overlap lock cleanly
   bun run runner:preflight [--branch <name>] [--no-create] [--recover-dirty] [--max-units-per-5h N]

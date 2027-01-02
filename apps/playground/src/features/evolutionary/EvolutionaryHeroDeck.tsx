@@ -211,8 +211,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
           csvFilename: 'evolutionary-phase-trajectory.csv',
           option: {
             tooltip: { trigger: 'item' },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 56, right: 24, top: 42, bottom: 48 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 72, right: 24, top: 56, bottom: 48 },
             xAxis: {
               type: 'value',
               min: 0,
@@ -227,7 +227,7 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
               max: 1,
               name: 'Institutional niche E',
               nameLocation: 'middle',
-              nameGap: 36
+              nameGap: 48
             },
             series: [
               {
@@ -272,7 +272,7 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
                 name: 'Start (x0, E0)',
                 type: 'scatter',
                 symbolSize: 10,
-                itemStyle: { color: '#f4f4f5', borderColor: '#09090b', borderWidth: 1.5 },
+                itemStyle: { color: '#f4f4f5', borderColor: '#0a0a0a', borderWidth: 1.5 },
                 z: 5,
                 data: [[simState.x0, simState.e0]]
               },
@@ -299,8 +299,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
           csvFilename: 'evolutionary-time-series.csv',
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 54, right: 24, top: 42, bottom: 48 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 56, right: 24, top: 54, bottom: 48 },
             xAxis: { type: 'value', name: 'Time t', nameLocation: 'middle', nameGap: 28 },
             yAxis: { type: 'value', min: 0, max: 1, name: 'State [0, 1]' },
             series: [
@@ -335,8 +335,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
           csvFilename: 'evolutionary-sanction-sweep.csv',
           option: {
             tooltip: { trigger: 'axis' },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 58, right: 24, top: 42, bottom: 48 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 60, right: 24, top: 54, bottom: 48 },
             xAxis: { type: 'value', min: 0, max: 8, name: 'Statutory fine F', nameLocation: 'middle', nameGap: 28 },
             yAxis: { type: 'value', name: 'Effective s_net(F)' },
             series: [
@@ -398,8 +398,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
         csvFilename: 'evolutionary-perdomo-wedges.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-          grid: { left: 56, right: 24, top: 42, bottom: 44 },
+          legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+          grid: { left: 56, right: 24, top: 54, bottom: 44 },
           xAxis: {
             type: 'category',
             data: perdomo.map((p) => `rho=${p.rhoRrm.toFixed(2)} ${p.rrmContracts ? '(contr.)' : '(div.)'}`)
@@ -525,8 +525,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
         csvFilename: 'evolutionary-circuit-sources.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 190, right: 24, top: 24, bottom: 40 },
-          xAxis: { type: 'value', name: 'Sources', minInterval: 1 },
+          grid: { left: 190, right: 24, top: 24, bottom: 44 },
+          xAxis: { type: 'value', name: 'Sources', nameLocation: 'middle', nameGap: 24, minInterval: 1 },
           yAxis: {
             type: 'category',
             data: sortedLoops.map((l) => (l.systemName.length > 26 ? `${l.systemName.slice(0, 24)}…` : l.systemName))
@@ -599,8 +599,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
           csvFilename: 'evolutionary-lockin-polarity.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 52, right: 24, top: 42, bottom: 44 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 52, right: 24, top: 54, bottom: 44 },
             xAxis: { type: 'category', data: [...LM_ORDER] },
             yAxis: { type: 'value', name: 'Cases', minInterval: 1 },
             series: POLARITY_ORDER.map((pol) => ({
@@ -629,8 +629,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
           csvFilename: 'evolutionary-gamma-polarity.csv',
           option: {
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 4, textStyle: { color: '#a1a1aa' } },
-            grid: { left: 52, right: 24, top: 42, bottom: 44 },
+            legend: { top: 2, type: 'scroll', textStyle: { color: '#a1a1aa' } },
+            grid: { left: 52, right: 24, top: 54, bottom: 44 },
             xAxis: { type: 'category', data: [...GAMMA_ORDER] },
             yAxis: { type: 'value', name: 'Cases', minInterval: 1 },
             series: POLARITY_ORDER.map((pol) => ({
@@ -728,8 +728,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
         csvFilename: 'evolutionary-ring3b-reversals.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 170, right: 32, top: 28, bottom: 40 },
-          xAxis: { type: 'value', max: 60, name: 'Reversal %' },
+          grid: { left: 170, right: 32, top: 28, bottom: 44 },
+          xAxis: { type: 'value', max: 60, name: 'Reversal %', nameLocation: 'middle', nameGap: 24 },
           yAxis: { type: 'category', data: rows.map((r) => r.label) },
           series: [
             {
@@ -760,8 +760,8 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
         csvFilename: 'evolutionary-ring2-capital.csv',
         option: {
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 175, right: 36, top: 28, bottom: 40 },
-          xAxis: { type: 'value', name: 'USD Billions' },
+          grid: { left: 175, right: 36, top: 28, bottom: 44 },
+          xAxis: { type: 'value', name: 'USD Billions', nameLocation: 'middle', nameGap: 24 },
           yAxis: { type: 'category', data: bars.map((b) => b.label) },
           series: [
             {
@@ -878,15 +878,15 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/75 px-3 py-2">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-100/60">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70">
           {SECTION_TABS.map((t) => (
             <button
               key={t.id}
               type="button"
               role="tab"
               aria-selected={section === t.id}
-              className={`tab font-mono-tabular ${section === t.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap ${section === t.id ? 'tab-active text-primary' : 'text-base-content/65'}`}
               onClick={() => handleSectionSelect(t.id)}
             >
               {t.label}
@@ -894,63 +894,79 @@ export const EvolutionaryHeroDeck = ({ data }: EvolutionaryHeroDeckProps) => {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1">
-          {section === 'simulator' &&
-            SIM_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${simHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setSimHero(m)
-                  writeUrlParam('simHero', m, 'phase')
-                }}
-              >
-                {SIM_LABELS[m]}
-              </button>
-            ))}
-          {section === 'circuits' &&
-            CIRC_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${circHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setCircHero(m)
-                  writeUrlParam('circHero', m, 'matrix')
-                }}
-              >
-                {CIRC_LABELS[m]}
-              </button>
-            ))}
-          {section === 'equilibria' &&
-            EQ_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${eqHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setEqHero(m)
-                  writeUrlParam('eqHero', m, 'factorial')
-                }}
-              >
-                {EQ_LABELS[m]}
-              </button>
-            ))}
-          {section === 'accountability' &&
-            ACC_HERO_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`btn btn-xs font-mono-tabular ${accHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                onClick={() => {
-                  setAccHero(m)
-                  writeUrlParam('accHero', m, 'reversals')
-                }}
-              >
-                {ACC_LABELS[m]}
-              </button>
-            ))}
+        <div className="flex shrink-0 items-center gap-1.5">
+          {section === 'simulator' && (
+            <select
+              aria-label="Select simulator chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={simHero}
+              onChange={(e) => {
+                const next = e.target.value as SimHeroMode
+                setSimHero(next)
+                writeUrlParam('simHero', next, 'phase')
+              }}
+            >
+              {SIM_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {SIM_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'circuits' && (
+            <select
+              aria-label="Select circuits chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={circHero}
+              onChange={(e) => {
+                const next = e.target.value as CircHeroMode
+                setCircHero(next)
+                writeUrlParam('circHero', next, 'matrix')
+              }}
+            >
+              {CIRC_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {CIRC_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'equilibria' && (
+            <select
+              aria-label="Select equilibria chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={eqHero}
+              onChange={(e) => {
+                const next = e.target.value as EqHeroMode
+                setEqHero(next)
+                writeUrlParam('eqHero', next, 'factorial')
+              }}
+            >
+              {EQ_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {EQ_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
+          {section === 'accountability' && (
+            <select
+              aria-label="Select accountability chart view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={accHero}
+              onChange={(e) => {
+                const next = e.target.value as AccHeroMode
+                setAccHero(next)
+                writeUrlParam('accHero', next, 'reversals')
+              }}
+            >
+              {ACC_HERO_MODES.map((m) => (
+                <option key={m} value={m}>
+                  {ACC_LABELS[m]}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
 

@@ -191,9 +191,9 @@ export const CapitalCreditForensicsCharts = ({ data }: CapitalCreditForensicsCha
         })),
         option: {
           animationDuration: 240,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 52, right: 24, top: 44, bottom: 42 },
+          grid: { left: 52, right: 24, top: 54, bottom: 42 },
           xAxis: {
             type: 'category',
             data: cohorts.map((c) => `${c.label} (n=${c.count})`),
@@ -277,9 +277,9 @@ export const CapitalCreditForensicsCharts = ({ data }: CapitalCreditForensicsCha
         })),
         option: {
           animationDuration: 240,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: 56, right: 24, top: 44, bottom: 36 },
+          grid: { left: 56, right: 24, top: 54, bottom: 36 },
           xAxis: {
             type: 'category',
             data: rows.map((r) => `${r.org} (${r.fiscalPeriod})`),
@@ -316,10 +316,9 @@ export const CapitalCreditForensicsCharts = ({ data }: CapitalCreditForensicsCha
         })),
         option: {
           animationDuration: 240,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis' },
-          dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18, bottom: 4 }],
-          grid: { left: 52, right: 52, top: 40, bottom: 52 },
+          grid: { left: 52, right: 52, top: 54, bottom: 28 },
           xAxis: { type: 'category', data: macroSeries.map((m) => m.period), axisLabel: { fontSize: 10 } },
           yAxis: [
             {
@@ -379,9 +378,9 @@ export const CapitalCreditForensicsCharts = ({ data }: CapitalCreditForensicsCha
       })),
       option: {
         animationDuration: 240,
-        legend: { top: 4, right: 12 },
+        legend: { top: 2, type: 'scroll' },
         tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-        grid: { left: 52, right: 52, top: 44, bottom: 36 },
+        grid: { left: 52, right: 52, top: 54, bottom: 36 },
         xAxis: { type: 'category', data: cw.map((c) => c.gpuGeneration), axisLabel: { fontSize: 10 } },
         yAxis: [
           { type: 'value', name: '$/GPU-hr', axisLabel: { formatter: (v: number) => `$${v}` } },

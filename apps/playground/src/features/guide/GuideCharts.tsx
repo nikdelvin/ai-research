@@ -1,9 +1,24 @@
 import { HudChart } from '@components/HudChart'
 import type { GuidePayload } from '@data/builders/guide'
+import type {
+  ArchetypesChartMessages,
+  BubbleChartMessages,
+  MoravecChartMessages,
+  ProgressChartMessages,
+  RegimesChartMessages
+} from '@i18n/types'
 import type { EChartsOption, SeriesOption } from 'echarts'
 import { useMemo, useState } from 'react'
 
-export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['progressChart'] }) => {
+interface ChartProps<TData, TMessages> {
+  readonly data: TData
+  readonly messages: TMessages
+}
+
+export const ProgressDeflationChart = ({
+  data,
+  messages
+}: ChartProps<GuidePayload['progressChart'], ProgressChartMessages>) => {
   const option: EChartsOption = useMemo(() => {
     const eciSeries = data.eciFrontier.map((pt) => [pt.date, pt.value, pt.name])
     const allHostSeries = data.quarterlyPrices
@@ -14,8 +29,8 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
       .map((q) => [q.date, q.majorCloudUsdM])
 
     return {
-      grid: { left: 52, right: 56, top: 44, bottom: 38 },
-      legend: { top: 4, textStyle: { fontSize: 11 } },
+      grid: { left: 54, right: 60, top: 58, bottom: 38 },
+      legend: { top: 2, type: 'scroll', textStyle: { fontSize: 11 } },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'cross' },
@@ -26,13 +41,15 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
           const lines = [`<strong>${header}</strong>`]
           for (const item of list as readonly { seriesName?: string; value?: unknown; marker?: string }[]) {
             const v = Array.isArray(item.value) ? item.value[1] : item.value
-            if (item.seriesName === 'Frontier ECI Score') {
+            if (item.seriesName === messages.frontierName) {
               const name = Array.isArray(item.value) ? String(item.value[2] ?? '') : ''
               lines.push(
                 `${item.marker ?? ''}${item.seriesName}: <b>${Number(v).toFixed(1)}</b> ${name ? `(${name})` : ''}`
               )
             } else {
-              lines.push(`${item.marker ?? ''}${item.seriesName}: <b>$${Number(v).toFixed(3)}</b> / 1M tokens`)
+              lines.push(
+                `${item.marker ?? ''}${item.seriesName}: <b>$${Number(v).toFixed(3)}</b> / ${messages.tokenUnit}`
+              )
             }
           }
           return lines.join('<br/>')
@@ -42,14 +59,16 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
       yAxis: [
         {
           type: 'value',
-          name: 'ECI Score',
+          name: messages.eciAxisName,
+          nameGap: 14,
           min: 115,
           max: 185,
           splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)' } }
         },
         {
           type: 'log',
-          name: '$/1M tokens',
+          name: messages.priceAxisName,
+          nameGap: 14,
           min: 0.02,
           max: 50,
           splitLine: { show: false },
@@ -58,7 +77,7 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
       ],
       series: [
         {
-          name: 'Frontier ECI Score',
+          name: messages.frontierName,
           type: 'line',
           yAxisIndex: 0,
           smooth: true,
@@ -68,7 +87,7 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
           data: eciSeries
         },
         {
-          name: 'All-Host Price (ECI ≥ 120)',
+          name: messages.allHostName,
           type: 'line',
           yAxisIndex: 1,
           smooth: false,
@@ -78,7 +97,7 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
           data: allHostSeries
         },
         {
-          name: 'Major-Cloud Price (ECI ≥ 120)',
+          name: messages.majorName,
           type: 'line',
           yAxisIndex: 1,
           smooth: false,
@@ -89,7 +108,7 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
         }
       ]
     }
-  }, [data])
+  }, [data, messages])
 
   const csvRows = useMemo(
     () =>
@@ -104,48 +123,54 @@ export const ProgressDeflationChart = ({ data }: { readonly data: GuidePayload['
 
   return (
     <HudChart
-      title="Smarter Models, Collapsing Cost (2023–2026)"
-      subtitle={`Frontier ECI ${data.eciStart.toFixed(1)} → ${data.eciLatest.toFixed(1)} vs. ${data.dropFactorAllHostX}× price drop ($${data.firstUsdM.toFixed(2)} → $${data.latestAllHostUsdM.toFixed(4)}/1M tokens, log scale)`}
+      title={messages.title}
+      subtitle={messages.subtitle}
       option={option}
       heightPx={370}
       csvRows={csvRows}
       csvFilename="guide-progress-vs-price-deflation.csv"
-      ariaLabel="Dual-axis chart showing frontier AI capability rising on Epoch Capabilities Index while constant-quality API prices fall 866x on a log scale"
-      sourceBadge="Lenses 01 & 03"
+      ariaLabel={messages.ariaLabel}
+      sourceBadge={messages.sourceBadge}
     />
   )
 }
 
-export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['bubbleForensics'] }) => {
+export const BubbleCliometricsChart = ({
+  data,
+  messages
+}: ChartProps<GuidePayload['bubbleForensics'], BubbleChartMessages>) => {
   const [view, setView] = useState<'cliometrics' | 'hyperscalers'>('cliometrics')
 
   const cliometricsOption: EChartsOption = useMemo(() => {
     const historical = data.cycles.filter((c) => !c.isOngoing)
     const ongoing = data.cycles.filter((c) => c.isOngoing)
+    const labelOf = (id: string, fallback: string) => messages.cycles[id] ?? fallback
+
     return {
-      grid: { left: 56, right: 24, top: 44, bottom: 48 },
-      legend: { top: 4, data: ['Past Infrastructure Cycles', 'GenAI Buildout (Ongoing)'] },
+      grid: { left: 58, right: 28, top: 54, bottom: 48 },
+      legend: { top: 2, type: 'scroll', data: [messages.pastCyclesLegend, messages.ongoingLegend] },
       tooltip: {
         trigger: 'item',
         formatter: (params: unknown) => {
           const p = params as { data?: { cycle?: GuidePayload['bubbleForensics']['cycles'][number] } }
           const c = p.data?.cycle
           if (!c) return ''
-          const dd = c.equityDrawdownPct !== null ? `−${c.equityDrawdownPct}%` : 'TBD (ongoing)'
-          const cape = c.peakShillerCape !== null ? c.peakShillerCape.toFixed(2) : 'n/a'
-          const lag = c.productivityLagYears !== null ? `${c.productivityLagYears} yrs` : 'Unresolved'
+          const dd = c.equityDrawdownPct !== null ? `−${c.equityDrawdownPct}%` : messages.tbdOngoing
+          const cape = c.peakShillerCape !== null ? c.peakShillerCape.toFixed(2) : messages.notAvailable
+          const lag =
+            c.productivityLagYears !== null ? `${c.productivityLagYears} ${messages.yearsUnit}` : messages.unresolved
           return [
-            `<strong>${c.shortName}</strong>`,
-            `Asset useful life: <b>${c.assetUsefulLifeYears} yrs</b>`,
-            `Peak CapEx: <b>${c.capexPctGdpMid.toFixed(2)}% of GDP</b>`,
-            `Sector equity drawdown: <b>${dd}</b>`,
-            `Peak Shiller CAPE: ${cape} · Macro lag: ${lag}`
+            `<strong>${labelOf(c.id, c.shortName)}</strong>`,
+            `${messages.tooltipUsefulLife}: <b>${c.assetUsefulLifeYears} ${messages.yearsUnit}</b>`,
+            `${messages.tooltipPeakCapex}: <b>${c.capexPctGdpMid.toFixed(2)}% ${messages.gdpUnit}</b>`,
+            `${messages.tooltipDrawdown}: <b>${dd}</b>`,
+            `${messages.tooltipCape}: ${cape} · ${messages.tooltipMacroLag}: ${lag}`
           ].join('<br/>')
         }
       },
       xAxis: {
         type: 'value',
-        name: 'Asset Useful Life (years)',
+        name: messages.xAxisUsefulLife,
         nameLocation: 'middle',
         nameGap: 28,
         min: 0,
@@ -153,33 +178,46 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
       },
       yAxis: {
         type: 'value',
-        name: 'CapEx % of GDP',
+        name: messages.yAxisCapexGdp,
         min: 0,
         max: 5.8,
         axisLabel: { formatter: '{value}%' }
       },
       series: [
         {
-          name: 'Past Infrastructure Cycles',
+          name: messages.pastCyclesLegend,
           type: 'scatter',
+          symbol: 'rect',
           symbolSize: (val: number[]) => Math.max(18, Math.sqrt(val[2] ?? 40) * 3.8),
           itemStyle: { color: '#94a3b8', opacity: 0.8, borderColor: '#f4f4f5', borderWidth: 1 },
+          labelLayout: { hideOverlap: true },
           label: {
             show: true,
             position: 'top',
             fontSize: 10,
-            color: '#a1a1aa',
+            color: '#e4e4e7',
             formatter: (p: unknown) => (p as { data?: { name?: string } }).data?.name ?? ''
           },
-          data: historical.map((c) => ({
-            name: c.shortName,
-            value: [c.assetUsefulLifeYears, c.capexPctGdpMid, c.equityDrawdownPct ?? 50],
-            cycle: c
-          }))
+          data: historical.map((c, idx) => {
+            const labelPos: Record<string, 'top' | 'bottom' | 'left' | 'right'> = {
+              'radio-rca-1920s': 'top',
+              'genomics-biotech-2000': 'right',
+              'dotcom-telecom-1995': 'top',
+              'cleantech-solar-2008': 'right',
+              'av-hype-2015': 'bottom'
+            }
+            return {
+              name: labelOf(c.id, c.shortName),
+              value: [c.assetUsefulLifeYears, c.capexPctGdpMid, c.equityDrawdownPct ?? 50],
+              label: { position: labelPos[c.id] ?? (idx % 2 === 0 ? 'top' : 'bottom') },
+              cycle: c
+            }
+          })
         },
         {
-          name: 'GenAI Buildout (Ongoing)',
+          name: messages.ongoingLegend,
           type: 'scatter',
+          symbol: 'diamond',
           symbolSize: 34,
           itemStyle: { color: '#fb7185', opacity: 0.92, borderColor: '#fff1f2', borderWidth: 2 },
           label: {
@@ -188,32 +226,20 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
             fontSize: 11,
             fontWeight: 'bold',
             color: '#fb7185',
-            formatter: 'GenAI (4.5 yr life · 2.19% GDP)'
+            formatter: messages.ongoingLabel
           },
           data: ongoing.map((c) => ({
-            name: c.shortName,
+            name: labelOf(c.id, c.shortName),
             value: [c.assetUsefulLifeYears, c.capexPctGdpMid, 80],
             cycle: c
           }))
         }
       ]
     }
-  }, [data.cycles])
+  }, [data.cycles, messages])
 
   const hyperscalersOption: EChartsOption = useMemo(() => {
     const h = data.hyperscalers
-    const categories = [
-      'Operating Cash',
-      'TTM CapEx',
-      'Q-Ann CapEx',
-      'TTM FCF',
-      'SBC-Adj FCF',
-      'Q-Ann FCF',
-      'Tier 1 Debt',
-      'Tier 2 On-BS',
-      'Tier 3 Leases',
-      'Tier 4 Nominal'
-    ]
     const values = [
       h.ttmOcfUsdB,
       h.ttmCapexUsdB,
@@ -239,7 +265,7 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
       '#fb7185'
     ]
     return {
-      grid: { left: 60, right: 20, top: 28, bottom: 64 },
+      grid: { left: 60, right: 20, top: 38, bottom: 72 },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -251,15 +277,19 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
           return `<strong>${item.name ?? ''}</strong><br/>${sign}$${Math.abs(v).toFixed(1)}B USD`
         }
       },
-      xAxis: { type: 'category', data: categories, axisLabel: { rotate: 28, fontSize: 10 } },
+      xAxis: {
+        type: 'category',
+        data: [...messages.hyperscalerCategories],
+        axisLabel: { interval: 0, rotate: 28, fontSize: 9.5 }
+      },
       yAxis: {
         type: 'value',
-        name: '$B USD',
+        name: messages.yAxisBillions,
         axisLabel: { formatter: (val: number) => `$${val}B` }
       },
       series: [
         {
-          name: 'USD Billions',
+          name: messages.usdBillionsSeries,
           type: 'bar',
           barWidth: '58%',
           data: values.map((v, i) => ({
@@ -269,8 +299,8 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
           label: {
             show: true,
             position: 'top',
-            fontSize: 9,
-            color: '#a1a1aa',
+            fontSize: 9.5,
+            color: '#e4e4e7',
             formatter: (p: unknown) => {
               const v = Number((p as { value?: number }).value ?? 0)
               return v < 0 ? `-$${Math.abs(v).toFixed(0)}B` : `$${v.toFixed(0)}B`
@@ -279,7 +309,7 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
         }
       ]
     }
-  }, [data.hyperscalers])
+  }, [data.hyperscalers, messages])
 
   const csvRows = useMemo(() => {
     if (view === 'cliometrics') {
@@ -310,18 +340,18 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-tabular text-[11px] text-base-content/55">
-          Switch view to inspect history vs. today&apos;s cash-flow &amp; debt stack:
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 lg:flex-nowrap">
+        <span className="font-mono-tabular min-w-0 truncate text-[11px] text-base-content/55">
+          {messages.switchHint}
         </span>
-        <div className="join">
+        <div className="join shrink-0">
           <button
             type="button"
             onClick={() => setView('cliometrics')}
             aria-pressed={view === 'cliometrics'}
             className={`btn btn-xs join-item font-mono-tabular ${view === 'cliometrics' ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/70'}`}
           >
-            1840–2026 Bubbles
+            {messages.cliometricsTab}
           </button>
           <button
             type="button"
@@ -329,55 +359,64 @@ export const BubbleCliometricsChart = ({ data }: { readonly data: GuidePayload['
             aria-pressed={view === 'hyperscalers'}
             className={`btn btn-xs join-item font-mono-tabular ${view === 'hyperscalers' ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/70'}`}
           >
-            5-Hyperscaler Stack
+            {messages.hyperscalersTab}
           </button>
         </div>
       </div>
 
       <HudChart
-        title={
-          view === 'cliometrics'
-            ? 'Historical Tech Bubbles: CapEx Size vs. Asset Lifespan (8 Cycles)'
-            : 'Big-5 Hyperscalers: Cash Flow, CapEx & 4-Tier Leverage Ladder ($B)'
-        }
-        subtitle={
-          view === 'cliometrics'
-            ? 'Railways lasted 50 years, fiber lasted 25 — AI GPUs depreciate in ~4.5 years (bubble size = historical drawdown %)'
-            : `TTM Revenue $${data.hyperscalers.ttmRevenueUsdB.toFixed(0)}B · TTM CapEx/D&A ${data.hyperscalers.ttmCapexToDa}× · NVDA backstops +$${data.hyperscalers.nvdaBackstopsUsdB.toFixed(0)}B separate`
-        }
+        title={view === 'cliometrics' ? messages.cliometricsTitle : messages.hyperscalersTitle}
+        subtitle={view === 'cliometrics' ? messages.cliometricsSubtitle : messages.hyperscalersSubtitle}
         option={view === 'cliometrics' ? cliometricsOption : hyperscalersOption}
         heightPx={390}
         csvRows={csvRows}
         csvFilename={view === 'cliometrics' ? 'guide-bubble-cliometrics.csv' : 'guide-hyperscaler-cash-leverage.csv'}
-        ariaLabel={
-          view === 'cliometrics'
-            ? 'Scatter chart comparing 8 historical infrastructure buildout bubbles by asset useful life and CapEx as a percentage of GDP'
-            : 'Bar chart showing the 5 hyperscalers operating cash flow, capital expenditure, free cash flow, and 4-tier debt and lease ladder in billions'
-        }
-        sourceBadge="Lens 06 · Capital"
+        ariaLabel={view === 'cliometrics' ? messages.cliometricsAria : messages.hyperscalersAria}
+        sourceBadge={messages.sourceBadge}
       />
     </div>
   )
 }
 
-export const InverseMoravecChart = ({ data }: { readonly data: GuidePayload['brainsRobotics'] }) => {
+export const InverseMoravecChart = ({
+  data,
+  messages
+}: ChartProps<GuidePayload['brainsRobotics'], MoravecChartMessages>) => {
   const option: EChartsOption = useMemo(() => {
     const physical = data.subsystems.filter((s) => s.isPhysical)
     const symbolic = data.subsystems.filter((s) => !s.isPhysical)
     const formatY = (val: number) => {
-      if (val >= 0.5) return 'Human\ndominant'
-      if (val <= -0.5) return 'AI\ndominant'
-      return 'Mixed'
+      if (val >= 0.5) return messages.yHumanDominant
+      if (val <= -0.5) return messages.yAiDominant
+      return messages.yMixed
     }
     const formatYears = (yrs: number) => {
-      if (yrs >= 1_000_000) return `${Math.round(yrs / 1_000_000)}M yrs`
-      if (yrs >= 1_000) return `${Math.round(yrs / 1_000)}k yrs`
-      return `${yrs} yrs`
+      if (yrs >= 1_000_000) return `${Math.round(yrs / 1_000_000)}${messages.millionYearsSuffix}`
+      if (yrs >= 1_000) return `${Math.round(yrs / 1_000)}${messages.thousandYearsSuffix}`
+      return `${yrs} ${messages.yearsUnit}`
+    }
+    const labelOf = (id: string, fallback: string) => messages.subsystems[id] ?? fallback
+
+    const moravecLabelLayout: Readonly<
+      Record<string, { readonly dy: number; readonly pos: 'top' | 'bottom' | 'left' | 'right' }>
+    > = {
+      'sub-chemosensory-olfaction-gustation': { dy: 0.34, pos: 'top' },
+      'sub-vestibular-balance-gyroscope': { dy: 0.0, pos: 'right' },
+      'sub-affective-threat-salience': { dy: -0.34, pos: 'bottom' },
+      'sub-hippocampal-spatial-map': { dy: 0.08, pos: 'left' },
+      'sub-somatosensory-proprioception-hand': { dy: -0.26, pos: 'left' },
+      'sub-auditory-spatial-acoustic': { dy: -0.1, pos: 'right' },
+      'sub-vision-ventral-object-face': { dy: 0.14, pos: 'left' },
+      'sub-vision-dorsal-intuitive-physics': { dy: 0.34, pos: 'left' },
+      'sub-spoken-language-perisylvian': { dy: 0.05, pos: 'top' },
+      'sub-inner-speech-articulatory-loop': { dy: 0.18, pos: 'top' },
+      'sub-written-text-vwfa-reading': { dy: 0.14, pos: 'right' },
+      'sub-symbolic-formal-math-reasoning': { dy: -0.24, pos: 'right' }
     }
 
     return {
-      grid: { left: 78, right: 24, top: 44, bottom: 48 },
-      legend: { top: 4, data: ['Physical / Embodied Circuits (6)', 'Symbolic / Perceptual Circuits (6)'] },
+      grid: { left: 96, right: 28, top: 56, bottom: 48 },
+      legend: { top: 2, type: 'scroll', data: [messages.physicalLegend, messages.symbolicLegend] },
       tooltip: {
         trigger: 'item',
         formatter: (params: unknown) => {
@@ -386,82 +425,94 @@ export const InverseMoravecChart = ({ data }: { readonly data: GuidePayload['bra
           if (!s) return ''
           const parity =
             s.polarity === 'human_dominant'
-              ? 'Human dominant'
+              ? messages.statusHuman
               : s.polarity === 'silicon_dominant'
-                ? 'AI / silicon dominant'
-                : 'Mixed / transitional'
+                ? messages.statusAi
+                : messages.statusMixed
           const ratioLine =
-            s.maxRatio !== null ? `<br/>Max throughput ratio: <b>${s.maxRatio.toLocaleString('en-US')}×</b>` : ''
-          return `<strong>${s.name}</strong><br/>Evolutionary age: <b>${formatYears(s.onsetMidYears)}</b><br/>Status: <b>${parity}</b>${ratioLine}`
+            s.maxRatio !== null ? `<br/>${messages.tooltipRatio}: <b>${s.maxRatio.toLocaleString('en-US')}×</b>` : ''
+          return `<strong>${labelOf(s.id, s.shortName)}</strong><br/>${messages.tooltipAge}: <b>${formatYears(s.onsetMidYears)}</b><br/>${messages.tooltipStatus}: <b>${parity}</b>${ratioLine}`
         }
       },
       xAxis: {
         type: 'value',
-        name: 'Evolutionary Age (log₁₀ years ago)',
+        name: messages.xAxisAge,
         nameLocation: 'middle',
         nameGap: 28,
-        min: 3.3,
-        max: 9.1,
+        min: 3.1,
+        max: 9.8,
         axisLabel: {
           formatter: (val: number) => {
-            if (val === 4) return '10k yr'
-            if (val === 5) return '100k yr'
-            if (val === 6) return '1M yr'
-            if (val === 7) return '10M yr'
-            if (val === 8) return '100M yr'
-            if (val === 9) return '1B yr'
+            if (val === 4) return messages.axisTick10k
+            if (val === 5) return messages.axisTick100k
+            if (val === 6) return messages.axisTick1m
+            if (val === 7) return messages.axisTick10m
+            if (val === 8) return messages.axisTick100m
+            if (val === 9) return messages.axisTick1b
             return ''
           }
         }
       },
       yAxis: {
         type: 'value',
-        min: -1.45,
-        max: 1.45,
+        min: -1.65,
+        max: 1.68,
         interval: 1,
         axisLabel: { formatter: formatY, fontSize: 10 }
       },
       series: [
         {
-          name: 'Physical / Embodied Circuits (6)',
+          name: messages.physicalLegend,
           type: 'scatter',
-          symbolSize: 16,
+          symbolSize: 14,
           itemStyle: { color: '#34d399', borderColor: '#ecfdf5', borderWidth: 1 },
           label: {
             show: true,
             position: 'top',
             fontSize: 9.5,
-            color: '#a1a1aa',
+            color: '#e4e4e7',
+            backgroundColor: 'rgba(10,10,10,0.82)',
+            padding: [1, 3],
             formatter: (p: unknown) => (p as { data?: { name?: string } }).data?.name ?? ''
           },
-          data: physical.map((s, idx) => ({
-            name: s.shortName,
-            value: [s.log10Onset, s.polarityScore + (idx % 2 === 0 ? 0.14 : -0.14)],
-            sub: s
-          }))
+          data: physical.map((s) => {
+            const cfg = moravecLabelLayout[s.id] ?? { dy: 0, pos: 'top' as const }
+            return {
+              name: labelOf(s.id, s.shortName),
+              value: [s.log10Onset, s.polarityScore + cfg.dy],
+              label: { position: cfg.pos },
+              sub: s
+            }
+          })
         },
         {
-          name: 'Symbolic / Perceptual Circuits (6)',
+          name: messages.symbolicLegend,
           type: 'scatter',
           symbol: 'diamond',
-          symbolSize: 16,
+          symbolSize: 14,
           itemStyle: { color: '#22d3ee', borderColor: '#ecfeff', borderWidth: 1 },
           label: {
             show: true,
             position: 'bottom',
             fontSize: 9.5,
-            color: '#a1a1aa',
+            color: '#e4e4e7',
+            backgroundColor: 'rgba(10,10,10,0.82)',
+            padding: [1, 3],
             formatter: (p: unknown) => (p as { data?: { name?: string } }).data?.name ?? ''
           },
-          data: symbolic.map((s, idx) => ({
-            name: s.shortName,
-            value: [s.log10Onset, s.polarityScore + (idx % 2 === 0 ? 0.12 : -0.12)],
-            sub: s
-          }))
+          data: symbolic.map((s) => {
+            const cfg = moravecLabelLayout[s.id] ?? { dy: 0, pos: 'bottom' as const }
+            return {
+              name: labelOf(s.id, s.shortName),
+              value: [s.log10Onset, s.polarityScore + cfg.dy],
+              label: { position: cfg.pos },
+              sub: s
+            }
+          })
         }
       ]
     }
-  }, [data.subsystems])
+  }, [data.subsystems, messages])
 
   const csvRows = useMemo(
     () =>
@@ -478,28 +529,24 @@ export const InverseMoravecChart = ({ data }: { readonly data: GuidePayload['bra
 
   return (
     <HudChart
-      title="Inverse-Moravec Law: Why Old Brain Skills Resist AI (12 Subsystems)"
-      subtitle={`5.02 orders of magnitude (5k → 520M yrs) · Spearman ρ = +${data.spearmanRho.toFixed(3)} · p = ${data.oneSidedP} · 2-factor R² = ${data.twoFactorR2.toFixed(3)}`}
+      title={messages.title}
+      subtitle={messages.subtitle}
       option={option}
       heightPx={370}
       csvRows={csvRows}
       csvFilename="guide-inverse-moravec-subsystems.csv"
-      ariaLabel="Scatter chart plotting evolutionary age of 12 human brain subsystems against whether humans or AI currently dominate"
-      sourceBadge="Lens 10 · Cognition"
+      ariaLabel={messages.ariaLabel}
+      sourceBadge={messages.sourceBadge}
     />
   )
 }
 
-export const RegimeSimplexChart = ({ data }: { readonly data: GuidePayload['bottlenecksFutures'] }) => {
+export const RegimeSimplexChart = ({
+  data,
+  messages
+}: ChartProps<GuidePayload['bottlenecksFutures'], RegimesChartMessages>) => {
   const option: EChartsOption = useMemo(() => {
-    const labels: Readonly<Record<string, string>> = {
-      A: 'A · Fast Takeoff',
-      B: 'B · Jagged Tool AI',
-      C: 'C · Multi-Wave',
-      D: 'D · Physical Limits',
-      E: 'E · Bubble Reset'
-    }
-    const categories = data.regimes2030.map((p) => labels[p.code] ?? `Regime ${p.code}`)
+    const categories = data.regimes2030.map((p) => messages.regimeLabels[p.code] ?? `Regime ${p.code}`)
     const d30 = data.regimes2030.map((p) => Number((p.probability * 100).toFixed(1)))
     const d40 = data.regimes2040.map((p) => Number((p.probability * 100).toFixed(1)))
 
@@ -543,8 +590,8 @@ export const RegimeSimplexChart = ({ data }: { readonly data: GuidePayload['bott
     })
 
     return {
-      grid: { left: 46, right: 16, top: 40, bottom: 38 },
-      legend: { top: 2, data: ['By 2030', 'By 2040'] },
+      grid: { left: 48, right: 18, top: 50, bottom: 40 },
+      legend: { top: 2, type: 'scroll', data: [messages.legend2030, messages.legend2040] },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -555,17 +602,17 @@ export const RegimeSimplexChart = ({ data }: { readonly data: GuidePayload['bott
           const r40 = data.regimes2040[idx]
           if (!r30 || !r40) return ''
           return [
-            `<strong>Regime ${r30.code} · ${r30.name}</strong>`,
-            `2030 odds: <b>${(r30.probability * 100).toFixed(0)}%</b> [${(r30.low * 100).toFixed(0)}–${(r30.high * 100).toFixed(0)}%]`,
-            `2040 odds: <b>${(r40.probability * 100).toFixed(0)}%</b> [${(r40.low * 100).toFixed(0)}–${(r40.high * 100).toFixed(0)}%]`
+            `<strong>${messages.regimeLabels[r30.code] ?? `Regime ${r30.code}`}</strong>`,
+            `${messages.tooltip2030}: <b>${(r30.probability * 100).toFixed(0)}%</b> [${(r30.low * 100).toFixed(0)}–${(r30.high * 100).toFixed(0)}%]`,
+            `${messages.tooltip2040}: <b>${(r40.probability * 100).toFixed(0)}%</b> [${(r40.low * 100).toFixed(0)}–${(r40.high * 100).toFixed(0)}%]`
           ].join('<br/>')
         }
       },
-      xAxis: { type: 'category', data: categories, axisLabel: { fontSize: 10.5 } },
+      xAxis: { type: 'category', data: categories, axisLabel: { interval: 0, fontSize: 10 } },
       yAxis: { type: 'value', max: 48, axisLabel: { formatter: '{value}%' } },
       series: [
         {
-          name: 'By 2030',
+          name: messages.legend2030,
           type: 'bar',
           barWidth: '30%',
           barGap: '14%',
@@ -573,17 +620,17 @@ export const RegimeSimplexChart = ({ data }: { readonly data: GuidePayload['bott
           data: d30
         },
         {
-          name: 'By 2040',
+          name: messages.legend2040,
           type: 'bar',
           barWidth: '30%',
           itemStyle: { color: '#a78bfa', opacity: 0.88 },
           data: d40
         },
-        makeWhisker('2030 band', -0.17, data.regimes2030, '#e4e4e7'),
-        makeWhisker('2040 band', 0.17, data.regimes2040, '#f4f4f5')
+        makeWhisker(messages.whisker2030, -0.17, data.regimes2030, '#e4e4e7'),
+        makeWhisker(messages.whisker2040, 0.17, data.regimes2040, '#f4f4f5')
       ]
     }
-  }, [data.regimes2030, data.regimes2040])
+  }, [data.regimes2030, data.regimes2040, messages])
 
   const csvRows = useMemo(
     () =>
@@ -605,28 +652,45 @@ export const RegimeSimplexChart = ({ data }: { readonly data: GuidePayload['bott
 
   return (
     <HudChart
-      title="Five Competing AI Futures — Preregistered Odds (2030 vs. 2040)"
-      subtitle="Mutually exclusive probabilities sum to 100% · whiskers show uncertainty bands · future Brier-scored priors (E5)"
+      title={messages.title}
+      subtitle={messages.subtitle}
       option={option}
       heightPx={350}
       csvRows={csvRows}
       csvFilename="guide-regime-probabilities-2030-2040.csv"
-      ariaLabel="Grouped bar chart comparing 2030 and 2040 probabilities for five competing AI future regimes A through E"
-      sourceBadge="Lenses 07 & 14"
+      ariaLabel={messages.ariaLabel}
+      sourceBadge={messages.sourceBadge}
     />
   )
 }
 
-export const ArchetypeScorecardChart = ({ data }: { readonly data: GuidePayload['playbook'] }) => {
+export const ArchetypeScorecardChart = ({
+  data,
+  messages
+}: ChartProps<GuidePayload['playbook'], ArchetypesChartMessages>) => {
   const [view, setView] = useState<'tradeoff' | 'pillars'>('tradeoff')
 
   const tradeoffOption: EChartsOption = useMemo(() => {
     const resilient = data.archetypes.filter((a) => !a.isNegativeControl)
     const control = data.archetypes.filter((a) => a.isNegativeControl)
+    const labelOf = (id: string, fallback: string) => messages.archetypes[id] ?? fallback
+
+    const archLabelLayout: Readonly<
+      Record<string, { readonly dx: number; readonly dy: number; readonly pos: 'top' | 'bottom' | 'left' | 'right' }>
+    > = {
+      'arch-embedded-transaction-rail': { dx: -0.16, dy: 0.12, pos: 'top' },
+      'arch-proprietary-data-system-of-record': { dx: 0.08, dy: -0.18, pos: 'bottom' },
+      'arch-physical-hardware-coupled': { dx: -0.08, dy: 0.16, pos: 'top' },
+      'arch-regulated-liability-verification': { dx: 0.18, dy: -0.16, pos: 'right' },
+      'arch-human-trust-curated-network': { dx: 0, dy: 0, pos: 'bottom' },
+      'arch-outcome-priced-vertical-agent': { dx: 0, dy: 0, pos: 'bottom' },
+      'arch-open-core-protocol-runtime': { dx: 0, dy: 0, pos: 'left' },
+      'arch-local-first-sovereign-owned': { dx: 0, dy: 0, pos: 'left' }
+    }
 
     return {
-      grid: { left: 56, right: 28, top: 44, bottom: 48 },
-      legend: { top: 4, data: ['Viable Archetypes (8)', 'Negative Control (Trap)'] },
+      grid: { left: 58, right: 32, top: 60, bottom: 48 },
+      legend: { top: 2, type: 'scroll', data: [messages.viableLegend, messages.controlLegend] },
       tooltip: {
         trigger: 'item',
         formatter: (params: unknown) => {
@@ -634,54 +698,56 @@ export const ArchetypeScorecardChart = ({ data }: { readonly data: GuidePayload[
           const a = p.data?.arch
           if (!a) return ''
           return [
-            `<strong>${a.name}</strong>`,
-            `Non-Code Moat: <b>${a.nonCodeMoat}/5</b> · Ownership Resilience: <b>${a.ownershipResilience}/5</b>`,
-            `Code Insulation: <b>${a.codeInsulation}/5</b> · Distribution/CAC: <b>${a.distributionCacDefensibility}/5</b>`,
-            `Peak horizon: <b>${a.targetHorizonWindow}</b> · Analogs surviving: ${a.activeAnalogs}/${a.totalAnalogs}`
+            `<strong>${labelOf(a.id, a.shortName)}</strong>`,
+            `${messages.tooltipNonCodeMoat}: <b>${a.nonCodeMoat}/5</b> · ${messages.tooltipOwnership}: <b>${a.ownershipResilience}/5</b>`,
+            `${messages.tooltipCodeInsulation}: <b>${a.codeInsulation}/5</b> · ${messages.tooltipDistribution}: <b>${a.distributionCacDefensibility}/5</b>`,
+            `${messages.tooltipHorizon}: <b>${a.targetHorizonWindow}</b> · ${messages.tooltipAnalogs}: ${a.activeAnalogs}/${a.totalAnalogs}`
           ].join('<br/>')
         }
       },
       xAxis: {
         type: 'value',
-        name: 'User Ownership Sovereignty (1–5)',
+        name: messages.xAxisOwnership,
         nameLocation: 'middle',
         nameGap: 28,
-        min: 0.5,
-        max: 5.5,
+        min: 0.4,
+        max: 5.65,
         interval: 1
       },
       yAxis: {
         type: 'value',
-        name: 'Non-Code Moat (1–5)',
+        name: messages.yAxisMoat,
         min: 0.5,
-        max: 5.5,
+        max: 5.7,
         interval: 1
       },
       series: [
         {
-          name: 'Viable Archetypes (8)',
+          name: messages.viableLegend,
           type: 'scatter',
           symbolSize: (val: number[]) => 16 + (val[2] ?? 3) * 4,
           itemStyle: { color: '#34d399', opacity: 0.88, borderColor: '#ecfdf5', borderWidth: 1.5 },
           label: {
             show: true,
             position: 'top',
-            fontSize: 10,
+            fontSize: 9.5,
             color: '#e4e4e7',
+            backgroundColor: 'rgba(10,10,10,0.82)',
+            padding: [1, 3],
             formatter: (p: unknown) => (p as { data?: { name?: string } }).data?.name ?? ''
           },
-          data: resilient.map((a, idx) => ({
-            name: a.shortName,
-            value: [
-              a.ownershipResilience + (idx % 2 === 0 ? -0.1 : 0.1),
-              a.nonCodeMoat + (idx % 3 === 0 ? -0.1 : idx % 3 === 1 ? 0.1 : 0),
-              a.distributionCacDefensibility
-            ],
-            arch: a
-          }))
+          data: resilient.map((a) => {
+            const cfg = archLabelLayout[a.id] ?? { dx: 0, dy: 0, pos: 'top' as const }
+            return {
+              name: labelOf(a.id, a.shortName),
+              value: [a.ownershipResilience + cfg.dx, a.nonCodeMoat + cfg.dy, a.distributionCacDefensibility],
+              label: { position: cfg.pos },
+              arch: a
+            }
+          })
         },
         {
-          name: 'Negative Control (Trap)',
+          name: messages.controlLegend,
           type: 'scatter',
           symbol: 'rect',
           symbolSize: 22,
@@ -692,54 +758,59 @@ export const ArchetypeScorecardChart = ({ data }: { readonly data: GuidePayload[
             fontSize: 10,
             fontWeight: 'bold',
             color: '#fb7185',
-            formatter: 'Thin AI Wrapper [1,1,1,1]'
+            formatter: messages.controlPointLabel
           },
           data: control.map((a) => ({
-            name: a.shortName,
+            name: labelOf(a.id, a.shortName),
             value: [a.ownershipResilience, a.nonCodeMoat, a.distributionCacDefensibility],
             arch: a
           }))
         }
       ]
     }
-  }, [data.archetypes])
+  }, [data.archetypes, messages])
 
   const pillarsOption: EChartsOption = useMemo(() => {
-    const names = data.archetypes.map((a) => a.shortName)
+    const names = data.archetypes.map((a) => messages.archetypes[a.id] ?? a.shortName)
     return {
-      grid: { left: 132, right: 20, top: 38, bottom: 26 },
-      legend: { top: 2, textStyle: { fontSize: 10.5 } },
+      grid: { left: 12, right: 20, top: 50, bottom: 26, containLabel: true },
+      legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10.5 } },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
       xAxis: { type: 'value', min: 0, max: 5, interval: 1 },
-      yAxis: { type: 'category', data: names, inverse: true, axisLabel: { fontSize: 10 } },
+      yAxis: {
+        type: 'category',
+        data: names,
+        inverse: true,
+        axisLabel: { fontSize: 10, width: 195, overflow: 'break' }
+      },
       series: [
         {
-          name: 'Code Insulation',
+          name: messages.seriesCodeInsulation,
           type: 'bar',
           itemStyle: { color: '#22d3ee' },
           data: data.archetypes.map((a) => a.codeInsulation)
         },
         {
-          name: 'Non-Code Moat',
+          name: messages.seriesNonCodeMoat,
           type: 'bar',
           itemStyle: { color: '#34d399' },
           data: data.archetypes.map((a) => a.nonCodeMoat)
         },
         {
-          name: 'Ownership Resilience',
+          name: messages.seriesOwnership,
           type: 'bar',
           itemStyle: { color: '#a78bfa' },
           data: data.archetypes.map((a) => a.ownershipResilience)
         },
         {
-          name: 'Distribution / CAC',
+          name: messages.seriesDistribution,
           type: 'bar',
           itemStyle: { color: '#fbbf24' },
           data: data.archetypes.map((a) => a.distributionCacDefensibility)
         }
       ]
     }
-  }, [data.archetypes])
+  }, [data.archetypes, messages])
 
   const csvRows = useMemo(
     () =>
@@ -758,18 +829,18 @@ export const ArchetypeScorecardChart = ({ data }: { readonly data: GuidePayload[
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-tabular text-[11px] text-base-content/55">
-          Zero single pooled score — every pillar stays separate (`pooledArchetypeScore: null`):
+      <div className="flex min-h-9 flex-wrap items-center justify-between gap-2 lg:flex-nowrap">
+        <span className="font-mono-tabular min-w-0 truncate text-[11px] text-base-content/55">
+          {messages.switchHint}
         </span>
-        <div className="join">
+        <div className="join shrink-0">
           <button
             type="button"
             onClick={() => setView('tradeoff')}
             aria-pressed={view === 'tradeoff'}
             className={`btn btn-xs join-item font-mono-tabular ${view === 'tradeoff' ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/70'}`}
           >
-            Moat vs. Ownership
+            {messages.tradeoffTab}
           </button>
           <button
             type="button"
@@ -777,32 +848,20 @@ export const ArchetypeScorecardChart = ({ data }: { readonly data: GuidePayload[
             aria-pressed={view === 'pillars'}
             className={`btn btn-xs join-item font-mono-tabular ${view === 'pillars' ? 'btn-primary' : 'btn-ghost border border-base-content/15 text-base-content/70'}`}
           >
-            4-Pillar Bars
+            {messages.pillarsTab}
           </button>
         </div>
       </div>
 
       <HudChart
-        title={
-          view === 'tradeoff'
-            ? '9 Post-AI Builder Archetypes: Moat Durability vs. User Ownership'
-            : '9 Post-AI Builder Archetypes: 4-Pillar Defensibility Profile (1–5)'
-        }
-        subtitle={
-          view === 'tradeoff'
-            ? `Bubble size = distribution/CAC defensibility · ${data.analogSurvivorCount}/${data.analogTotalCount} historical analogs survived · thin wrappers sit alone at [1,1,1,1]`
-            : 'No single archetype wins all 4 pillars — choose deliberately between rail/liability moats and user sovereignty'
-        }
+        title={view === 'tradeoff' ? messages.tradeoffTitle : messages.pillarsTitle}
+        subtitle={view === 'tradeoff' ? messages.tradeoffSubtitle : messages.pillarsSubtitle}
         option={view === 'tradeoff' ? tradeoffOption : pillarsOption}
-        heightPx={view === 'tradeoff' ? 390 : 440}
+        heightPx={420}
         csvRows={csvRows}
         csvFilename="guide-post-ai-archetypes.csv"
-        ariaLabel={
-          view === 'tradeoff'
-            ? 'Scatter chart plotting 9 post-AI software business archetypes by user ownership sovereignty and non-code moat durability'
-            : 'Horizontal grouped bar chart showing 4 separate 1-to-5 defensibility scores for all 9 post-AI software archetypes'
-        }
-        sourceBadge="Lens 13 · Archetypes"
+        ariaLabel={view === 'tradeoff' ? messages.tradeoffAria : messages.pillarsAria}
+        sourceBadge={messages.sourceBadge}
       />
     </div>
   )

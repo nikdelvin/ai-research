@@ -71,9 +71,9 @@ export const GeopoliticsLongDureeCharts = ({ data }: GeopoliticsLongDureeChartsP
         })),
         option: {
           animationDuration: 240,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis' },
-          grid: { left: 56, right: 24, top: 44, bottom: 32 },
+          grid: { left: 56, right: 24, top: 54, bottom: 32 },
           xAxis: { type: 'category', data: years, axisLabel: { fontSize: 10 } },
           yAxis: { type: 'value', name: 'USD ($B)', axisLabel: { formatter: (v: number) => `$${v}` } },
           series: focus.map((c, i) => ({
@@ -106,11 +106,11 @@ export const GeopoliticsLongDureeCharts = ({ data }: GeopoliticsLongDureeChartsP
         })),
         option: {
           animationDuration: 240,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis' },
           grid: [
-            { left: 52, right: '54%', top: 48, bottom: 38 },
-            { left: '54%', right: 24, top: 48, bottom: 38 }
+            { left: 52, right: '54%', top: 54, bottom: 42 },
+            { left: '54%', right: 24, top: 54, bottom: 42 }
           ],
           xAxis: [
             { type: 'category', gridIndex: 0, data: cp.map((c) => c.quarter), axisLabel: { fontSize: 9, rotate: 22 } },
@@ -162,9 +162,9 @@ export const GeopoliticsLongDureeCharts = ({ data }: GeopoliticsLongDureeChartsP
         })),
         option: {
           animationDuration: 240,
-          legend: { top: 4, right: 12 },
+          legend: { top: 2, type: 'scroll' },
           tooltip: { trigger: 'axis' },
-          grid: { left: 52, right: 52, top: 44, bottom: 32 },
+          grid: { left: 52, right: 52, top: 54, bottom: 32 },
           xAxis: { type: 'category', data: years, axisLabel: { fontSize: 10 } },
           yAxis: [
             { type: 'value', name: 'US BLS TFP (2017=100)', min: 85, max: 115 },
@@ -216,10 +216,9 @@ export const GeopoliticsLongDureeCharts = ({ data }: GeopoliticsLongDureeChartsP
       })),
       option: {
         animationDuration: 240,
-        legend: { top: 4, right: 12 },
+        legend: { top: 2, type: 'scroll' },
         tooltip: { trigger: 'axis' },
-        dataZoom: [{ type: 'inside' }, { type: 'slider', height: 18, bottom: 4 }],
-        grid: { left: 52, right: 24, top: 44, bottom: 52 },
+        grid: { left: 52, right: 24, top: 54, bottom: 28 },
         xAxis: { type: 'category', data: years, axisLabel: { fontSize: 10 } },
         yAxis: { type: 'value', name: '% GDP', axisLabel: { formatter: (v: number) => `${v}%` } },
         series: focus.map((c, i) => ({

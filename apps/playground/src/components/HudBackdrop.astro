@@ -3,12 +3,22 @@
 
 <div
   transition:persist="hud-backdrop"
-  class="hud-scan-grid pointer-events-none fixed inset-0 -z-10"
+  class="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a0a0a]"
   aria-hidden="true"
 >
   <div
     class="absolute inset-0"
-    style="background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(34, 211, 238, 0.06), transparent 65%), radial-gradient(circle at 85% 85%, rgba(167, 139, 250, 0.045), transparent 55%);"
+    style="background: radial-gradient(ellipse 90% 65% at 50% 0%, #151515 0%, #0a0a0a 72%);"
+  >
+  </div>
+  <div
+    class="lines-1 absolute inset-0 h-full w-full"
+    style="background: repeating-linear-gradient(45deg, transparent, transparent 10px, white 10px, white 11px);"
+  >
+  </div>
+  <div
+    class="lines-2 absolute inset-0 h-full w-full"
+    style="background: repeating-linear-gradient(315deg, transparent, transparent 10px, white 10px, white 11px);"
   >
   </div>
 </div>

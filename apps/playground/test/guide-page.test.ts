@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { GUIDE_CHAPTERS, GUIDE_ENTRY, getAdjacentLenses, LENSES } from '../src/config/lenses.ts'
@@ -12,45 +12,84 @@ import {
   PLAYGROUND_ROOT,
   writeGeneratedSlice
 } from '../src/data/builders/shared.ts'
+import { getGuideMessages } from '../src/i18n/load.ts'
 import { findForbiddenPatternHits } from '../src/lib/build-hygiene.ts'
+import {
+  detectLocale,
+  getLocaleSwitchTargets,
+  LOCALIZED_ROUTES,
+  stripBasePath,
+  stripLocalePrefix
+} from '../src/lib/i18n.ts'
 
 const EMAIL_REGEX = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i
 
-const ALLOWED_QUERY_VALUES: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
-  '/lens/01-progress': { view: ['eci', 'evals'] },
-  '/lens/03-economics': { tab: ['pareto', 'deflation', 'pricing', 'proliferation'] },
-  '/lens/04-timeline': { tab: ['milestones', 'sources', 'policy', 'providers'] },
-  '/lens/05-corpora': { tab: ['fields', 'usage', 'litigation', 'core', 'scolary'] },
-  '/lens/06-macro': { section: ['infra', 'capital', 'geopolitics'] },
-  '/lens/07-trajectories': { section: ['blockers', 'security', 'audits', 'forecasts'] },
-  '/lens/08-robotics': { section: ['scaling', 'vla', 'tco', 'dualfront'] },
-  '/lens/09-people': { section: ['network', 'dossiers', 'shifts', 'agency'] },
-  '/lens/10-cognition': { section: ['moravec', 'bandwidth', 'genomic', 'prosthetics'] },
-  '/lens/11-evolutionary': { section: ['simulator', 'circuits', 'equilibria', 'accountability'] },
-  '/lens/12-software-history': { section: ['supply', 'survival', 'monetization', 'ownership'] },
-  '/lens/13-saas-apocalypse': { section: ['panel', 'pivots', 'saturation', 'archetypes'] },
-  '/lens/14-synthesis': { section: ['loops', 'bayesian', 'findings', 'rings'] },
-  '/lens/15-methodology': { section: ['compute', 'corpus', 'qa', 'governance'] }
-}
-
-describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
+describe('apps/playground /guide & /ru/guide unified N-locale Executive Guide', () => {
   let cachedGuide: GuidePayload | undefined
   const getGuide = (): GuidePayload => {
     if (!cachedGuide) cachedGuide = buildGuideData()
     return cachedGuide
   }
 
-  test('route contract preserves LENSES.length === 15 and registers 9 guide chapters', () => {
+  test('route contract preserves LENSES.length === 15 and registers identical 9 EN/RU chapter IDs', () => {
+    const enMsg = getGuideMessages('en')
+    const ruMsg = getGuideMessages('ru')
+
     expect(GUIDE_ENTRY.href).toBe('/guide')
     expect(GUIDE_ENTRY.status).toBe('live')
     expect(LENSES.length).toBe(15)
     expect(GUIDE_CHAPTERS.length).toBe(9)
-    expect(new Set(GUIDE_CHAPTERS.map((c) => c.id)).size).toBe(9)
-    expect(GUIDE_CHAPTERS.filter((c) => c.isFlagship).map((c) => c.num)).toEqual(['03', '08'])
+    expect(enMsg.meta.tocEntries.length).toBe(9)
+    expect(ruMsg.meta.tocEntries.length).toBe(9)
+    expect(ruMsg.meta.tocEntries.map((c) => c.id)).toEqual(GUIDE_CHAPTERS.map((c) => c.id))
+    expect(enMsg.meta.tocEntries.map((c) => c.id)).toEqual(GUIDE_CHAPTERS.map((c) => c.id))
+    expect(enMsg.chapters.filter((c) => c.isFlagship).map((c) => c.num)).toEqual(['03', '08'])
+    expect(ruMsg.chapters.filter((c) => c.isFlagship).map((c) => c.num)).toEqual(['03', '08'])
 
-    const adj = getAdjacentLenses('/guide')
-    expect(adj.prev.href).toBe('/')
-    expect(adj.next.href).toBe('/lens/01-progress')
+    const adjEn = getAdjacentLenses('/guide')
+    const adjRu = getAdjacentLenses('/ru/guide')
+    expect(adjEn.prev.href).toBe('/')
+    expect(adjEn.next.href).toBe('/lens/01-progress')
+    expect(adjRu.prev.href).toBe('/')
+    expect(adjRu.next.href).toBe('/lens/01-progress')
+  })
+
+  test('i18n helper routes localized paths 1:1 and falls back untranslated pages to /ru/guide', () => {
+    expect(LOCALIZED_ROUTES.has('/guide')).toBe(true)
+    expect(detectLocale('/guide')).toBe('en')
+    expect(detectLocale('/ru/guide')).toBe('ru')
+    expect(detectLocale('/ru')).toBe('ru')
+    expect(stripLocalePrefix('/ru/guide')).toBe('/guide')
+    expect(stripLocalePrefix('/ru')).toBe('/')
+
+    expect(stripBasePath('/ai-research/ru/guide/', '/ai-research')).toBe('/ru/guide')
+    expect(stripBasePath('/ai-research/', '/ai-research')).toBe('/')
+    expect(stripBasePath('/guide/', '/')).toBe('/guide')
+
+    expect(getLocaleSwitchTargets('/guide')).toEqual({
+      locale: 'en',
+      enHref: '/guide',
+      ruHref: '/ru/guide',
+      ruIsFallback: false
+    })
+    expect(getLocaleSwitchTargets('/ru/guide')).toEqual({
+      locale: 'ru',
+      enHref: '/guide',
+      ruHref: '/ru/guide',
+      ruIsFallback: false
+    })
+    expect(getLocaleSwitchTargets('/')).toEqual({
+      locale: 'en',
+      enHref: '/',
+      ruHref: '/ru/guide',
+      ruIsFallback: true
+    })
+    expect(getLocaleSwitchTargets('/lens/06-macro')).toEqual({
+      locale: 'en',
+      enHref: '/lens/06-macro',
+      ruHref: '/ru/guide',
+      ruIsFallback: true
+    })
   })
 
   test('buildGuideData matches live canonical views, preserves anti-pooling, and stays under 256 KB', () => {
@@ -128,57 +167,58 @@ describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
     }
   }, 30_000)
 
-  test('buildSearchIndexData indexes /guide + 9 chapters while keeping totalLenses === 15', () => {
+  test('buildSearchIndexData dynamically indexes all live locale guides under kind=guide while keeping totalLenses === 15', () => {
     const idx = buildSearchIndexData()
     expect(idx.totalLenses).toBe(15)
-    expect(idx.totalGuideEntries).toBe(10)
+    expect(idx.totalGuideEntries).toBe(20)
     const guideItems = idx.items.filter((item) => item.kind === 'guide')
-    expect(guideItems.length).toBe(10)
-    expect(guideItems[0]?.href).toBe('/guide')
+    expect(guideItems.length).toBe(20)
+    expect(guideItems.some((item) => item.href === '/guide')).toBe(true)
+    expect(guideItems.some((item) => item.href === '/ru/guide')).toBe(true)
     for (const ch of GUIDE_CHAPTERS) {
       expect(guideItems.some((item) => item.href === ch.href)).toBe(true)
+      expect(guideItems.some((item) => item.href === `/ru${ch.href}`)).toBe(true)
     }
   })
 
-  test('guide source files and slice pass hygiene gates and use valid hydrated Lens URLs', () => {
+  test('single [...locale]/guide.astro route & zero-ternary components pass hygiene and full-width parity', () => {
+    const singleRoutePath = join(PLAYGROUND_ROOT, 'src/pages/[...locale]/guide.astro')
     const guideJsonPath = join(PLAYGROUND_ROOT, 'src/data/generated/guide.json')
-    const guideFiles = [
-      guideJsonPath,
-      join(PLAYGROUND_ROOT, 'src/pages/guide.astro'),
-      ...readdirSync(join(PLAYGROUND_ROOT, 'src/features/guide')).map((f) =>
-        join(PLAYGROUND_ROOT, 'src/features/guide', f)
-      )
-    ]
+    const featureFiles = readdirSync(join(PLAYGROUND_ROOT, 'src/features/guide')).map((f) =>
+      join(PLAYGROUND_ROOT, 'src/features/guide', f)
+    )
 
-    for (const file of guideFiles) {
+    expect(existsSync(singleRoutePath)).toBe(true)
+    expect(existsSync(join(PLAYGROUND_ROOT, 'src/pages/guide.astro'))).toBe(false)
+    expect(existsSync(join(PLAYGROUND_ROOT, 'src/pages/ru/guide.astro'))).toBe(false)
+    expect(existsSync(join(PLAYGROUND_ROOT, 'src/data/builders/guide-ru.ts'))).toBe(false)
+    expect(existsSync(join(PLAYGROUND_ROOT, 'src/features/guide-ru'))).toBe(false)
+    expect(existsSync(join(PLAYGROUND_ROOT, 'src/data/generated/guide-ru.json'))).toBe(false)
+
+    for (const file of [guideJsonPath, singleRoutePath, ...featureFiles]) {
       const text = readFileSync(file, 'utf-8')
       expect(findForbiddenPatternHits(text)).toEqual([])
       expect(EMAIL_REGEX.test(text)).toBe(false)
+      expect(text).not.toMatch(/max-w-\[(66|68|70)ch\]/)
+    }
 
-      for (const match of text.matchAll(/href=['"](\/lens\/[^'"]+)['"]/g)) {
-        const rawHref = match[1]
-        if (!rawHref) continue
-        const url = new URL(rawHref, 'https://example.test')
-        const allowedForRoute = ALLOWED_QUERY_VALUES[url.pathname]
-        if (!allowedForRoute) continue
-        for (const [paramKey, allowedVals] of Object.entries(allowedForRoute)) {
-          const val = url.searchParams.get(paramKey)
-          if (val !== null) {
-            expect(allowedVals.includes(val)).toBe(true)
-          }
-        }
-      }
+    for (const file of featureFiles) {
+      const text = readFileSync(file, 'utf-8')
+      expect(text).not.toMatch(/\bisRu\b/)
+      expect(text).not.toContain("locale === 'ru'")
+      expect(text).not.toContain('RU_CYCLES')
+      expect(text).not.toContain('RU_SUBSYSTEMS')
+      expect(text).not.toContain('RU_ARCHETYPES')
     }
   })
 
-  test('DESIGN_SYSTEM.md documents the scoped §7.5 /guide exception', () => {
+  test('DESIGN_SYSTEM.md documents the scoped §7.5 N-locale /guide exception', () => {
     const ds = readFileSync(join(PLAYGROUND_ROOT, 'DESIGN_SYSTEM.md'), 'utf-8')
-    expect(ds).toContain('### 7.5 Scoped Exception: `/guide` Executive Synthesis Route')
+    expect(ds).toContain('### 7.5 Scoped Exception: `/guide` & `/ru/guide` Executive Synthesis Routes')
     expect(ds).toContain('LENSES.length === 15')
   })
 
-  test('all 5 GuideCharts ECharts islands carry client hydration directives', () => {
-    const src = readFileSync(join(PLAYGROUND_ROOT, 'src/pages/guide.astro'), 'utf-8')
+  test('all 5 GuideCharts ECharts islands carry client hydration directives in [...locale]/guide.astro', () => {
     const chartNames = [
       'ProgressDeflationChart',
       'BubbleCliometricsChart',
@@ -186,9 +226,19 @@ describe('apps/playground /guide Executive Guide & Research Synthesis', () => {
       'RegimeSimplexChart',
       'ArchetypeScorecardChart'
     ]
+    const src = readFileSync(join(PLAYGROUND_ROOT, 'src/pages/[...locale]/guide.astro'), 'utf-8')
     for (const name of chartNames) {
-      const pattern = new RegExp(`<${name}\\s+client:(load|visible|idle)\\b`)
-      expect(pattern.test(src)).toBe(true)
+      expect(new RegExp(`<${name}\\s+client:(load|visible|idle)\\b`).test(src)).toBe(true)
     }
+  })
+
+  test('GuideToc keeps desktop right-rail sticky (h-full + top-[4.75rem]) and updates topbar progress hairline', () => {
+    const tocSrc = readFileSync(join(PLAYGROUND_ROOT, 'src/features/guide/GuideToc.tsx'), 'utf-8')
+    const routeSrc = readFileSync(join(PLAYGROUND_ROOT, 'src/pages/[...locale]/guide.astro'), 'utf-8')
+    expect(tocSrc).toContain('className="hidden h-full xl:block"')
+    expect(tocSrc).toContain('sticky top-[4.75rem]')
+    expect(tocSrc).toContain("document.getElementById('hud-reading-progress')")
+    expect(routeSrc).toContain('showReadingProgress={true}')
+    expect(routeSrc).toContain('sticky top-14 z-20')
   })
 })

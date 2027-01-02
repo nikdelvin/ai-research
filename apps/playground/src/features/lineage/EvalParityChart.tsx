@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { LineagePayload } from '@data/builders/lineage'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { EChartsOption } from 'echarts'
 import { useMemo } from 'react'
 import { computeModelEvalDiff, type UnpackedModel } from './diff-engine'
@@ -62,7 +63,7 @@ export const EvalParityChart = ({ data, modelA, modelB, match, indep }: EvalPari
                   ? `0 matched slices (${diff.nonComparableBenchCount} overlapping benchmarks failed parity)`
                   : 'No shared harness-matched evaluations for this pair',
               fill: '#a1a1aa',
-              fontFamily: 'JetBrains Mono',
+              fontFamily: HUD_FONT_FAMILY,
               fontSize: 12
             }
           }
@@ -117,57 +118,35 @@ export const EvalParityChart = ({ data, modelA, modelB, match, indep }: EvalPari
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Harness match protocol">
-            {EVAL_MATCH_MODES.map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="tab"
-                aria-selected={match === m}
-                className={`tab font-mono-tabular text-[10px] uppercase ${match === m ? 'tab-active text-primary' : 'text-base-content/60'}`}
-                onClick={() => writeLineageParams({ match: m })}
-              >
-                {m === 'strict' ? 'Strict 6-Key' : '4-Key Harness'}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className={`btn btn-xs font-mono-tabular text-[10px] ${
-              independentOnly
-                ? 'btn-outline border-accent/50 text-accent'
-                : 'btn-outline border-warning/60 text-warning'
-            }`}
-            onClick={() => writeLineageParams({ indep: independentOnly ? '0' : '1' })}
-          >
-            {independentOnly ? 'Independent Only' : 'Incl. Self-Reported & Repro'}
-          </button>
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Harness match protocol"
+        >
+          {EVAL_MATCH_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="tab"
+              aria-selected={match === m}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap text-[10px] uppercase ${match === m ? 'tab-active text-primary' : 'text-base-content/60'}`}
+              onClick={() => writeLineageParams({ match: m })}
+            >
+              {m === 'strict' ? 'Strict 6-Key' : '4-Key Harness'}
+            </button>
+          ))}
         </div>
 
-        <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 text-[10px]">
-          <span className="badge badge-outline badge-xs border-primary/40 text-primary">
-            Matched: {diff.matched.length}
-          </span>
-          <span className="badge badge-outline badge-xs border-base-content/20 text-base-content/75">
-            Non-Comparable: {diff.nonComparableBenchCount}
-          </span>
-          <span className="badge badge-outline badge-xs border-base-content/20 text-base-content/75">
-            Mean Δ: {diff.meanDelta !== null ? `${diff.meanDelta >= 0 ? '+' : ''}${diff.meanDelta.toFixed(2)}` : '—'}
-          </span>
-          {diff.effortMismatchCount > 0 && (
-            <span className="badge badge-outline badge-xs border-warning/50 text-warning">
-              Effort Mismatch: {diff.effortMismatchCount}
-            </span>
-          )}
-          {independentOnly && skippedTotal > 0 && (
-            <span className="badge badge-ghost badge-xs text-base-content/55">
-              Hidden: {diff.skippedSelfReportedCount} self · {diff.skippedReproducedCount} repro
-            </span>
-          )}
-        </div>
+        <button
+          type="button"
+          className={`btn btn-xs font-mono-tabular shrink-0 whitespace-nowrap text-[10px] ${
+            independentOnly ? 'btn-outline border-accent/50 text-accent' : 'btn-outline border-warning/60 text-warning'
+          }`}
+          onClick={() => writeLineageParams({ indep: independentOnly ? '0' : '1' })}
+        >
+          {independentOnly ? 'Independent Only' : 'Incl. Self-Reported & Repro'}
+        </button>
       </div>
 
       <HudChart
@@ -184,6 +163,28 @@ export const EvalParityChart = ({ data, modelA, modelB, match, indep }: EvalPari
         csvFilename={`eval-parity-${match}.csv`}
         ariaLabel="Grouped horizontal bar chart comparing harness-matched evaluations between Model A and Model B"
       />
+
+      <div className="font-mono-tabular flex flex-wrap items-center gap-1.5 px-1 text-[10px]">
+        <span className="badge badge-outline badge-xs border-primary/40 text-primary">
+          Matched: {diff.matched.length}
+        </span>
+        <span className="badge badge-outline badge-xs border-base-content/20 text-base-content/75">
+          Non-Comparable: {diff.nonComparableBenchCount}
+        </span>
+        <span className="badge badge-outline badge-xs border-base-content/20 text-base-content/75">
+          Mean Δ: {diff.meanDelta !== null ? `${diff.meanDelta >= 0 ? '+' : ''}${diff.meanDelta.toFixed(2)}` : '—'}
+        </span>
+        {diff.effortMismatchCount > 0 && (
+          <span className="badge badge-outline badge-xs border-warning/50 text-warning">
+            Effort Mismatch: {diff.effortMismatchCount}
+          </span>
+        )}
+        {independentOnly && skippedTotal > 0 && (
+          <span className="badge badge-ghost badge-xs text-base-content/55">
+            Hidden: {diff.skippedSelfReportedCount} self · {diff.skippedReproducedCount} repro
+          </span>
+        )}
+      </div>
 
       {diff.matched.length > 0 && (
         <details className="collapse collapse-arrow border border-base-content/10 bg-base-200/70">

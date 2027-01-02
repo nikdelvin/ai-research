@@ -13,7 +13,7 @@ export const CorpusCrawlPrismaDeck = ({ data }: CorpusCrawlPrismaDeckProps) => {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div className="rounded border border-white/10 bg-[#111114] p-4">
+      <div className="border border-base-content/10 bg-base-200/85 p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-display text-xs font-semibold tracking-wider text-base-content uppercase">
             Pillar 1 · Crawl & Cache
@@ -23,17 +23,17 @@ export const CorpusCrawlPrismaDeck = ({ data }: CorpusCrawlPrismaDeckProps) => {
           </span>
         </div>
         <div className="space-y-2 font-mono-tabular text-xs">
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Providers cached</span>
             <span>{p1.provider_count.toLocaleString('en-US')}</span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Raw files / bytes</span>
             <span>
               {p1.raw_files_total.toLocaleString('en-US')} · {formatBytesCompact(p1.raw_bytes_total)}
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Zero-auth / opt .env</span>
             <span>
               {p1.adapters_zero_auth} / {p1.adapters_optional_env}
@@ -49,7 +49,7 @@ export const CorpusCrawlPrismaDeck = ({ data }: CorpusCrawlPrismaDeckProps) => {
         </div>
       </div>
 
-      <div className="rounded border border-white/10 bg-[#111114] p-4">
+      <div className="border border-base-content/10 bg-base-200/85 p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-display text-xs font-semibold tracking-wider text-base-content uppercase">
             Pillar 2 · Web Sources
@@ -59,25 +59,25 @@ export const CorpusCrawlPrismaDeck = ({ data }: CorpusCrawlPrismaDeckProps) => {
           </span>
         </div>
         <div className="space-y-2 font-mono-tabular text-xs">
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Canonical / domains</span>
             <span>
               {p2.total_sources.toLocaleString('en-US')} · {p2.unique_domains.toLocaleString('en-US')}
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">SHA ok / WAF null</span>
             <span>
               {p2.sha_verified_count.toLocaleString('en-US')} / {p2.sha_null_count}
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Open-cards / digests</span>
             <span>
               {p2.open_cards_count} / {p2.digests_count.toLocaleString('en-US')}
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Local .md / Wayback</span>
             <span>
               {formatBytesCompact(p2.local_md_bytes)} · {p2.wayback_count} wb
@@ -92,7 +92,7 @@ export const CorpusCrawlPrismaDeck = ({ data }: CorpusCrawlPrismaDeckProps) => {
         </div>
       </div>
 
-      <div className="rounded border border-white/10 bg-[#111114] p-4">
+      <div className="border border-base-content/10 bg-base-200/85 p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-display text-xs font-semibold tracking-wider text-base-content uppercase">
             Pillar 3 · PRISMA & Yield
@@ -102,25 +102,25 @@ export const CorpusCrawlPrismaDeck = ({ data }: CorpusCrawlPrismaDeckProps) => {
           </span>
         </div>
         <div className="space-y-2 font-mono-tabular text-xs">
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Sweeps / unique DBs</span>
             <span>
               {p3.prisma_sweeps} · {p3.unique_databases}
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">Identified → Included</span>
             <span>
               {(p3.records_identified / 1e3).toFixed(1)}k → {(p3.records_included / 1e3).toFixed(1)}k
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">SQLite / FTS5 rows</span>
             <span>
               {p3.canonical_rows.toLocaleString('en-US')} / {p3.fts_indexed_rows.toLocaleString('en-US')}
             </span>
           </div>
-          <div className="flex justify-between border-b border-white/8 pb-1.5">
+          <div className="flex justify-between border-b border-base-content/10 pb-1.5">
             <span className="text-base-content/55">SQL / JSON views</span>
             <span>
               {p3.sql_views} / {p3.json_views} ({formatBytesCompact(p3.dist_views_bytes)})

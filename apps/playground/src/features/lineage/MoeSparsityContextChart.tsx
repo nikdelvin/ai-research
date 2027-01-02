@@ -32,8 +32,8 @@ export const MoeSparsityContextChart = ({ data, archChart }: MoeSparsityContextC
       const makeContour = (pct: number) => refX.map((x) => [x, Number(((x * pct) / 100).toFixed(3))])
 
       const opt: EChartsOption = {
-        grid: { left: 52, right: 20, top: 40, bottom: 38 },
-        legend: { top: 2, data: ['MoE Models (n=150)', '3% active', '10% active', '25% active'] },
+        grid: { left: 54, right: 20, top: 56, bottom: 38 },
+        legend: { top: 2, type: 'scroll', data: ['MoE Models (n=150)', '3% active', '10% active', '25% active'] },
         tooltip: {
           trigger: 'item',
           formatter: (param: unknown) => {
@@ -112,8 +112,8 @@ export const MoeSparsityContextChart = ({ data, archChart }: MoeSparsityContextC
     }))
 
     const opt: EChartsOption = {
-      grid: { left: 56, right: 20, top: 40, bottom: 28 },
-      legend: { top: 2, data: ['Max Nominal', 'P90 Nominal', 'Median Nominal'] },
+      grid: { left: 56, right: 20, top: 56, bottom: 28 },
+      legend: { top: 2, type: 'scroll', data: ['Max Nominal', 'P90 Nominal', 'Median Nominal'] },
       tooltip: {
         trigger: 'axis',
         formatter: (params: unknown) => {
@@ -167,15 +167,19 @@ export const MoeSparsityContextChart = ({ data, archChart }: MoeSparsityContextC
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/70 px-3 py-1.5">
-        <div role="tablist" className="tabs tabs-box tabs-xs bg-base-300/70" aria-label="Architecture secondary view">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div
+          role="tablist"
+          className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70"
+          aria-label="Architecture secondary view"
+        >
           {ARCH_CHART_MODES.map((m) => (
             <button
               key={m}
               type="button"
               role="tab"
               aria-selected={archChart === m}
-              className={`tab font-mono-tabular text-[10px] uppercase ${archChart === m ? 'tab-active text-primary' : 'text-base-content/60'}`}
+              className={`tab font-mono-tabular shrink-0 whitespace-nowrap text-[10px] uppercase ${archChart === m ? 'tab-active text-primary' : 'text-base-content/60'}`}
               onClick={() => writeLineageParams({ archChart: m })}
             >
               {m === 'moe'
@@ -184,11 +188,6 @@ export const MoeSparsityContextChart = ({ data, archChart }: MoeSparsityContextC
             </button>
           ))}
         </div>
-        {archChart === 'context' && (
-          <span className="badge badge-outline badge-xs font-mono-tabular border-warning/60 text-warning">
-            0/{data.meta.totalModels} eff-ctx95 disclosed
-          </span>
-        )}
       </div>
 
       <HudChart
@@ -209,6 +208,14 @@ export const MoeSparsityContextChart = ({ data, archChart }: MoeSparsityContextC
             : 'Log-scale annual nominal context window ceiling, p90, and median from 2017 to 2026'
         }
       />
+
+      {archChart === 'context' && (
+        <div className="flex flex-wrap items-center gap-1.5 px-1">
+          <span className="badge badge-outline badge-xs font-mono-tabular border-warning/60 text-warning">
+            0/{data.meta.totalModels} eff-ctx95 disclosed
+          </span>
+        </div>
+      )}
     </div>
   )
 }

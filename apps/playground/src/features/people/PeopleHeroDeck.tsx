@@ -1,6 +1,7 @@
 import { HudChart } from '@components/HudChart'
 import type { FigureCohort, PeoplePayload } from '@data/builders/people'
 import type { CsvPrimitive } from '@lib/csv-export'
+import { HUD_FONT_FAMILY } from '@lib/echarts-theme'
 import type { ECElementEvent, EChartsOption } from 'echarts'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -8,7 +9,8 @@ import {
   allocateMultiplexEdgeCurves,
   analyzeFilteredSubgraph,
   COHORT_META,
-  computeCohortArcSeedPositions,
+  computeCircularNodePositions,
+  computeForceNodePositions,
   POLARITY_META,
   REGIME_META,
   RELATION_LABELS,
@@ -28,8 +30,6 @@ import {
   type GraphLayout,
   NET_HERO_MODES,
   type NetHeroMode,
-  NODE_SIZE_MODES,
-  type NodeSizeMode,
   PEOPLE_SECTIONS,
   type PeopleSection,
   readFreeTextParam,
@@ -51,7 +51,7 @@ const SECTION_TABS: readonly { readonly id: PeopleSection; readonly label: strin
 ]
 
 const NET_LABELS: Readonly<Record<NetHeroMode, string>> = {
-  force: 'Force / Circular Graph',
+  force: 'Network Graph',
   hubs: 'Top-15 Brandes Hubs',
   matrix: '7×7 Cohort Matrix',
   clusters: 'Lineage Clusters (7)'
@@ -85,7 +85,6 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
   const [shiftHero, setShiftHero] = useState<ShiftHeroMode>('timeline')
   const [agencyHero, setAgencyHero] = useState<AgencyHeroMode>('regimes')
   const [layout, setLayout] = useState<GraphLayout>('force')
-  const [sizeBy, setSizeBy] = useState<NodeSizeMode>('betweenness')
   const [matrixMode, setMatrixMode] = useState<'primary' | 'all'>('primary')
   const [selectedFigure, setSelectedFigure] = useState<string>('sam-altman')
 
@@ -98,7 +97,6 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
       setShiftHero(readUrlParam(params, 'shiftHero', SHIFT_HERO_MODES, 'timeline'))
       setAgencyHero(readUrlParam(params, 'agencyHero', AGENCY_HERO_MODES, 'regimes'))
       setLayout(readUrlParam(params, 'layout', GRAPH_LAYOUTS, 'force'))
-      setSizeBy(readUrlParam(params, 'sizeBy', NODE_SIZE_MODES, 'betweenness'))
       const figParam = readFreeTextParam(params, 'figure', 'sam-altman')
       if (data.dicts.figs.includes(figParam)) setSelectedFigure(figParam)
     }
@@ -140,20 +138,28 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
     }
   }
 
-  const graphOption = useMemo<EChartsOption>(() => {
+  const networkLayout = useMemo(() => {
     const cohorts = data.dicts.cohorts
-    const seeds = computeCohortArcSeedPositions(figures, cohorts)
-    const curves = allocateMultiplexEdgeCurves(edges)
-    const analysis = analyzeFilteredSubgraph(figures, edges)
-
-    const maxBw = Math.max(1, ...figures.map((f) => analysis.betweenness.get(f.id) ?? 0))
-    const maxDeg = Math.max(1, ...figures.map((f) => analysis.degrees.get(f.id) ?? 0))
-
     const orderedFigs = figures
       .slice()
       .sort(
         (a, b) => a.primaryCohort.localeCompare(b.primaryCohort) || b.betweennessCentrality - a.betweennessCentrality
       )
+    return {
+      cohorts,
+      orderedFigs,
+      forcePositions: computeForceNodePositions(orderedFigs, edges, cohorts),
+      circularPositions: computeCircularNodePositions(orderedFigs, 300),
+      curves: allocateMultiplexEdgeCurves(edges),
+      analysis: analyzeFilteredSubgraph(figures, edges)
+    }
+  }, [data.dicts.cohorts, edges, figures])
+
+  const graphOption = useMemo<EChartsOption>(() => {
+    const { cohorts, orderedFigs, forcePositions, circularPositions, curves, analysis } = networkLayout
+    const positions = layout === 'force' ? forcePositions : circularPositions
+
+    const maxBw = Math.max(1, ...figures.map((f) => analysis.betweenness.get(f.id) ?? 0))
 
     const categories = cohorts.map((c) => ({
       name: COHORT_META[c].shortLabel,
@@ -163,10 +169,9 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
 
     const nodes = orderedFigs.map((f) => {
       const bw = analysis.betweenness.get(f.id) ?? 0
-      const deg = analysis.degrees.get(f.id) ?? 0
-      const ratio = sizeBy === 'betweenness' ? Math.sqrt(bw / maxBw) : Math.sqrt(deg / maxDeg)
-      const symbolSize = Math.round(11 + ratio * 34)
-      const pos = seeds.get(f.id)
+      const ratio = Math.sqrt(bw / maxBw)
+      const symbolSize = Math.round(10 + ratio * 26)
+      const pos = positions.get(f.id)
       const isSelected = f.id === selectedFigure
       const isIsolate = f.totalDegree === 0
       return {
@@ -174,12 +179,12 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
         name: f.fullName,
         category: cohortIndexMap.get(f.primaryCohort) ?? 0,
         symbolSize,
-        value: sizeBy === 'betweenness' ? bw : deg,
-        x: layout === 'force' ? pos?.x : undefined,
-        y: layout === 'force' ? pos?.y : undefined,
+        value: bw,
+        x: pos?.x ?? 0,
+        y: pos?.y ?? 0,
         itemStyle: {
           color: COHORT_META[f.primaryCohort].color,
-          borderColor: isSelected ? '#f4f4f5' : isIsolate ? '#fb7185' : 'rgba(9,9,11,0.9)',
+          borderColor: isSelected ? '#f4f4f5' : isIsolate ? '#fb7185' : 'rgba(10,10,10,0.9)',
           borderWidth: isSelected ? 3 : isIsolate ? 2 : 1,
           borderType: isIsolate ? ('dashed' as const) : ('solid' as const)
         },
@@ -187,8 +192,11 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           show: isSelected || bw >= 120 || f.isChinaControl || isIsolate,
           color: '#f4f4f5',
           fontSize: isSelected ? 11 : 9,
-          fontFamily: '"JetBrains Mono", monospace',
-          position: 'right' as const
+          fontFamily: HUD_FONT_FAMILY,
+          position: 'right' as const,
+          backgroundColor: 'rgba(10,10,10,0.82)',
+          padding: [1, 4],
+          borderRadius: 0
         }
       }
     })
@@ -219,6 +227,9 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
     })
 
     return {
+      animationDuration: 320,
+      animationDurationUpdate: 380,
+      animationEasingUpdate: 'cubicInOut',
       tooltip: {
         trigger: 'item',
         formatter: (params: unknown) => {
@@ -234,21 +245,25 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
         }
       },
       legend: {
-        top: 2,
+        top: 4,
+        left: 12,
+        right: 12,
         type: 'scroll',
+        backgroundColor: 'rgba(10, 10, 10, 0.85)',
+        padding: [4, 8],
         textStyle: { color: '#a1a1aa', fontSize: 10 },
         data: categories.map((c) => c.name)
       },
       series: [
         {
           type: 'graph',
-          layout,
-          roam: true,
+          layout: 'none',
+          roam: 'move',
           draggable: true,
-          top: 38,
-          bottom: 18,
-          left: 18,
-          right: 18,
+          labelLayout: { hideOverlap: true },
+          left: 'center',
+          top: 'middle',
+          zoom: 0.94,
           categories,
           data: nodes,
           links,
@@ -257,26 +272,11 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           emphasis: {
             focus: 'adjacency',
             lineStyle: { width: 2.8, opacity: 1 }
-          },
-          force:
-            layout === 'force'
-              ? {
-                  repulsion: 220,
-                  gravity: 0.08,
-                  edgeLength: [55, 130],
-                  layoutAnimation: false
-                }
-              : undefined,
-          circular:
-            layout === 'circular'
-              ? {
-                  rotateLabel: false
-                }
-              : undefined
+          }
         }
       ]
     }
-  }, [data.dicts.cohorts, edges, figureMap, figures, layout, selectedFigure, sizeBy])
+  }, [edges, figureMap, figures, layout, networkLayout, selectedFigure])
 
   const heroSpec = useMemo<{
     readonly title: string
@@ -292,7 +292,7 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           title: '59-Leader Multiplex Power & Schism Network (117 Edges)',
           subtitle: '7 cohorts · 13 curved multiplex pairs · Western giant 55/57 · 2 isolates · click node',
           sourceBadge: 'v_figure_relationships',
-          heightPx: 440,
+          heightPx: 640,
           option: graphOption,
           csvRows: edges.map((e) => ({
             edge_id: e.edgeId,
@@ -417,10 +417,10 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
         sourceBadge: 'analyze:people-network',
         heightPx: 400,
         option: {
-          grid: { left: 210, right: 32, top: 34, bottom: 28 },
+          grid: { left: 210, right: 32, top: 48, bottom: 42 },
           tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { top: 2 },
-          xAxis: { type: 'value', name: 'Edges' },
+          legend: { top: 2, type: 'scroll' },
+          xAxis: { type: 'value', name: 'Edges', nameLocation: 'middle', nameGap: 24 },
           yAxis: { type: 'category', data: clusters.map((c) => c.label.slice(0, 28)) },
           series: [
             {
@@ -462,10 +462,10 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           sourceBadge: 'v_key_figures',
           heightPx: 400,
           option: {
-            grid: { left: 130, right: 24, top: 34, bottom: 32 },
+            grid: { left: 130, right: 24, top: 48, bottom: 42 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 2 },
-            xAxis: { type: 'value', name: 'Leaders' },
+            legend: { top: 2, type: 'scroll' },
+            xAxis: { type: 'value', name: 'Leaders', nameLocation: 'middle', nameGap: 24 },
             yAxis: { type: 'category', data: cohorts.map((c) => COHORT_META[c].shortLabel) },
             series: [
               { name: 'Primary cohorts[0]', type: 'bar', data: prim, itemStyle: { color: '#22d3ee' } },
@@ -517,10 +517,10 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           sourceBadge: 'v_figure_agency_structure_panel',
           heightPx: 400,
           option: {
-            grid: { left: 150, right: 28, top: 34, bottom: 28 },
+            grid: { left: 150, right: 28, top: 48, bottom: 42 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 2 },
-            xAxis: { type: 'value', name: 'Edges' },
+            legend: { top: 2, type: 'scroll' },
+            xAxis: { type: 'value', name: 'Edges', nameLocation: 'middle', nameGap: 24 },
             yAxis: { type: 'category', data: topDeg.map((f) => f.fullName) },
             series: [
               {
@@ -649,11 +649,15 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
                         style: { stroke: color, lineWidth: 2, opacity: 0.78 }
                       },
                       {
-                        type: 'circle',
-                        shape: { cx: start[0], cy: start[1], r: 2.6 },
+                        type: 'rect',
+                        shape: { x: (start[0] ?? 0) - 2.5, y: (start[1] ?? 0) - 2.5, width: 5, height: 5 },
                         style: { fill: '#f4f4f5', opacity: 0.75 }
                       },
-                      { type: 'circle', shape: { cx: end[0], cy: end[1], r: 3.4 }, style: { fill: color } }
+                      {
+                        type: 'rect',
+                        shape: { x: (end[0] ?? 0) - 3.5, y: (end[1] ?? 0) - 3.5, width: 7, height: 7 },
+                        style: { fill: color }
+                      }
                     ]
                   }
                 },
@@ -681,10 +685,10 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           sourceBadge: 'analyze:stance-shifts',
           heightPx: 400,
           option: {
-            grid: { left: 150, right: 24, top: 34, bottom: 28 },
+            grid: { left: 150, right: 24, top: 48, bottom: 42 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 2 },
-            xAxis: { type: 'value', name: 'Shifts' },
+            legend: { top: 2, type: 'scroll' },
+            xAxis: { type: 'value', name: 'Shifts', nameLocation: 'middle', nameGap: 24 },
             yAxis: { type: 'category', data: topics.map((t) => TOPIC_LABELS[t]) },
             series: [
               {
@@ -728,10 +732,10 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           sourceBadge: 'analyze:stance-shifts',
           heightPx: 400,
           option: {
-            grid: { left: 120, right: 24, top: 34, bottom: 28 },
+            grid: { left: 120, right: 24, top: 48, bottom: 42 },
             tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-            legend: { top: 2 },
-            xAxis: { type: 'value', name: 'Shifts' },
+            legend: { top: 2, type: 'scroll' },
+            xAxis: { type: 'value', name: 'Shifts', nameLocation: 'middle', nameGap: 24 },
             yAxis: { type: 'category', data: cohorts.map((c) => COHORT_META[c].shortLabel) },
             series: [
               {
@@ -976,15 +980,15 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
 
   return (
     <section className="flex flex-col gap-3" aria-label="Lens 9 interactive telemetry hero deck">
-      <div className="flex flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/75 p-2">
-        <div role="tablist" className="tabs tabs-box tabs-sm bg-base-300/70">
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 border border-base-content/10 bg-base-200/85 px-3 py-1.5 lg:flex-nowrap">
+        <div role="tablist" className="tabs tabs-box tabs-xs flex-nowrap bg-base-300/70">
           {SECTION_TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               role="tab"
               aria-selected={section === tab.id}
-              className={`tab font-display text-xs tracking-wide ${section === tab.id ? 'tab-active font-semibold text-primary' : 'text-base-content/65'}`}
+              className={`tab font-display shrink-0 whitespace-nowrap text-xs tracking-wide ${section === tab.id ? 'tab-active font-semibold text-primary' : 'text-base-content/65'}`}
               onClick={() => handleSectionSelect(tab.id)}
             >
               {tab.label}
@@ -992,138 +996,106 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {section === 'network' && (
             <>
-              <div className="join">
+              <select
+                aria-label="Select network section view"
+                className="select select-xs select-bordered font-mono-tabular w-auto shrink-0 bg-base-300 pr-8 text-xs"
+                value={netHero}
+                onChange={(e) => {
+                  const next = e.target.value as NetHeroMode
+                  setNetHero(next)
+                  writeUrlParam('netHero', next, 'force')
+                }}
+              >
                 {NET_HERO_MODES.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    className={`btn btn-xs join-item font-mono-tabular ${netHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => {
-                      setNetHero(m)
-                      writeUrlParam('netHero', m, 'force')
-                    }}
-                  >
+                  <option key={m} value={m}>
                     {NET_LABELS[m]}
-                  </button>
+                  </option>
                 ))}
-              </div>
+              </select>
               {netHero === 'force' && (
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    className={`btn btn-xs font-mono-tabular ${layout === 'force' ? 'btn-secondary' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => {
-                      setLayout('force')
-                      writeUrlParam('layout', 'force', 'force')
-                    }}
-                  >
-                    Force
-                  </button>
-                  <button
-                    type="button"
-                    className={`btn btn-xs font-mono-tabular ${layout === 'circular' ? 'btn-secondary' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => {
-                      setLayout('circular')
-                      writeUrlParam('layout', 'circular', 'force')
-                    }}
-                  >
-                    Circular
-                  </button>
-                  <button
-                    type="button"
-                    className={`btn btn-xs font-mono-tabular ${sizeBy === 'betweenness' ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => {
-                      setSizeBy('betweenness')
-                      writeUrlParam('sizeBy', 'betweenness', 'betweenness')
-                    }}
-                  >
-                    Size: BW
-                  </button>
-                  <button
-                    type="button"
-                    className={`btn btn-xs font-mono-tabular ${sizeBy === 'degree' ? 'btn-accent' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => {
-                      setSizeBy('degree')
-                      writeUrlParam('sizeBy', 'degree', 'betweenness')
-                    }}
-                  >
-                    Size: Deg
-                  </button>
-                </div>
+                <select
+                  aria-label="Select network graph layout"
+                  className="select select-xs select-bordered font-mono-tabular w-auto shrink-0 bg-base-300 pr-8 text-xs"
+                  value={layout}
+                  onChange={(e) => {
+                    const next = e.target.value as GraphLayout
+                    setLayout(next)
+                    writeUrlParam('layout', next, 'force')
+                  }}
+                >
+                  <option value="force">Force</option>
+                  <option value="circular">Circular</option>
+                </select>
               )}
               {netHero === 'matrix' && (
-                <div className="join">
-                  <button
-                    type="button"
-                    className={`btn btn-xs join-item font-mono-tabular ${matrixMode === 'primary' ? 'btn-secondary' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => setMatrixMode('primary')}
-                  >
-                    Primary (117)
-                  </button>
-                  <button
-                    type="button"
-                    className={`btn btn-xs join-item font-mono-tabular ${matrixMode === 'all' ? 'btn-secondary' : 'btn-ghost border border-base-content/15'}`}
-                    onClick={() => setMatrixMode('all')}
-                  >
-                    All Pairs
-                  </button>
-                </div>
+                <select
+                  aria-label="Select matrix counting mode"
+                  className="select select-xs select-bordered font-mono-tabular w-auto shrink-0 bg-base-300 pr-8 text-xs"
+                  value={matrixMode}
+                  onChange={(e) => setMatrixMode(e.target.value as 'primary' | 'all')}
+                >
+                  <option value="primary">Primary (117)</option>
+                  <option value="all">All Pairs</option>
+                </select>
               )}
             </>
           )}
           {section === 'dossiers' && (
-            <div className="join">
+            <select
+              aria-label="Select dossiers section view"
+              className="select select-xs select-bordered font-mono-tabular w-auto shrink-0 bg-base-300 pr-8 text-xs"
+              value={dosHero}
+              onChange={(e) => {
+                const next = e.target.value as DosHeroMode
+                setDosHero(next)
+                writeUrlParam('dosHero', next, 'cohorts')
+              }}
+            >
               {DOS_HERO_MODES.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`btn btn-xs join-item font-mono-tabular ${dosHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setDosHero(m)
-                    writeUrlParam('dosHero', m, 'cohorts')
-                  }}
-                >
+                <option key={m} value={m}>
                   {DOS_LABELS[m]}
-                </button>
+                </option>
               ))}
-            </div>
+            </select>
           )}
           {section === 'shifts' && (
-            <div className="join">
+            <select
+              aria-label="Select stance shifts section view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={shiftHero}
+              onChange={(e) => {
+                const next = e.target.value as ShiftHeroMode
+                setShiftHero(next)
+                writeUrlParam('shiftHero', next, 'timeline')
+              }}
+            >
               {SHIFT_HERO_MODES.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`btn btn-xs join-item font-mono-tabular ${shiftHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setShiftHero(m)
-                    writeUrlParam('shiftHero', m, 'timeline')
-                  }}
-                >
+                <option key={m} value={m}>
                   {SHIFT_LABELS[m]}
-                </button>
+                </option>
               ))}
-            </div>
+            </select>
           )}
           {section === 'agency' && (
-            <div className="join">
+            <select
+              aria-label="Select agency section view"
+              className="select select-xs select-bordered font-mono-tabular bg-base-300 pr-8 text-xs"
+              value={agencyHero}
+              onChange={(e) => {
+                const next = e.target.value as AgencyHeroMode
+                setAgencyHero(next)
+                writeUrlParam('agencyHero', next, 'regimes')
+              }}
+            >
               {AGENCY_HERO_MODES.map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`btn btn-xs join-item font-mono-tabular ${agencyHero === m ? 'btn-primary' : 'btn-ghost border border-base-content/15'}`}
-                  onClick={() => {
-                    setAgencyHero(m)
-                    writeUrlParam('agencyHero', m, 'regimes')
-                  }}
-                >
+                <option key={m} value={m}>
                   {AGENCY_LABELS[m]}
-                </button>
+                </option>
               ))}
-            </div>
+            </select>
           )}
         </div>
       </div>
@@ -1132,7 +1104,7 @@ export const PeopleHeroDeck = ({ data }: PeopleHeroDeckProps) => {
         title={heroSpec.title}
         subtitle={heroSpec.subtitle}
         sourceBadge={heroSpec.sourceBadge}
-        heightPx={heroSpec.heightPx}
+        heightPx={600}
         option={heroSpec.option}
         csvRows={heroSpec.csvRows}
         ariaLabel={heroSpec.title}

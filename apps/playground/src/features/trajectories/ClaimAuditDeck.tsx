@@ -44,8 +44,8 @@ export const ClaimAuditDeck = ({ data }: ClaimAuditDeckProps) => {
     () => ({
       animationDuration: 220,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      grid: { left: 170, right: 32, top: 20, bottom: 32 },
-      xAxis: { type: 'log', name: 'Cost Multiplier (×)' },
+      grid: { left: 170, right: 32, top: 24, bottom: 44 },
+      xAxis: { type: 'log', name: 'Cost Multiplier (×)', nameLocation: 'middle', nameGap: 24 },
       yAxis: {
         type: 'category',
         inverse: true,
@@ -70,8 +70,8 @@ export const ClaimAuditDeck = ({ data }: ClaimAuditDeckProps) => {
     () => ({
       animationDuration: 220,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      legend: { top: 4, right: 12 },
-      grid: { left: 48, right: 20, top: 40, bottom: 44 },
+      legend: { top: 2, type: 'scroll' },
+      grid: { left: 48, right: 20, top: 52, bottom: 44 },
       xAxis: {
         type: 'category',
         data: discoveryTiers.map((d) =>
@@ -122,9 +122,9 @@ export const ClaimAuditDeck = ({ data }: ClaimAuditDeckProps) => {
     return {
       animationDuration: 220,
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      legend: { top: 4, right: 12 },
-      grid: { left: 165, right: 24, top: 40, bottom: 28 },
-      xAxis: { type: 'value', name: 'Studies' },
+      legend: { top: 2, type: 'scroll' },
+      grid: { left: 165, right: 24, top: 52, bottom: 42 },
+      xAxis: { type: 'value', name: 'Studies', nameLocation: 'middle', nameGap: 24 },
       yAxis: {
         type: 'category',
         inverse: true,

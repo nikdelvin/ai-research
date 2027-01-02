@@ -76,11 +76,13 @@
     "test": "bun test",
     "ci": "bun run typecheck && bun run lint && bun run validate && bun run build:db && bun run export:parquet && bun run playground:data && bun test",
     "playground:data": "bun apps/playground/scripts/build-data.ts",
+    "playground:i18n:check": "bun apps/playground/scripts/check-i18n.ts",
+    "playground:i18n:new": "bun apps/playground/scripts/scaffold-locale.ts",
     "playground:dev": "bun run playground:data && bun run --cwd apps/playground dev",
     "playground:build": "bun run playground:data && bun run --cwd apps/playground build",
     "playground:preview": "bun run --cwd apps/playground preview",
     "playground:check": "bun run playground:data && bun run --cwd apps/playground check",
-    "playground:ci": "bun run playground:data && bun run --cwd apps/playground check && bun run --cwd apps/playground build && bun apps/playground/scripts/verify-build.ts",
+    "playground:ci": "bun run playground:data && bun run playground:i18n:check && bun run --cwd apps/playground check && bun run --cwd apps/playground build && bun apps/playground/scripts/verify-build.ts",
     "playground:pages": "ASTRO_BASE=/ai-research ASTRO_SITE=https://nikdelvin.github.io bun run playground:ci"
   },
   "devDependencies": {

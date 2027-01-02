@@ -8,7 +8,7 @@ const { cornerSize = 'sm', class: className = '' } = Astro.props
 const sizeClass = cornerSize === 'md' ? 'h-5 w-5' : 'h-3.5 w-3.5'
 ---
 
-<div class={`relative border border-base-content/10 bg-base-200/75 ${className}`}>
+<div class={`relative border border-base-content/10 bg-base-200/85 ${className}`}>
   <div class={`border-fade-tl pointer-events-none absolute top-0 left-0 ${sizeClass}`} aria-hidden="true"></div>
   <div class={`border-fade-tr pointer-events-none absolute top-0 right-0 ${sizeClass}`} aria-hidden="true"></div>
   <div class={`border-fade-bl pointer-events-none absolute bottom-0 left-0 ${sizeClass}`} aria-hidden="true"></div>

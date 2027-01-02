@@ -29,8 +29,8 @@ export const ArchitectureMixChart = ({ data }: ArchitectureMixChartProps) => {
     }))
 
     const opt: EChartsOption = {
-      grid: { left: 46, right: 44, top: 40, bottom: 28 },
-      legend: { top: 2, data: ['Dense', 'MoE', 'Other Disclosed', 'Undisclosed', 'Param Disc %'] },
+      grid: { left: 50, right: 56, top: 56, bottom: 34 },
+      legend: { top: 2, type: 'scroll', data: ['Dense', 'MoE', 'Other Disclosed', 'Undisclosed', 'Param Disc %'] },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -49,7 +49,7 @@ export const ArchitectureMixChart = ({ data }: ArchitectureMixChartProps) => {
           ].join('<br/>')
         }
       },
-      xAxis: { type: 'category', data: labels },
+      xAxis: { type: 'category', data: labels, axisLabel: { interval: 0, fontSize: 10 } },
       yAxis: [
         { type: 'value', name: 'Models', nameTextStyle: { color: '#71717a', fontSize: 10 } },
         {

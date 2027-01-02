@@ -1,0 +1,1174 @@
+{
+  "meta": {
+    "pageTitle": "Исполнительный гид и синтез исследований — AI Research Observatory",
+    "description": "Понятный русский синтез всех 15 линз: разбор пузыря ИИ, физические ограничения, мозг против машин и стратегия на 2026–2031 годы.",
+    "ringLabel": "Все кольца",
+    "activeTitle": "Исполнительный гид",
+    "articleAriaLabel": "Исполнительный гид и синтез исследований",
+    "entryTitle": "Исполнительный гид и синтез исследований",
+    "entryShortTitle": "Исполнительный гид",
+    "entryHook": "Понятный русский синтез всех 15 линз: разбор пузыря ИИ, физические ограничения, мозг против машин и стратегия на 2026–2031 годы.",
+    "searchMetaOverview": "Все кольца · 9 глав · гид резюме пузырь стратегия russian ru",
+    "searchChapterPrefix": "Гл.",
+    "searchFlagshipTag": "Главное · ",
+    "searchLensesPrefix": "Гид · Линзы",
+    "tocEntries": [
+      {
+        "id": "ch-01-progress",
+        "num": "01",
+        "shortTitle": "01 · Прогресс ИИ",
+        "title": "Как на самом деле развивался ИИ (2017–2026)",
+        "isFlagship": false,
+        "lensSlugs": ["01-progress", "02-lineage", "03-economics", "04-timeline", "05-corpora"],
+        "keywords": "прогресс ии масштабирование eci стоимость токенов дефляция данные stackoverflow слоп scaling laws"
+      },
+      {
+        "id": "ch-02-physical",
+        "num": "02",
+        "shortTitle": "02 · Физические стены",
+        "title": "Физические стены",
+        "isFlagship": false,
+        "lensSlugs": ["06-macro"],
+        "keywords": "электричество электросети очереди дата-центры spof asml tsmc редкоземельные китай чипы grid"
+      },
+      {
+        "id": "ch-03-bubble",
+        "num": "03",
+        "shortTitle": "03 · Разбор пузыря",
+        "title": "ИИ — это пузырь?",
+        "isFlagship": true,
+        "lensSlugs": ["06-macro", "07-trajectories", "14-synthesis"],
+        "keywords": "пузырь крах capex gdp shiller cape gpu амортизация аренда spv частный кредит 2001 2008 sipri оборона трипвайры bubble"
+      },
+      {
+        "id": "ch-04-brains-robotics",
+        "num": "04",
+        "shortTitle": "04 · Мозг и роботы",
+        "title": "Человеческий мозг против машин и робототехника",
+        "isFlagship": false,
+        "lensSlugs": ["08-robotics", "10-cognition"],
+        "keywords": "обратный закон моравека мозг пропускная способность rct роботы гуманоиды optimus ifr"
+      },
+      {
+        "id": "ch-05-people-power",
+        "num": "05",
+        "shortTitle": "05 · Люди и власть",
+        "title": "Люди, стимулы и равновесия власти",
+        "isFlagship": false,
+        "lensSlugs": ["09-people", "11-evolutionary"],
+        "keywords": "лидеры основатели граф связей смена позиций эволюционные стимулы голдватер power equilibria"
+      },
+      {
+        "id": "ch-06-bottlenecks-futures",
+        "num": "06",
+        "shortTitle": "06 · Блокеры и будущее",
+        "title": "Блокеры, прорывы и сценарии 2027–2040+",
+        "isFlagship": false,
+        "lensSlugs": ["07-trajectories", "14-synthesis"],
+        "keywords": "13 блокеров безопасность prompt injection режимы 2030 2040 прогнозы brier futures"
+      },
+      {
+        "id": "ch-07-software-history",
+        "num": "07",
+        "shortTitle": "07 · История ПО и SaaS",
+        "title": "75 лет истории софта и встряска SaaS",
+        "isFlagship": false,
+        "lensSlugs": ["12-software-history", "13-saas-apocalypse"],
+        "keywords": "выживаемость софта владение drm законы долгожительства saas ndr cac насыщение micro-saas"
+      },
+      {
+        "id": "ch-08-builder-playbook",
+        "num": "08",
+        "shortTitle": "08 · Стратегия 2026–2031",
+        "title": "Что строить сегодня под пик в 2030–2031 годах",
+        "isFlagship": true,
+        "lensSlugs": ["12-software-history", "13-saas-apocalypse", "14-synthesis"],
+        "keywords": "стартап продукт стратегия архетипы рвы обертки build avoid 2030 playbook"
+      },
+      {
+        "id": "ch-09-verification",
+        "num": "09",
+        "shortTitle": "09 · Доверие и метод",
+        "title": "Как проверялось это исследование",
+        "isFlagship": false,
+        "lensSlugs": ["15-methodology", "04-timeline"],
+        "keywords": "fair конвейер zero-pii prisma sha-256 аудит контрдоказательства метод"
+      }
+    ]
+  },
+  "hero": {
+    "badgeMain": "Исполнительный гид",
+    "badgeScope": "9 глав · все 15 линз",
+    "badgeReadTime": "~{{estimatedReadMinutes}} мин чтения",
+    "h1": "Что на самом деле происходит с ИИ — простым языком",
+    "lead": "Понятный разбор **{{totalRows}} проверенных записей**, **{{sourceCount}} первоисточников** и **13 научных работ** — от того, как реально росли модели, до вопроса о пузыре ИИ и стратегии, какой софт-бизнес стоит строить к **2030–2031 годам**.",
+    "stats": [
+      { "label": "Моделей в базе", "value": "{{modelCount}}", "accent": "primary" },
+      { "label": "Выводов E1–E5", "value": "{{findingCount}} ({{e1FindingCount}} E1)", "accent": "accent" },
+      { "label": "Прогнозов", "value": "{{forecastCount}}", "accent": "secondary" },
+      { "label": "SQL-представлений", "value": "{{sqlViews}} ({{populatedTables}}/{{registeredTables}})", "accent": "warning" }
+    ],
+    "noticeLabel": "Границы исследования:",
+    "noticeBody": "Строго академический экономический, научный и исторический синтез — не является финансовой, инвестиционной, юридической или медицинской рекомендацией. Биографии основаны только на публичных документах (правило Голдватера), нейронаука — только на рецензируемых работах, когорты включают погибшие продукты без ошибки выжившего, разнородные метрики не сливаются в один общий балл."
+  },
+  "toc": {
+    "mobileJump": "К главам",
+    "mobileReadPct": "прочтено",
+    "mobileAria": "Навигация по главам (мобильная)",
+    "desktopAria": "Оглавление исполнительного гида",
+    "chaptersHeading": "Главы",
+    "minutesUnit": "мин",
+    "progressLabel": "Прогресс",
+    "progressAria": "Прогресс чтения",
+    "outlineAria": "Список глав гида",
+    "flagshipShort": "Главное",
+    "flagshipDesktop": "Главное",
+    "footerHint": "Каждая цифра ведёт к живым линзам и SHA-проверенным источникам."
+  },
+  "charts": {
+    "progress": {
+      "title": "Умнее и в сотни раз дешевле (2023–2026)",
+      "subtitle": "Фронтир ECI {{eciStart}} → {{eciLatest}} против падения цены в {{dropFactorAllHostX}}× (${{firstUsdM}} → ${{latestAllHostUsdM}}/1 млн ток., лог. шкала)",
+      "ariaLabel": "График с двумя осями: рост возможностей ИИ по шкале ECI и падение цены API уровня 2023 года на логарифмической шкале",
+      "sourceBadge": "Линзы 01 и 03",
+      "frontierName": "Потолок ECI (фронтир)",
+      "allHostName": "Цена: все хостеры (ECI ≥ 120)",
+      "majorName": "Цена: крупные облака (ECI ≥ 120)",
+      "eciAxisName": "Балл ECI",
+      "priceAxisName": "$/1 млн ток.",
+      "tokenUnit": "1 млн ток."
+    },
+    "bubble": {
+      "switchHint": "Переключите вид: история пузырей против денежного потока и долга Big-5:",
+      "cliometricsTab": "Пузыри 1840–2026",
+      "hyperscalersTab": "Топ-5 гиперскейлеров",
+      "cliometricsTitle": "Исторические пузыри: масштаб CapEx против срока службы активов (8 циклов)",
+      "cliometricsSubtitle": "Ж/д служили 50 лет, оптоволокно 25 лет — GPU для ИИ устаревают примерно за 4,5 года (размер точки = историческая просадка %)",
+      "cliometricsAria": "Диаграмма рассеяния 8 исторических инфраструктурных циклов по сроку службы активов и CapEx к ВВП",
+      "hyperscalersTitle": "Топ-5 гиперскейлеров: денежный поток, CapEx и 4-уровневый долг ($ млрд)",
+      "hyperscalersSubtitle": "Выручка TTM ${{ttmRevenueUsdB0}} млрд · CapEx/D&A {{ttmCapexToDa}}× · гарантии NVDA +${{nvdaBackstopsUsdB0}} млрд отдельно",
+      "hyperscalersAria": "Столбчатая диаграмма операционного потока, CapEx, FCF и 4-уровневого долга 5 гиперскейлеров",
+      "sourceBadge": "Линза 06 · Капитал",
+      "pastCyclesLegend": "Прошлые циклы инфраструктуры",
+      "ongoingLegend": "Стройка ИИ (текущий цикл)",
+      "ongoingLabel": "ИИ (4,5 года · 2,19% ВВП)",
+      "xAxisUsefulLife": "Срок службы активов (лет)",
+      "yAxisCapexGdp": "CapEx % ВВП",
+      "yAxisBillions": "$ млрд",
+      "usdBillionsSeries": "Млрд USD",
+      "tbdOngoing": "ещё идёт",
+      "notAvailable": "н/д",
+      "unresolved": "не завершено",
+      "yearsUnit": "лет",
+      "gdpUnit": "ВВП",
+      "tooltipUsefulLife": "Срок службы активов",
+      "tooltipPeakCapex": "Пик CapEx",
+      "tooltipDrawdown": "Просадка сектора",
+      "tooltipCape": "Пик Shiller CAPE",
+      "tooltipMacroLag": "Макро-лаг",
+      "hyperscalerCategories": [
+        "Опер. поток",
+        "CapEx (TTM)",
+        "CapEx (кварт. год)",
+        "FCF (TTM)",
+        "FCF − SBC",
+        "FCF (кварт. год)",
+        "Ур. 1 Долг",
+        "Ур. 2 Баланс",
+        "Ур. 3 Аренда",
+        "Ур. 4 Номинал"
+      ],
+      "cycles": {
+        "uk-railways-1840s": "Ж/д Британии (1847)",
+        "electrification-1890s": "Электричество (1929)",
+        "radio-rca-1920s": "Радио / RCA (1929)",
+        "dotcom-telecom-1995": "Доткомы и оптика (2000)",
+        "genomics-biotech-2000": "Геномика (2000)",
+        "cleantech-solar-2008": "Cleantech 1.0",
+        "av-hype-2015": "Беспилотники (волна 1)",
+        "ai-cycle-2022-present": "Стройка ИИ (сейчас)"
+      }
+    },
+    "moravec": {
+      "title": "Обратный закон Моравека: почему древние навыки сложнее для ИИ (12 подсистем)",
+      "subtitle": "Диапазон 5,02 порядка (5 тыс. → 520 млн лет) · Спирмен ρ = +{{spearmanRho}} · p = {{oneSidedP}} · 2-факт. R² = {{twoFactorR2}}",
+      "ariaLabel": "Диаграмма рассеяния эволюционного возраста 12 подсистем мозга против доминирования человека или ИИ",
+      "sourceBadge": "Линза 10 · Когниция",
+      "physicalLegend": "Физические / телесные контуры (6)",
+      "symbolicLegend": "Символические / перцептивные контуры (6)",
+      "xAxisAge": "Эволюционный возраст (log₁₀ лет назад)",
+      "yHumanDominant": "Человек\nдоминирует",
+      "yAiDominant": "ИИ\nдоминирует",
+      "yMixed": "Смешанно",
+      "millionYearsSuffix": " млн лет",
+      "thousandYearsSuffix": " тыс. лет",
+      "yearsUnit": "лет",
+      "axisTick10k": "10 тыс.",
+      "axisTick100k": "100 тыс.",
+      "axisTick1m": "1 млн",
+      "axisTick10m": "10 млн",
+      "axisTick100m": "100 млн",
+      "axisTick1b": "1 млрд",
+      "statusHuman": "Доминирует человек",
+      "statusAi": "Доминирует ИИ",
+      "statusMixed": "Смешанно / переходный",
+      "tooltipAge": "Эволюционный возраст",
+      "tooltipStatus": "Статус",
+      "tooltipRatio": "Макс. отношение скорости",
+      "subsystems": {
+        "sub-chemosensory-olfaction-gustation": "Обоняние и вкус",
+        "sub-vestibular-balance-gyroscope": "Баланс (вестибулярный)",
+        "sub-affective-threat-salience": "Угрозы и эмоции",
+        "sub-auditory-spatial-acoustic": "Пространственный слух",
+        "sub-hippocampal-spatial-map": "Карта пространства",
+        "sub-somatosensory-proprioception-hand": "Осязание и рука",
+        "sub-vision-ventral-object-face": "Объекты и лица",
+        "sub-vision-dorsal-intuitive-physics": "Действие и физика",
+        "sub-spoken-language-perisylvian": "Устная речь",
+        "sub-inner-speech-articulatory-loop": "Внутренняя речь",
+        "sub-written-text-vwfa-reading": "Чтение и письмо",
+        "sub-symbolic-formal-math-reasoning": "Математика и логика"
+      }
+    },
+    "regimes": {
+      "title": "Пять конкурирующих сценариев ИИ — предрегистрированные оценки (2030 и 2040)",
+      "subtitle": "Взаимоисключающие вероятности дают в сумме 100% · усы показывают интервал неопределённости · проверка по Brier score (E5)",
+      "ariaLabel": "Сравнение вероятностей пяти сценариев будущего ИИ (режимы A–E) к 2030 и 2040 годам",
+      "sourceBadge": "Линзы 07 и 14",
+      "legend2030": "К 2030 г.",
+      "legend2040": "К 2040 г.",
+      "whisker2030": "Интервал 2030",
+      "whisker2040": "Интервал 2040",
+      "tooltip2030": "Вероятность 2030",
+      "tooltip2040": "Вероятность 2040",
+      "regimeLabels": {
+        "A": "A · Быстрый взлёт",
+        "B": "B · Неровный инструмент",
+        "C": "C · Несколько волн",
+        "D": "D · Физические пределы",
+        "E": "E · Сброс пузыря"
+      }
+    },
+    "archetypes": {
+      "switchHint": "Без единого сводного балла — все 4 опоры показаны раздельно (pooledArchetypeScore: null):",
+      "tradeoffTab": "Ров vs Владение",
+      "pillarsTab": "4 опоры (1–5)",
+      "tradeoffTitle": "9 пост-ИИ архетипов продукта: прочность рва против владения пользователя",
+      "tradeoffSubtitle": "Размер точки = защита дистрибуции/CAC · выжило {{analogSurvivorCount}}/{{analogTotalCount}} аналогов · тонкая обёртка одна в углу [1,1,1,1]",
+      "tradeoffAria": "Диаграмма рассеяния 9 архетипов программного бизнеса по суверенитету владения и прочности некодового рва",
+      "pillarsTitle": "9 пост-ИИ архетипов продукта: профиль по 4 опорам защиты (1–5)",
+      "pillarsSubtitle": "Ни один архетип не побеждает сразу по всем 4 осям — выбирайте осознанно между рвами и суверенитетом",
+      "pillarsAria": "Горизонтальная столбчатая диаграмма 4 отдельных оценок защиты (1–5) для 9 архетипов",
+      "sourceBadge": "Линза 13 · Архетипы",
+      "viableLegend": "Жизнеспособные архетипы (8)",
+      "controlLegend": "Негативный контроль (ловушка)",
+      "controlPointLabel": "Тонкая обёртка [1,1,1,1]",
+      "xAxisOwnership": "Суверенитет владения пользователя (1–5)",
+      "yAxisMoat": "Некодовый ров (1–5)",
+      "seriesCodeInsulation": "Защита от кода",
+      "seriesNonCodeMoat": "Некодовый ров",
+      "seriesOwnership": "Владение",
+      "seriesDistribution": "Дистрибуция / CAC",
+      "tooltipNonCodeMoat": "Некодовый ров",
+      "tooltipOwnership": "Владение",
+      "tooltipCodeInsulation": "Защита от кода",
+      "tooltipDistribution": "Дистрибуция / CAC",
+      "tooltipHorizon": "Горизонт пика",
+      "tooltipAnalogs": "Выжило аналогов",
+      "archetypes": {
+        "arch-embedded-transaction-rail": "Платёжный контур",
+        "arch-regulated-liability-verification": "Регуляторная верификация",
+        "arch-physical-hardware-coupled": "Софт + железо",
+        "arch-proprietary-data-system-of-record": "Система учёта (SoR)",
+        "arch-human-trust-curated-network": "Сеть доверия",
+        "arch-open-core-protocol-runtime": "Open-Core протокол",
+        "arch-local-first-sovereign-owned": "Local-First (владение)",
+        "arch-outcome-priced-vertical-agent": "Вертикальный агент",
+        "arch-thin-ai-wrapper-crud-control": "Тонкая обёртка (контроль)"
+      }
+    }
+  },
+  "entities": {
+    "chokepoints": [
+      {
+        "node": "EUV-литография",
+        "ownerRegion": "Нидерланды / Германия (ASML, Zeiss, TRUMPF)",
+        "shareLabel": "95,05% вне Китая (H100e)",
+        "leadTime": "24–60 мес. остановки новых станков",
+        "chinaStatus": "Только прототипы (отставание 8–15 лет)"
+      },
+      {
+        "node": "Передовые фабрики (Foundry)",
+        "ownerRegion": "Тайвань (TSMC N5/N4/N3 + CoWoS)",
+        "shareLabel": "96,29% мирового H100e (Q2 2026)",
+        "leadTime": "24–84 мес. при тяжёлом сбое",
+        "chinaStatus": "SMIC — 3,71% мировой доли"
+      },
+      {
+        "node": "Архитектура ИИ-ускорителей",
+        "ownerRegion": "США (NVIDIA против TPU / Trainium)",
+        "shareLabel": "66,26% H100e / 81,13% расходов",
+        "leadTime": "Общая воронка TSMC + HBM",
+        "chinaStatus": "CloudMatrix 384 (2,94× хуже плотность)"
+      },
+      {
+        "node": "HBM-память и подложки",
+        "ownerRegion": "Южная Корея / Япония (SK hynix, Micron, Ajinomoto)",
+        "shareLabel": "~95%+ ABF; маржа HBM 72–87%",
+        "leadTime": "18–36 мес. на новую фабрику",
+        "chinaStatus": "Отставание 1–3 поколения"
+      },
+      {
+        "node": "Энергооборудование и трансформаторы",
+        "ownerRegion": "Глобально (GEV, Siemens, Hitachi, Vertiv)",
+        "shareLabel": "Очереди раскуплены ($196,7B RPO GEV)",
+        "leadTime": "3–7 лет очередь к сети",
+        "chinaStatus": "Лидер по себестоимости"
+      },
+      {
+        "node": "Галлий, германий и магниты NdFeB",
+        "ownerRegion": "Китай (переработка и рафинирование)",
+        "shareLabel": "99% галлия · ~90% магнитов NdFeB",
+        "leadTime": "5–10 лет от рудника до магнита",
+        "chinaStatus": "Доминирующий экспортёр (рычаг)"
+      }
+    ],
+    "tripwires": {
+      "fcst-pre-capex-raise-5d-penalty-2027": "Рост CapEx наказывается падением акций за 5 дн.",
+      "fcst-pre-hyperscaler-capex-cut-15pct-2028": "Сокращение CapEx гиперскейлеров ≥15%",
+      "fcst-pre-sdh100rt-sub150-life-cut-2028": "Спот H100 <$1.50 сокращает срок амортизации",
+      "fcst-pre-neocloud-spv-stress-hy600-2029": "Спред HY для neocloud / SPV ≥600 б.п.",
+      "fcst-pre-cape-compress-30pct-sp500dd-2029": "Сжатие CAPE на ≥30% (просадка S&P 500)",
+      "fcst-pre-ai-profit-clears-gpu-depr-2030": "Прибыль от ИИ перекрывает амортизацию GPU",
+      "fcst-pre-regime-e-2030": "Режим E (сброс пузыря / пауза)",
+      "fcst-pre-regime-e-2040": "Сохранение эффекта режима E (2040)"
+    },
+    "unlocks": {
+      "fcst-pre-wave3-enterprise-zdr-persist-2029": "Корпоративный ZDR блокирует обучение на данных",
+      "fcst-pre-p11-per-seat-ndr-le105pct-2028": "NDR моделей per-seat держится ≤105%",
+      "fcst-pre-us-auto-replacement-25pct-2035": "Доля роботов в автопроме США ≥25%",
+      "fcst-pre-p11-per-seat-ev-discount-15pct-2028": "Дисконт оценки per-seat SaaS ≥15%",
+      "fcst-pre-us-warehouse-replacement-20pct-2035": "Доля роботов на складах США ≥20%",
+      "fcst-pre-ai-profit-clears-gpu-depr-2030": "Прибыль от ИИ перекрывает амортизацию GPU",
+      "fcst-pre-metr-h80-40h-2030": "Горизонт METR (80% надёжности) достигает 40 ч",
+      "fcst-pre-p11-agentforce-outcome-50pct-2028": "Оплата за результат ≥50% выручки Agentforce",
+      "fcst-pre-workarena-l3-85pct-2029": "Корпоративный WorkArena L3 ≥85%",
+      "fcst-pre-pi-residual-asr-sub010pct-2028": "Остаточный успех prompt-injection <0.1025%",
+      "fcst-pre-tesla-optimus-20k-week-2028": "Optimus выходит на 20 тыс. роботов/неделю"
+    },
+    "archetypes": {
+      "arch-embedded-transaction-rail": {
+        "shortName": "Платёжный контур",
+        "risk": "Регуляторный комплаенс, фрод и риск блокировки со стороны банков-спонсоров."
+      },
+      "arch-regulated-liability-verification": {
+        "shortName": "Регуляторная верификация",
+        "risk": "Ошибки верификации или автоматизация сертификации могут сжать премию."
+      },
+      "arch-physical-hardware-coupled": {
+        "shortName": "Софт + железо",
+        "risk": "Долгие циклы железа, тарифы и узкие места поставок."
+      },
+      "arch-proprietary-data-system-of-record": {
+        "shortName": "Система учёта (SoR)",
+        "risk": "Сдвиг на открытые lakehouse-слои и давление на выручку от мест (seats)."
+      },
+      "arch-human-trust-curated-network": {
+        "shortName": "Сеть доверия",
+        "risk": "Слом доверия и отток трафика при наплыве синтетического спама."
+      },
+      "arch-open-core-protocol-runtime": {
+        "shortName": "Open-Core протокол",
+        "risk": "Крупные облака могут бесплатно переупаковать открытое ядро."
+      },
+      "arch-local-first-sovereign-owned": {
+        "shortName": "Local-First (владение)",
+        "risk": "Расходы на облачные токены ИИ и сложность синхронизации/шаринга."
+      },
+      "arch-outcome-priced-vertical-agent": {
+        "shortName": "Вертикальный агент",
+        "risk": "Поглощение функций базовыми лабораториями и рост стоимости проверки."
+      },
+      "arch-thin-ai-wrapper-crud-control": {
+        "shortName": "Тонкая обёртка",
+        "risk": "Нет рвов: копируется за выходные, ~23% удержание ниже $50/мес."
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch-01-progress",
+      "num": "01",
+      "title": "Как на самом деле развивался ИИ (2017–2026) — без хайпа",
+      "kicker": "Модели действительно стали умнее и шокирующе дешевле за ответ — но сложная реальная работа всё ещё спотыкается о детали, а чистый интернет для обучения быстро иссякает.",
+      "isFlagship": false,
+      "lenses": ["Линза 01", "Линза 02", "Линза 03", "Линза 04", "Линза 05"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Представьте современный ИИ как студента, готовящегося к экзаменам. С 2017 по 2023 год лаборатории в основном давали ему **стол побольше и побольше книг** (вычислительные мощности и тексты из интернета). С 2024 года заработал второй приём: студенту разрешили **остановиться, набросать черновик и перепроверить решение перед ответом** — это называют *вычислениями во время ответа* (test-time compute) и обучением с проверяемым результатом (RLVR). В итоге прогресс двигают четыре рычага: железо, алгоритмы, данные и время на обдумывание. [lens:Линза 01|/lens/01-progress?view=eci|Кривые Epoch Capabilities Index и 4-факторный рост]",
+            "По сводной шкале возможностей Epoch Capabilities Index (ECI) фронтир вырос с **{{eciStart}}** в начале 2023 года до **{{eciLatest}}** к {{eciLatestDate}}. Но ещё поразительнее то, что случилось с *ценой*: то же самое качество уровня раннего GPT-4 (`ECI ≥ 120`) подешевело с **${{firstUsdM}}** за миллион токенов до **${{latestAllHostUsdM}}** по всем хостерам — обвал в **{{dropFactorAllHostX}}×** (и в **{{dropFactorMajorCloudX}}×** только на крупных облаках). Это как если бы авиабилет за $37 за три с половиной года упал в цене до четырёх центов. [src:src-litellm-prices-2026-q4|src-litellm] [src:src-epoch-notable-ai-models-2026-12-24|src-epoch]",
+            "Параллельно произошли два тихих сдвига. Во-первых, **исчезла прозрачность**: доля чисто университетских моделей на фронтире упала с **{{academicStartPct}}%** до **{{academicEndPct}}%**, а лишь **{{disclosure2026Pct}}%** заметных моделей 2026 года вообще раскрывают объём вычислений на обучение. Во-вторых, пересыхает открытый веб: автоматические боты уже создают **{{htmlBotSharePct}}%** HTML-трафика, месячный поток человеческих вопросов на Stack Overflow обрушился на **{{soMonthlyCollapsePct}}%** (при росте GitHub выше **{{github2026M}} млн** новых репозиториев в год), доля пригодных страниц в Common Crawl снизилась на **{{ccYieldDropPpAbs}} п.п.** до **{{ccLatestUsableYieldPct}}%**, а открытой лицензией покрыто лишь **{{oaPermissivePct}}%** научных текстов. [src:src-common-crawl-statistics-2026|src-common-crawl] [src:src-cloudflare-radar-yir-2026|src-cloudflare]",
+            "Нехватка свежих данных толкает лаборатории к **агентам управления компьютером** — софту, который смотрит на экран и кликает вместо сотрудника. Но ошибки в длинных цепочках перемножаются: если каждый шаг успешен в 90% случаев, то на 20 шагах шанс пройти путь без сбоя падает до 12%. Поэтому корпоративный бенчмарк `WorkArena L3` держится на уровне всего **{{workArenaL3Pct}}%**, даже когда короткие потребительские демо выглядят идеально. [lens:Линза 05|/lens/05-corpora?tab=fields|Корпуса и приватность Wave 3]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Падение цены (ECI ≥ 120)",
+              "value": "{{dropFactorAllHostX}}×",
+              "caption": "${{firstUsdM}} → ${{latestAllHostUsdM}} за 1 млн токенов ({{dropFactorMajorCloudX}}× крупные облака)",
+              "tag": "Линза 03 · LiteLLM/OpenRouter",
+              "accent": "accent"
+            },
+            {
+              "label": "Рост фронтира ECI",
+              "value": "{{eciStart}} → {{eciLatest}}",
+              "caption": "По {{modelsTotal}} моделям ({{disclosure2026Pct}}% раскрывают FLOPs в 2026)",
+              "tag": "Линза 01 · Epoch AI",
+              "accent": "primary"
+            },
+            {
+              "label": "Обвал Stack Overflow",
+              "value": "{{soMonthlyCollapsePct}}%",
+              "caption": "Месячные вопросы людей упали; боты достигли {{htmlBotSharePct}}% HTML-трафика",
+              "tag": "Линза 05 · Слопификация",
+              "accent": "error"
+            },
+            {
+              "label": "Корпоративные GUI-агенты",
+              "value": "{{workArenaL3Pct}}%",
+              "caption": "Надёжность WorkArena L3 на длинных сценариях против демо",
+              "tag": "Линза 05 · Wave 3",
+              "accent": "warning"
+            }
+          ]
+        },
+        { "kind": "chart", "chartId": "progress", "hydration": "load" },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "«ИИ-инструменты автоматически резко ускоряют каждого опытного разработчика».",
+              "reality": "В рандомизированном исследовании METR на зрелых open-source репозиториях опытные разработчики работали на 18,8% медленнее с ИИ — хотя им казалось, что они на 20% быстрее. Время съедают контекст и проверка.",
+              "proofLabel": "METR RCT",
+              "proofHref": "/lens/04-timeline?tab=sources&q=src-metr-oss-dev-rct-early-2025"
+            },
+            {
+              "myth": "«Open-source ИИ навсегда отстаёт от закрытых лабораторий на годы».",
+              "reality": "Разрыв шёл по U-кривой: 13,2 месяца в 2024 году, спад до 4,3–5,7 месяца на волне DeepSeek-R1 в начале 2025-го, затем возврат к 6,7–8,0 месяцам в 2026 году — плюс ещё 4–9 месяцев до запуска на домашних GPU.",
+              "proofLabel": "Линза 03",
+              "proofHref": "/lens/03-economics?tab=proliferation"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "На новых проектах ускорение реально",
+              "detail": "В задачах с нуля и шаблонном коде с хорошими тестами контролируемые исследования по-прежнему фиксируют ускорение +26%…+56%. Замедление −18,8% относится именно к сложным зрелым базам кода."
+            },
+            {
+              "headline": "Синтетические песочницы частично обходят дефицит веба",
+              "detail": "Проверяемые среды для кода и математики плюс оплачиваемые команды экспертов позволяют генерировать свежие обучающие сигналы даже при стагнации открытых блогов."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 01 · Прогресс", "href": "/lens/01-progress?view=eci", "description": "Фронтир ECI, структурные сломы и горизонты METR." },
+            { "label": "Линза 03 · Экономика", "href": "/lens/03-economics?tab=deflation", "description": "Кривые цена/качество и задержка открытых весов." },
+            { "label": "Линза 05 · Корпуса", "href": "/lens/05-corpora?tab=fields", "description": "Упадок веба, 28 научных областей и реестр E1–E5." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-02-physical",
+      "num": "02",
+      "title": "Физические стены",
+      "kicker": "На экране смартфона ИИ кажется невесомым, но за каждым запросом стоит бетонный завод с энергопотреблением целого города, зависящий от крошечной горстки фабрик на планете.",
+      "isFlagship": false,
+      "lenses": ["Линза 06 · Инфра и геополитика"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Слово «облако» маскирует одну из самых тяжёлых физических цепочек поставок в истории. Подстанцию, градирню или 350-тонный трансформатор нельзя скачать из интернета. Из **{{dcCampusCount}} крупнейших кампусов ИИ** в нашей базе **{{constrainingCampusCount}} ({{constrainingGw}} ГВт)** уже упёрлись в моратории на зонирование, локальные протесты или тарифные решения — подключение гигаватта GPU к сети занимает **3–7 лет**, тогда как сами чипы устаревают примерно за 4,5 года. [lens:Линза 06 · Инфра|/lens/06-macro?section=infra|Дата-центры и очереди в сети]",
+            "Ещё тревожнее хрупкость цепочки чипов. Представьте небоскрёб на **{{spofNodeCount}} единственных болтах** без запасных копий. Одна голландская компания (ASML) контролирует **95,05%** передовых вычислений вне Китая; одна тайваньская фабрика (TSMC) производит **96,29%** мировых мощностей H100e на острове, который импортирует более 94% энергии и хранит лишь **10–11 дней запасов СПГ**. Наша 5-кластерная модель оценивает 4-летнюю вероятность (2027–2030) тяжёлого глобального сбоя кремния в **{{shockFourYrLowPct1}}%–{{shockFourYrHighPct1}}%**. [src:src-asml-20f-fy2025|src-asml] [src:src-tsmc-20f-fy2025|src-tsmc]",
+            "Тем временем экспортные ограничения США дали двойной эффект в отношении Китая. По *железу* Китай вырастил внутренний кремний в **{{chinaDomesticMultipleX}}×**, но всё равно держит лишь **3,71%** мирового H100e и **{{chinaModels165Plus}} моделей** в ультра-фронтире `ECI 165+`. По *экономике* китайские лаборатории превратили открытые веса в ценовое оружие, сбив цены платных API в **8,77×–40,32×** внутри диапазона `ECI 125–165` и сжимая маржу западных игроков снизу. [src:src-p704-deepseek-api-pricing|src-deepseek]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Доля TSMC",
+              "value": "96.29%",
+              "caption": "Мирового H100e (Q2 2026) выпускается на одном островном кластере",
+              "tag": "Линза 06 · 19 узлов DAG",
+              "accent": "error"
+            },
+            {
+              "label": "Монополия ASML EUV",
+              "value": "95.05%",
+              "caption": "Передовых чипов вне Китая зависят от одного производителя литографии",
+              "tag": "Линза 06 · Аудит SPOF",
+              "accent": "warning"
+            },
+            {
+              "label": "Рост кремния Китая",
+              "value": "{{chinaDomesticMultipleX}}×",
+              "caption": "До 3,71% мировой доли · {{chinaModels165Plus}} моделей в ECI 165+",
+              "tag": "Линза 06 · Геополитика",
+              "accent": "info"
+            },
+            {
+              "label": "Риск сбоя (4 года)",
+              "value": "{{shockFourYrLowPct}}–{{shockFourYrHighPct}}%",
+              "caption": "Оценка E5 (2027–2030) по 5 связанным кластерам рисков",
+              "tag": "Линза 06 · Шоки",
+              "accent": "secondary"
+            }
+          ]
+        },
+        {
+          "kind": "data_table",
+          "tableId": "chokepoints",
+          "headers": ["Узкое место", "Регион концентрации", "Доля / масштаб", "Срок восстановления", "Параллельный стек Китая"]
+        },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "«Экспортный контроль полностью заморозил китайский ИИ».",
+              "reality": "Он ограничил ультра-фронтир (0 китайских моделей выше ECI 165), но внутреннее производство выросло в 25,99×, а открытые модели вроде DeepSeek и Qwen роняют цены западных API в 8,8–40,3 раза в среднем и высоком сегментах.",
+              "proofLabel": "Линза 06 · Китай",
+              "proofHref": "/lens/06-macro?section=geopolitics"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Цепочки поставок постепенно адаптируются",
+              "detail": "Кастомные ASIC (Google TPU и AWS Trainium) уже закрывают 24,55% H100e за 9,07% бюджета; TSMC Arizona N4 вышла на паритет выхода годных; после урагана Хелен кварц Spruce Pine перезапустили за 14–27 дней без остановки пластин."
+            },
+            {
+              "headline": "Взаимное сдерживание снижает вероятность худшего сценария",
+              "detail": "Китай сам зависит от тайваньских фабрик («обратный кремниевый щит»), а временные перемирия по сырью и переработка металлов смягчают резкие эмбарго."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 06 · Инфра и SPOF", "href": "/lens/06-macro?section=infra", "description": "Интерактивный граф 19 узлов, очереди сетей и запреты." },
+            { "label": "Линза 06 · Геополитика", "href": "/lens/06-macro?section=geopolitics", "description": "Стек США–Китай, оборонный пол и суверенный долг." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-03-bubble",
+      "num": "03",
+      "title": "ИИ — это пузырь? И если да, когда и как он может лопнуть?",
+      "kicker": "Короткий ответ: технология на 100% реальна — И при этом в капитальном цикле есть измеримые хрупкости пузыря, не похожие на железные дороги или оптику из-за срока жизни GPU ~4,5 года.",
+      "isFlagship": true,
+      "lenses": ["Линза 06 · Капитал", "Линза 07 · Прогнозы", "Линза 14 · Синтез"],
+      "blocks": [
+        { "kind": "subheading", "text": "1. Технология может быть настоящей — и всё равно перегретым пузырём" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "В спорах про «пузырь ИИ» стороны часто говорят о разном. Скептики показывают оценки и круговые сделки, оптимисты — миллионы довольных пользователей. История говорит, что **правы могут быть оба одновременно**. Британская железнодорожная мания (1847) вложила **5,0% ВВП** в рельсы и изменила мир — но акции дорог рухнули на **−66%**. Электрификация (1929) и телеком-оптика (2000) навсегда перестроили экономику — и всё же инвесторы потеряли **−80%…−85%**, когда мощностей построили слишком много и слишком рано. [src:src-perez-technological-revolutions-2002|src-perez]",
+            "Текущая стройка ИИ достигла около **2,19% ВВП США** по пиковым капзатратам, коэффициент Shiller CAPE коснулся **{{shillerCapePeak}}** (#2 значение за всю историю США после 44,20 в 2000 году; сейчас **{{shillerCapeLatest}}**, избыточная доходность всего **{{excessCapeYieldPct}}%**), а топ-10 акций S&P 500 держат **38%–41%** индекса. [src:src-shiller-ie-data-2026|src-shiller]"
+          ]
+        },
+        { "kind": "subheading", "text": "2. Скрытая хрупкость: GPU стареют как молоко, а не как рельсы" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Когда лопнул пузырь телекомов в 2001 году, компании обанкротились — *но стекло в земле пролежало 25+ лет*, дав дешёвую дорогу Google и Netflix. С ИИ-чипами иначе: их реальный экономический срок жизни ближе к **4,5 годам** (а часть серверов списывают за 3–6 лет). Это как взять большой кредит на флот гоночных машин, которые устареют раньше выплаты долга.",
+            "Этот тикающий счётчик уже виден на живом рынке аренды: на CoreWeave спотовые цены стоят на **−63,6%…−71,3% ниже** прайса по запросу (B300 −71,3%, A100 −67,5%), а AWS снизила тарифы на H100/A100 на **−25%…−44%**. Тем временем пять гиперскейлеров потратили **${{ttmCapexUsdB1}}B** TTM CapEx — в **{{ttmCapexToDa}}×** больше текущей амортизации (${{ttmDaUsdB1}}B) — и вышли на годовой темп **${{latestQAnnCapexUsdB1}}B** в последнем квартале. Свободный денежный поток сжался до **+${{ttmFcfUsdB1}}B** (**−${{ttmSbcAdjFcfUsdBAbs1}}B** после выплат акциями и **−${{latestQAnnFcfUsdBAbs1}}B** в пересчёте на год по последнему кварталу). [src:src-silicon-data-gpu-indices-2026|src-gpu-spot]",
+            "Сверху лежат три важных бухгалтерских слоя: (1) **забалансовая аренда и SPV** поднимают обязательства большой пятёрки с **${{tier1DebtUsdB0}}B** (Уровень 1, {{tier1ToEbitda}}× EBITDA) до **${{tier3Pv70UsdB0}}B** (Уровень 3 PV70, {{tier3Pv70ToEbitda}}×) и **${{tier4NominalUsdB0}}B** номинально ({{tier4NominalToEbitda}}×) плюс **${{netOffBsPoolUsdB1}}B** чистых забалансовых гарантий; (2) **круговое финансирование** ({{circularPoolCount}} крупных петель «инвестиции в обмен на облако»); и (3) **концентрация клиентов** (у NVIDIA **+${{nvdaBackstopsUsdB0}}B** непересекающихся гарантий поверх баланса). Чтобы окупить весь этот кремний, индустрии нужно примерно **${{revenueHurdleLowT}}T–${{revenueHurdleHighT}}T в год** конечной выручки ({{revenueHurdleLowPctGdp}}%–{{revenueHurdleHighPctGdp}}% ВВП США). [src:src-nvidia-10q-q3-fy2027|src-nvda-10q] [src:src-oracle-10q-q2-fy2027|src-orcl-10q]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "CapEx топ-5 гиперскейлеров",
+              "value": "${{ttmCapexUsdB0}}B",
+              "caption": "TTM ({{ttmCapexToDa}}× D&A) · темп последнего квартала ${{latestQAnnCapexUsdB0}}B/год",
+              "tag": "SEC EDGAR XBRL · TTM",
+              "accent": "warning"
+            },
+            {
+              "label": "Лестница долга (4 уровня)",
+              "value": "${{tier1DebtUsdB0}}B → ${{tier4NominalUsdB0}}B",
+              "caption": "{{tier1ToEbitda}}× прямой долг против {{tier3Pv70ToEbitda}}× PV70 / {{tier4NominalToEbitda}}× номинал",
+              "tag": "Аудит ASC 810 / 842",
+              "accent": "error"
+            },
+            {
+              "label": "Планка выручки ИИ",
+              "value": "${{revenueHurdleLowT}}–${{revenueHurdleHighT}}T",
+              "caption": "Годовая выручка для окупаемости ({{revenueHurdleLowPctGdp}}%–{{revenueHurdleHighPctGdp}}% ВВП)",
+              "tag": "Линза 06 · Спрос",
+              "accent": "primary"
+            },
+            {
+              "label": "Перелом терпения 2026",
+              "value": "{{raised2026Mean5d}}% vs +{{maintained2026Mean5d}}%",
+              "caption": "Реакция за 5 дн.: рост CapEx (n={{raised2026N}}) vs удержание (n={{maintained2026N}}), p={{perm5dP}}",
+              "tag": "Отчётность за квартал",
+              "accent": "secondary"
+            }
+          ]
+        },
+        { "kind": "chart", "chartId": "bubble", "hydration": "visible" },
+        { "kind": "subheading", "text": "3. Тест 2001 против 2008: обвал акций или банковский кризис?" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "В **2001 году** упали техно-акции — больно для инвесторов и стартапов, но банки устояли. В **2008 году** долг внутри банков заморозил кредиты для всех. По нашим данным ИИ находится в **гибридном режиме**: ядро из пяти гиперскейлеров по-прежнему генерирует **${{ttmOcfUsdB0}}B/год** операционного потока — это куда ближе к богатому на кэш 2001 году, чем к 2008-му.",
+            "Хрупкость в стиле 2008 года прячется на *периферии*: около **${{debtEnd2025UsdT}}T → ~${{debtMid2026UsdT}}T** публичного ИИ-долга, **${{bankNbfiUsdT}}T** банковских линий небанковским кредиторам, **${{insurerNontradUsdB}}B** нетрадиционных обязательств страховщиков, **{{capitalWedgeX}}× разрыв требований к капиталу** между США (NAIC) и ЕС (Solvency II) и закредитованные neocloud-игроки вроде CoreWeave (**${{coreweaveDebtUsdB}}B** долга и стена погашений **${{coreweave2027WallUsdB}}B** в 2027 году). Пока что публичный кредит спокоен (HY OAS **{{hyOasBps}} б.п.**, IG OAS **{{igOasBps}} б.п.**), фонды частного кредита держат ~**{{owlPermCapitalPct}}%** постоянного капитала (Blue Owl), страховщики защищены штрафами за выход **{{atheneSurrenderPct}}%** (Athene), а стресс-тест BIS даёт умеренный удар ~**{{lifeInsurerHitPct}}%** по капиталу страховщиков США (и выше **{{lifeInsurerP90Pct}}%** только в хвосте 90-го перцентиля). [src:src-bis-bulletin-143-2026|src-bis-143] [src:src-fed-fsr-2026-05-leverage|src-fed-fsr] [src:src-coreweave-10q-q3-2026|src-crwv-10q]"
+          ]
+        },
+        { "kind": "subheading", "text": "4. Почему пузырь может НЕ лопнуть (сильный аргумент быков)" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Честный анализ даёт слово быкам. Big Tech финансирует большую часть стройки из собственных денежных машин, а не чистых долгов. **30%–50%** CapEx уходит в 20–30-летние здания, землю и электросети. *Парадокс Джевонса* работает: дешёвые токены заставляют агентов сжигать в разы больше вычислений на задачу. И наконец, работает частичный **оборонный пол (SIPRI)**: мировые военные расходы достигли **${{sipriGlobal2025T}}T** ({{sipriToCapexX}}× FY25 CapEx) — правда, не стоит его раздувать: раскрытый бюджет США на ИИ и DARPA пока составляет лишь **${{usAiDarpaUsdB}}B** (**{{usSharePct}}%** от CapEx гиперскейлеров, или **{{globalSharePct}}%** глобально с учётом союзников и Китая). [src:src-p703-sipri-milex-v1-2-xlsx|src-sipri]"
+          ]
+        },
+        { "kind": "subheading", "text": "5. Когда и как он может лопнуть? (Наблюдаемые трипвайры, а не даты из хрустального шара)" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Никто не способен честно назвать точную дату обвала на календаре. Но данные показывают **окно давления**: завершённые инфраструктурные бумы в среднем длились **18 кварталов** (диапазон 10–26) до разворота, а цикл ИИ идёт уже **16 кварталов**. Это ставит **2026–2030 годы** прямо внутрь зоны переваривания. Наша предрегистрированная оценка даёт **{{regimeE30}}%** (интервал {{regimeEBand30}}) на **Режим E (сброс пузыря / многолетняя пауза)** к 2030 году — наравне с «Неровным инструментом» (**{{regimeB30}}%**) и «Физическими пределами» (**{{regimeD30}}%**)."
+          ]
+        },
+        {
+          "kind": "data_table",
+          "tableId": "tripwires",
+          "title": "Наблюдаемые трипвайры (2027–2030) — академические индикаторы, не торговые сигналы",
+          "titleAccent": "warning",
+          "headers": ["Индикатор / прогноз", "Горизонт", "Оценка", "Интервал"]
+        },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "«Если ИИ — пузырь, значит технология бесполезна, как NFT».",
+              "reality": "Железные дороги (1847), электричество (1929) и оптоволокно (2000) изменили мир — и всё равно пережили просадки 66%–85%. Сброс капитала сжигает дорогой долг, но не саму технологию.",
+              "proofLabel": "Линза 06 · Пузыри",
+              "proofHref": "/lens/06-macro?section=capital"
+            },
+            {
+              "myth": "«ИИ гарантированно вызовет мировой банковский крах как в 2008 году».",
+              "reality": "Гиперскейлеры зарабатывают ${{ttmOcfUsdB0}}B/год оперпотока, спред HY равен {{hyOasBps}} б.п., а замкнутый капитал глушит панику в стиле 2008. Риск сидит в neocloud и SPV — ближе к 2001 году.",
+              "proofLabel": "BIS Bulletin 143",
+              "proofHref": "/lens/04-timeline?tab=sources&q=src-bis-bulletin-143-2026"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Спрос может обогнать амортизацию GPU",
+              "detail": "Если автономные агенты выведут рынок на >$1T/год прибыльной выручки к 2029–2030 годам, гиперскейлеры переварят текущий CapEx без глубоких списаний («мягкая посадка»)."
+            },
+            {
+              "headline": "A100 живёт дольше пессимистичного прогноза",
+              "detail": "Даже 6,5-летние A100 всё ещё сдаются в плюс (~$1.29–$1.72/час) при стоимости капитала 7%, сдвигая экономический износ дальше наивных 3 лет."
+            },
+            {
+              "headline": "Осторожность с малой выборкой отчётности",
+              "detail": "На Meta приходится 12 из 19 повышений прогноза CapEx за 2024–2026 годы — поэтому реакция акций за 5 дней (n=7 в 2026) это ранний сигнал, а не окончательный приговор."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 06 · Капитал и кредит", "href": "/lens/06-macro?section=capital", "description": "Лестница CapEx, спот GPU, SPV и история пузырей." },
+            { "label": "Линза 07 · Прогнозы", "href": "/lens/07-trajectories?section=forecasts", "description": "Все предрегистрированные трипвайры и Brier score." },
+            { "label": "Линза 14 · Синтез", "href": "/lens/14-synthesis?section=bayesian", "description": "Байесовская связь режима E с остальными кольцами." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-04-brains-robotics",
+      "num": "04",
+      "title": "Человеческий мозг против машин (почему ИИ пишет код, но путается в белье)",
+      "kicker": "Навыки, которые мы считаем «гениальностью» — математика, юриспруденция, шахматы — эволюционно самые молодые. То, что легко делает малыш, оттачивалось 500 миллионов лет.",
+      "isFlagship": false,
+      "lenses": ["Линза 08 · Роботы", "Линза 10 · Когниция"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Почему ИИ сдаёт экзамен на адвоката, но мучается с мятой футболкой? Биология объясняет это **обратным законом Моравека**. Чтению и письму всего **~5 300 лет** — мозг буквально перепрофилирует часть зрительной коры (*нейронная переработка* Деана), а речь человека идёт со скоростью ~39 бит/сек. Баланс, осязание, обоняние и интуитивная физика рук оттачивались **55–520 миллионов лет** и вшиты через *геномное бутылочное горлышко* (Задор). [src:src-p801-zador-2019|src-zador] [src:src-p801-dehaene-cohen-2007|src-dehaene]",
+            "На **{{subsystemCount}} рецензируемых подсистемах мозга** с разбросом возраста в **{{onsetSpanOom}} порядка** связь между древностью навыка и перевесом человека очень сильна (Спирмен `ρ = +{{spearmanRho}}`, точная перестановка `p = {{oneSidedP}}`; двухфакторный `R² = {{twoFactorR2}}`). При этом мозг тратит около **20 ватт** (тусклая лампочка), тогда как один передовой чип жжёт ~1 400 ватт — штраф в **{{powerPenaltyX}}×**.",
+            "Ровно этот разрыв объясняет хайп вокруг гуманоидов. Промышленные руки на заводах чувствуют себя отлично — **{{ifr2025Installs}}** установок за 2025 год (**{{ifr2025StockM}} млн** парк). А фактические поставки гуманоидов достигли лишь около **{{q32026Humanoids}}** — разрыв в **{{optimusGapX}}×** к заявлению Tesla о 20 000 роботах в неделю. Из **{{vlaCount}} моделей воплощённого ИИ (VLA)** лишь **{{vlaTeleopDisclosed}}** раскрывают часы телеуправления и **{{vlaInterventionDisclosed}} из {{vlaCount}}** публикуют долю вмешательств человека! При цене 2030 года (**${{usHumanoidTco2ShiftUsd}}/год** в 2 смены) гуманоид дешевле автосборщика в США (${{usAutoLoadedWageUsd}}/год), но *всё ещё дороже* китайского рабочего ($12.5k). [src:src-p503-tesla-10k-fy2025|src-tesla-10k] [src:src-p503-mp-materials-10k-fy2025|src-mp-mat]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Закон Моравека (12 систем)",
+              "value": "ρ = +{{spearmanRho}}",
+              "caption": "{{subsystemCount}} подсистем · разброс {{onsetSpanOom}} порядка · p = {{oneSidedP}}",
+              "tag": "Линза 10 · Нейронаука",
+              "accent": "primary"
+            },
+            {
+              "label": "Баланс 18 RCT",
+              "value": "{{rctPositive}}+ / {{rctNegative}}−",
+              "caption": "Одни и те же модели помогают в диалоге и ухудшают навыки без проверки",
+              "tag": "Линза 10 · 18 RCT",
+              "accent": "secondary"
+            },
+            {
+              "label": "Разрыв обещаний роботов",
+              "value": "{{optimusGapX}}×",
+              "caption": "~{{q32026HumanoidsK}} тыс. факта vs 20 тыс./нед. · {{vlaInterventionDisclosed}}/{{vlaCount}} раскрывают сбои",
+              "tag": "Линза 08 · IFR и SEC",
+              "accent": "warning"
+            },
+            {
+              "label": "Двойной удар по труду",
+              "value": "{{dualExposedWorkersM}} млн",
+              "caption": "В 3 профессиях США ({{physicalWorkersM}} млн физ.) · U-3: {{usU3Spof2035}}% (2035)",
+              "tag": "Линза 08 · 52 SOC",
+              "accent": "accent"
+            }
+          ]
+        },
+        { "kind": "chart", "chartId": "moravec", "hydration": "visible" },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "«ИИ либо делает всех гениями, либо гарантированно атрофирует мышление».",
+              "reality": "В 18 контролируемых испытаниях результат ровно 9+ против 9−: ИИ-репетиторы давали прирост +127%…+133%, а слепые автоответы снижали удержание и калибровку на −15…−39 п.п. Всё решает интерфейс.",
+              "proofLabel": "Линза 10 · RCT",
+              "proofHref": "/lens/10-cognition?section=prosthetics"
+            },
+            {
+              "myth": "«Роботы одинаково ударят по занятости во всех странах».",
+              "reality": "Стареющие Япония, Германия и Корея теряют работников и поглощают роботов при почти полной занятости; более молодые США сталкиваются с ростом безработицы (6,0% в 2035; 7,7% в 2040).",
+              "proofLabel": "Линза 08 · Dual-Front",
+              "proofHref": "/lens/08-robotics?section=dualfront"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Разреженные MoE-модели сокращают разрыв по энергии",
+              "detail": "На одном чипе GPU (без охлаждения дата-центра) модели вроде DeepSeek-R1 выдают 13,7 бит/Дж — выше речи всего мозга (1,96 бит/Дж), хотя плотные модели всё ещё отстают."
+            },
+            {
+              "headline": "Симуляция физики ускоряет робототехнику",
+              "detail": "NVIDIA GR00T N1 показала соотношение 9,4× синтетического видео к реальной телеоперации, а простые 2-степенные захваты (Agility Digit) уже перевезли >100 тыс. коммерческих коробов."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 10 · Когниция", "href": "/lens/10-cognition?section=moravec", "description": "Все 12 подсистем мозга, пропускная способность и 18 RCT." },
+            { "label": "Линза 08 · Робототехника", "href": "/lens/08-robotics?section=tco", "description": "Калькулятор TCO роботов и матрица 52 профессий." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-05-people-power",
+      "num": "05",
+      "title": "Люди, стимулы и равновесия власти",
+      "kicker": "Почему капитал в ИИ концентрируется в столь узком кругу — и почему обещания о безопасности мягчеют именно с ростом чеков? Публичные документы указывают на гонку стимулов, а не злодеев из кино.",
+      "isFlagship": false,
+      "lenses": ["Линза 09 · Люди", "Линза 11 · Эволюция"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Когда мы видим перевороты в советах директоров, хочется винить характеры. Вместо этого мы проверили только публичные записи — отчёты, интервью, перестановки — по **{{figureCount}} ключевым фигурам**, **{{edgeCount}} связям** и **{{stanceShiftCount}} сменам позиций** (строго по *правилу Голдватера*: никаких диагнозов и сплетен). Получился очень тесный мир: **{{giantComponentPct}}%** связанных западных лидеров сидят в одном гигантском графе, и **топ-5 узлов проводят {{top5HubFlowPct}}%** всех кратчайших путей. После расколов **{{splinterRecouplePct}}%** отколовшихся лидеров возвращались к тем же облачным и чиповым гигантам за 1–2 шага. [src:src-p604-wiki-removal-sam-altman|src-altman]",
+            "Слова расходятся с делами строго по деньгам. У академиков и госрегуляторов зафиксировано **{{academicReversalPct1}}%** прямых разворотов позиции, у хранителей физических узких мест — **{{hardwareStewardReversalPct1}}%**. У коммерческих руководителей — **{{commercialReversalPct}}%**, а у лидеров передовых ИИ-лабораторий — **{{frontierLeaderReversalPct}}%** (от открытости к закрытости, от жёстких пауз к декларациям). Параллельно **${{reverseAcquihireTotalUsdB}}B** прошли через сделки обратного найма (reverse-acquihire) в обход классических проверок слияний. [src:src-p606-oa-jensen-meckling-1976|src-jensen-meckling]",
+            "Эволюционная теория игр объясняет, почему эта гонка так живуча. В **{{neuromodLoopCount}} нейромодуляторных контурах** и **{{equilibriaCaseCount}} кейсах построения ниш** игроки борются не просто за выручку, а за статус и правила среды (*перформативное конструирование ниши*). Объяснение стимулов **не снимает** юридической или фидуциарной ответственности — оно лишь показывает, почему смена одного CEO редко останавливает гонку без внешнего контроля. [src:src-p901-schultz-1997|src-schultz]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Западный «тесный мир»",
+              "value": "{{giantComponentPct}}%",
+              "caption": "Связанных лидеров в 1 компоненте · топ-5 узлов несут {{top5HubFlowPct}}% потока",
+              "tag": "Линза 09 · {{edgeCount}} связей",
+              "accent": "secondary"
+            },
+            {
+              "label": "Возврат после расколов",
+              "value": "{{splinterRecouplePct}}%",
+              "caption": "Ушедшие лидеры за ≤2 шага снова связывались с теми же гигантами",
+              "tag": "Линза 09 · Граф",
+              "accent": "warning"
+            },
+            {
+              "label": "Разрыв разворотов позиции",
+              "value": "{{academicReversalPct}}% vs {{frontierLeaderReversalPct}}%",
+              "caption": "Академики/безопасность vs лидеры ИИ-лабов (все коммерч.: {{commercialReversalPct}}%)",
+              "tag": "Линза 09 · {{stanceShiftCount}} сдвигов",
+              "accent": "error"
+            },
+            {
+              "label": "Сделки reverse-acquihire",
+              "value": "${{reverseAcquihireTotalUsdB}}B",
+              "caption": "Лицензии за команды в обход классических антимонопольных слияний",
+              "tag": "Линза 11 · Равновесия",
+              "accent": "info"
+            }
+          ]
+        },
+        {
+          "kind": "pop_neuro_grid",
+          "title": "Разоблачённые мифы поп-нейронауки (точные формулировки · Линза 11)"
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Отдельные решения всё равно меняют траекторию",
+              "detail": "В тех же рыночных условиях NVIDIA заранее поставила на CUDA, TSMC запретила себе конкурировать с клиентами, DeepSeek выложила 29/29 открытых весов, а Anthropic создала траст LTBT."
+            },
+            {
+              "headline": "Структура ≠ оправдание",
+              "detail": "Понимание конкурентных ловушек помогает строить правила и антимонопольные барьеры, но не отменяет обязанностей советов директоров и требований закона."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 09 · Люди и сети", "href": "/lens/09-people?section=network", "description": "Интерактивный граф 59 лидеров, узлы и сдвиги позиций." },
+            { "label": "Линза 11 · Равновесия", "href": "/lens/11-evolutionary?section=simulator", "description": "Симулятор репликаторной динамики и 21 кейс." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-06-bottlenecks-futures",
+      "num": "06",
+      "title": "Самые жёсткие блокеры, прорывы и сценарии 2027–2040+",
+      "kicker": "Вместо гадания на одном будущем из фантастики мы отслеживаем 13 конкретных ограничений, реальные риски безопасности и пять конкурирующих миров с суммой вероятностей 100%.",
+      "isFlagship": false,
+      "lenses": ["Линза 07 · Траектории", "Линза 14 · Синтез"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Любое эффектное демо упирается в один из **{{blockerCount}} структурных блокеров**: **{{sev5Count}} критических (5/5)**, **{{sev4Count}} высоких (4/5)** и **{{sev3Count}} умеренных (3/5)**. В кибербезопасности каталог активно эксплуатируемых уязвимостей CISA KEV вырос на **+{{cisaKevYoyPct}}% год к году ({{cisaKev2026}})** с медианным сроком закрытия **{{kevMedianDays}} дня** против **{{dbirMedianDays}} дней** реальной реакции компаний. Незащищённые агенты поддаются на prompt-injection в **{{agentDojoUndefendedPct}}%** тестов (EchoLeak, `CVSS {{echoLeakCvss}}`), **{{hfPicklePct}}%** популярных моделей Hugging Face хранят риски формата pickle, а мошенничество с отметкой ИИ достигло **${{fbiIc3AiUsdM}}M** в отчётах FBI IC3. [src:src-cyber-cisa-kev-catalog-2026|src-cisa-kev] [src:src-agentic-nvd-cve-2025-32711|src-echoleak]",
+            "Куда всё это ведёт в 2027–2040 годах? Мы задали **пять взаимоисключающих режимов (A–E)** с критериями опровержения: **A — Быстрый взлёт ({{regimeA30}}% / {{regimeA40}}%)**, если ИИ сам автоматизирует исследования; **B — Неровный инструмент ({{regimeB30}}% / {{regimeB40}}%)** — наш главный базовый сценарий 2030 года (сильный в коде и математике, слабый в открытых суждениях); **C — Несколько волн ({{regimeC30}}% / {{regimeC40}}%)** при появлении архитектур после Transformer; **D — Физические и правовые пределы ({{regimeD30}}% / {{regimeD40}}%)**, когда сети, чипы и законы тормозят внедрение; и **E — Сброс пузыря ({{regimeE30}}% / {{regimeE40}}%)** — финансовая перезагрузка с паузой в капзатратах, пока полезный софт продолжает расти снизу. [src:src-anthropic-rsp-v3-announcement-2026|src-rsp-v3]"
+          ]
+        },
+        { "kind": "chart", "chartId": "regimes", "hydration": "visible" },
+        {
+          "kind": "data_table",
+          "tableId": "blockers",
+          "title": "Главные критические блокеры (срез 5/5 и 4/5 из {{blockerCount}})",
+          "titleAccent": "muted",
+          "headers": ["Крит.", "Кольцо", "Ограничение", "Ключевой индикатор"]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Защита тоже усиливается с помощью ИИ",
+              "detail": "Финалисты DARPA AIxCC закрыли 68% уязвимостей по ~$152 за задачу и открыли 4 из 7 систем; Google CodeMender отправил 72 исправления в open source."
+            },
+            {
+              "headline": "Неожиданные прорывы сдвигают вероятности",
+              "detail": "Оценки 2030/2040 — это открытые предрегистрированные априорные вероятности E5 для честной проверки по Brier score, а не жёсткие предсказания."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 07 · Блокеры и защита", "href": "/lens/07-trajectories?section=blockers", "description": "Все 13 блокеров, 39 проверок заявлений и 181 аудит безопасности." },
+            { "label": "Линза 14 · Синтез колец", "href": "/lens/14-synthesis?section=loops", "description": "10 петель обратной связи и 119 выводов E1–E5." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-07-software-history",
+      "num": "07",
+      "title": "75 лет истории софта и встряска рынка SaaS в эпоху ИИ",
+      "kicker": "Дешёвый код не раздаёт всем золотую жилу — история показывает, что падение стоимости создания заливает рынок предложением и переносит ценность в дистрибуцию, доверие и цену ухода.",
+      "isFlagship": false,
+      "lenses": ["Линза 12 · История ПО", "Линза 13 · Пост-ИИ SaaS"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Чтобы понять, что ждёт софт при почти бесплатном коде, мы изучили **78 лет истории**: **{{cohortCount}} живых и погибших продуктов** (без ошибки выжившего), **{{revocationEventCount}} событий отзыва прав и законов** и **{{saasIssuerCount}} публичных SaaS-компаний** ({{saasMarketRows}} записей). Повторяются шесть законов: [src:src-p1001-wd-q7397-software|src-wd-sw]"
+          ]
+        },
+        {
+          "kind": "ordered_list",
+          "items": [
+            "**Сопутствующие активы решают (L1):** бренд, процессы, данные и каналы продаж переживают смену платформ лучше самого кода.",
+            "**Дешёвое создание заливает рынок (L2):** релизы в Steam выросли в **{{steamSurgeX}}×**, а медианная выручка — всего **${{steamMedianRevUsd}}**; у 80% расширений Chrome меньше 100 пользователей.",
+            "**Лок-ин держит цену, но не вечен (L3):** Adobe, Autodesk и VMware выиграли от подписок, но клиенты бунтуют при перегибах (Unity).",
+            "**Владение уходит в одну сторону (L4):** доля облачно-отзываемого ПО выросла с **8,3% до 85,7%**; **{{offlineErosionPct}}%** оффлайн-стартёров ушли в облако, назад вернулись **{{cloudToOfflineReversals}}/{{cloudStartCount}}**.",
+            "**Скорость кода бьётся о проверку (L5):** генерация подешевела в 100–866×, но баги, безопасность и тесты по-прежнему тормозят продакшен.",
+            "**ИИ продолжает экономику ПО (L6):** он ускоряет классические лаги технологий общего назначения, а не отменяет 75 лет закономерностей."
+          ]
+        },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Это уже видно в отчётности публичного SaaS: у классической модели **за место (per-seat)** мультипликатор EV/NTM упал с **{{perSeatPreEvNtm}}× до {{perSeatAiEvNtm}}×** (условный дисконт **{{perSeatDiscountPct}}%**), удержание выручки NDR снизилось с **{{perSeatPreNdr}}% до {{perSeatAiNdr}}%** (против **{{hybridAiNdr}}%** у гибридных моделей), а окупаемость привлечения CAC выросла с **{{perSeatPreCacMo1}} до {{perSeatAiCacMo1}} мес.** Внизу рынка тонкие ИИ-обёртки (`<$50/мес.`) удерживают лишь около **{{thinWrapperGrrSub50Pct}}% валовой выручки**. [src:src-p1101-sec-cf-adobe|src-adobe] [src:src-p1101-sec-cf-salesforce|src-crm]"
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "Односторонний облачный храповик",
+              "value": "{{offlineErosionPct}}% → 0",
+              "caption": "{{offlineErodedCount}}/{{offlineStartCount}} оффлайн-продуктов ушли в облако · возвратов {{cloudToOfflineReversals}}/{{cloudStartCount}}",
+              "tag": "Линза 12 · {{cohortCount}} продуктов",
+              "accent": "warning"
+            },
+            {
+              "label": "Потоп релизов в Steam",
+              "value": "{{steamSurgeX}}× / ${{steamMedianRevUsd}}",
+              "caption": "Всплеск запусков эпохи ИИ при жестокой медианной выручке",
+              "tag": "Линза 12 · Закон L2",
+              "accent": "error"
+            },
+            {
+              "label": "Переоценка per-seat SaaS",
+              "value": "{{perSeatDiscountPct}}%",
+              "caption": "EV/NTM {{perSeatPreEvNtm}}× → {{perSeatAiEvNtm}}× · NDR {{perSeatAiNdr}}% vs гибрид {{hybridAiNdr}}%",
+              "tag": "Линза 13 · {{saasIssuerCount}} компаний",
+              "accent": "primary"
+            },
+            {
+              "label": "Рост окупаемости CAC",
+              "value": "{{perSeatPreCacMo0}} → {{perSeatAiCacMo0}} мес.",
+              "caption": "Тонкие обёртки <$50/мес. держат ~{{thinWrapperGrrSub50Pct}}% GRR",
+              "tag": "Линза 13 · Насыщение",
+              "accent": "secondary"
+            }
+          ]
+        },
+        {
+          "kind": "myth_reality",
+          "items": [
+            {
+              "myth": "«SaaS полностью умер — каждая компания сама напишет себе ERP и CRM».",
+              "reality": "Компании легко отказываются от тонких чат-обёрток, но регулируемые системы учёта (ERP, CRM, ITSM) держат сильную гравитацию комплаенса и аудита. Рынок расслаивается, а не обнуляется.",
+              "proofLabel": "Линза 13 · Панель",
+              "proofHref": "/lens/13-saas-apocalypse?section=panel"
+            }
+          ]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Молодые ИИ-когорты обрезаны справа",
+              "detail": "Продукты 2022–2026 годов просто ещё не успели прожить столько же, сколько десктопный софт 1990-х — ранняя выживаемость кажется выше реальной."
+            },
+            {
+              "headline": "У облака есть честные плюсы",
+              "detail": "Не каждый переход в облако продиктован жадностью: быстрые патчи безопасности, совместная работа и дорогие GPU-серверы объективно требуют хостинга."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 12 · История ПО", "href": "/lens/12-software-history?section=survival", "description": "Кривые выживаемости за 75 лет и отзывы прав." },
+            { "label": "Линза 13 · Встряска SaaS", "href": "/lens/13-saas-apocalypse?section=panel", "description": "40 публичных компаний, скрытие NDR и насыщение." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-08-builder-playbook",
+      "num": "08",
+      "title": "Что строить сегодня, чтобы выйти на пик через 4–5 лет (2026 → 2030/2031)",
+      "kicker": "Когда код почти бесплатен, он перестаёт быть защитой. Побеждают те, кто строится под медленный 4–5-летний лаг экосистемы — с некодовыми рвами, устойчивой ценой и запасом прочности на случай паузы CapEx.",
+      "isFlagship": true,
+      "lenses": ["Линза 12", "Линза 13 · Архетипы", "Линза 14 · Тайминг"],
+      "blocks": [
+        { "kind": "subheading", "text": "1. Почему «очевидные» ИИ-приложения сгорают за 18 месяцев" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Если продукт можно скопировать за выходные на том же API и продавать только через SEO-блог, он уже зажат в тиски: базовые лаборатории встраивают такие функции прямо в свой продукт, поиск с ИИ-ответами срезает органический CTR (**−34,5%…−58,0%**), а ценовая война добивает маржу. В прошлых волнах (облако 2006–2012, мобайл 2008–2014, dev-AI 2016–2022) лидеры **4–6 лет** копили *некодовые* активы — лицензии, доверенные каналы, исторические данные, платёжные контуры и живые сообщества — пока вычисления дешевели под ними. [src:src-p706-oa-brynjolfsson-rock-syverson-2021-jcurve|src-jcurve]",
+            "Добавьте сюда **риск пузыря из Главы 3**: при вероятности **{{regimeE30}}%** на паузу в режиме E и **46%** на сокращение CapEx ≥15% к 2028 году разумные основатели не сжигают венчурный кэш на убыточные токены. Экономика продукта должна держаться на ногах, даже если субсидии на инференс или приток VC-денег остановятся на 24 месяца."
+          ]
+        },
+        { "kind": "subheading", "text": "2. Главный компромисс: прочность рва против владения пользователя" },
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Наша матрица оценивает **{{archetypeCount}} архетипов продукта** на базе **{{analogTotalCount}} исторических аналогов** ({{analogSurvivorCount}} выжило/куплено; {{offlinePerpetualCount}} с оффлайн-владением). Мы намеренно не склеиваем четыре оси в один искусственный балл (`pooledArchetypeScore: null`): **ни один бизнес не побеждает везде**. Максимальные рвы (*Платёжные контуры*, *Регуляторная верификация*, *Системы учёта*) жертвуют суверенитетом пользователя, а максимальное владение (*Local-First*, *Open-Core*) ослабляет лок-ин. Везде проваливается только один — **Тонкая ИИ-обёртка и шаблонный CRUD** на отметке `[1, 1, 1, 1]`."
+          ]
+        },
+        { "kind": "chart", "chartId": "archetypes", "hydration": "visible" },
+        {
+          "kind": "checklist_grid",
+          "columns": [
+            {
+              "badge": "Строить в (2026 → 2031)",
+              "tone": "success",
+              "items": [
+                "**Верификация и ответственность:** аудит, юридические гарантии, FDA/SOC2/FedRAMP там, где вы реально несёте риск.",
+                "**Платёжные контуры и историческое состояние:** транзакции и системы учёта, копящие сложный контекст годами.",
+                "**Прямая и встроенная дистрибуция:** SDK, партнёры, железо или живые сообщества вместо аренды SEO.",
+                "**Оплата за результат / гибрид:** привязка цены к сделкам и проверенному результату вместо уязвимых кресел (seats).",
+                "**Local-First и владение:** открытые форматы, портативность и оффлайн-доверие на фоне усталости от подписок.",
+                "**Устойчивая маржа:** маршрутизация между моделями и BYOK/open-weight, чтобы смена цен API не сжигала прибыль."
+              ]
+            },
+            {
+              "badge": "Избегать (ловушки)",
+              "tone": "error",
+              "items": [
+                "**Тонкие обёртки (<$50/мес.):** нет данных и цены переключения, ~23% GRR, поглощение следующим обновлением модели.",
+                "**Ставка только на SEO:** ИИ-ответы в выдаче съедают органику раньше, чем когорта окупает привлечение.",
+                "**Чистый per-seat на автоматизируемой работе:** если ваш ИИ заменяет 5 сотрудников из 10, вы сами режете свою выручку.",
+                "**Завязка на одного вендора + безлимит токенов:** плоский тариф на чужом API убивает маржу при всплеске нагрузки.",
+                "**Ранние овербеты на гуманоидов:** ставка на 20k/нед. в 2027 году игнорирует физический лаг.",
+                "**Слепые к безопасности агенты:** игнор prompt-injection (57,7%) и ZDR закрывает двери корпоративных клиентов."
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "data_table",
+          "tableId": "archetypes",
+          "title": "Все 9 пост-ИИ архетипов — раздельные оценки 1–5 и главный риск",
+          "titleAccent": "muted",
+          "headers": ["Архетип", "Код", "Ров", "Владен.", "CAC", "Горизонт", "Главный риск"],
+          "controlBadge": "Контроль"
+        },
+        {
+          "kind": "data_table",
+          "tableId": "unlocks",
+          "title": "Вехи опровержения на 2027–2035 годы — сверяйте стратегию с реальностью",
+          "titleAccent": "primary",
+          "headers": ["Событие / разблокировка экосистемы", "Срок", "Оценка", "Интервал"]
+        },
+        {
+          "kind": "counter_evidence",
+          "items": [
+            {
+              "headline": "Дешёвые эксперименты сильнее жёстких ставок на 5 лет",
+              "detail": "Когда цена прототипа близка к нулю, серия модульных ставок (реальные опционы) позволяет быстрее адаптироваться, чем одна крупная необратимая ставка."
+            },
+            {
+              "headline": "Прорыв после Transformer может ускорить сроки",
+              "detail": "Если новая архитектура решит надёжность и безопасность агентов раньше ожиданий, окна 2030–2031 годов откроются на годы раньше."
+            },
+            {
+              "headline": "Не финансовая и не инвестиционная рекомендация",
+              "detail": "Глава обобщает историческую выживаемость ПО, отчётность SaaS и предрегистрированные прогнозы как академический стратегический синтез."
+            }
+          ]
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 13 · Скорер архетипов", "href": "/lens/13-saas-apocalypse?section=archetypes", "description": "Интерактивные веса и устойчивость рангов SMAA." },
+            { "label": "Линза 12 · Исторические аналоги", "href": "/lens/12-software-history?section=ownership", "description": "Храповик владения, законы и судьба аналогов." },
+            { "label": "Линза 14 · Связи режимов", "href": "/lens/14-synthesis?section=findings", "description": "Поиск по всем 119 выводам E1–E5." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-09-verification",
+      "num": "09",
+      "title": "Как проверялось это исследование (доверие и метод)",
+      "kicker": "Ни одному предложению здесь не нужно верить на слово. Каждая цифра тянется к хэшированным сырым выгрузкам, строгим проверкам и анонимной телеметрии.",
+      "isFlagship": false,
+      "lenses": ["Линза 15 · Методология", "Линза 04 · Архив источников"],
+      "blocks": [
+        {
+          "kind": "prose",
+          "paragraphs": [
+            "Большинство эссе об ИИ смешивают скриншоты, слухи и удачные демо. Эта обсерватория работает по воспроизводимому конвейеру **FAIR**: сырые данные от **{{providerCount}} провайдеров** ({{rawFilesTotal}} файлов, **{{rawBytesGb}} ГБ**, {{adaptersZeroAuth}}/{{adaptersTotal}} открытых адаптеров без ключей) проходят отбор PRISMA (**{{prismaSweeps}} проходов**, **{{recordsScreened}}** проверено → **{{recordsIncluded}}** включено), приводятся к строгим Zod-схемам и связываются с **{{shaVerifiedCount}}/{{totalSources}}** SHA-256 проверенными источниками на **{{uniqueDomains}}** доменах.",
+            "Каждый этап прошёл жёсткое ревью: **{{cellsAudited}}** ячеек инвентаря с **{{unfilledGaps}} пустыми дырами**, **{{redteamRounds}} раундов red-team** с исправлением **{{defectsFixed}}/{{defectsFound}}** дефектов (100%) и **{{ciTestsPassing}} CI-тестов** ({{ciAssertionsPassing}} проверок). В публикацию не попадают сырые промпты, защищённые книги, эксплойты, личные адреса или локальные пути (снимок `{{freezeTag}}`, {{activeHours180s}} активных часов, {{cacheHitPct}}% кэш-попаданий)."
+          ]
+        },
+        {
+          "kind": "kpi",
+          "items": [
+            {
+              "label": "SHA-проверенные источники",
+              "value": "{{shaVerifiedCount}} / {{totalSources}}",
+              "caption": "{{uniqueDomains}} доменов · {{waybackCount}} копий Wayback",
+              "tag": "Линзы 04 и 15",
+              "accent": "accent"
+            },
+            {
+              "label": "Аудиты без пропусков",
+              "value": "{{unfilledGaps}} дыр",
+              "caption": "{{cellsAudited}} ячеек проверено в 10 проходах",
+              "tag": "Линза 15 · QA",
+              "accent": "primary"
+            },
+            {
+              "label": "Исправлено дефектов",
+              "value": "{{defectsFixed}} / {{defectsFound}}",
+              "caption": "{{redteamRounds}} раундов red-team · {{ciTestsPassing}} тестов CI",
+              "tag": "Линза 15 · Закалка",
+              "accent": "secondary"
+            },
+            {
+              "label": "Объём досье",
+              "value": "{{dossierWordsK}} тыс. слов",
+              "caption": "{{decisionsLogged}} зафиксированных решений · {{userOverrides}} переопределений",
+              "tag": "Линза 15 · Управление",
+              "accent": "warning"
+            }
+          ]
+        },
+        {
+          "kind": "callout",
+          "tone": "info",
+          "text": "**Хотите проверить любую цифру сами?** Нажмите [kbd:⌘K] (или кнопку *Поиск* в шапке), чтобы найти нужную линзу, вывод или источник — либо откройте [link:Линзу 04 · Архив источников|/lens/04-timeline?tab=sources] с фильтром по всем {{totalSources}} ссылкам, доменам и SHA-хэшам."
+        },
+        {
+          "kind": "explore",
+          "links": [
+            { "label": "Линза 15 · Телеметрия", "href": "/lens/15-methodology?section=qa", "description": "7 столпов операций: сбор, PRISMA, решения, QA и квоты." },
+            { "label": "Линза 04 · Архив источников", "href": "/lens/04-timeline?tab=sources", "description": "Поиск по всем 4 177 первоисточникам и Wayback." },
+            { "label": "Обзор (Overview)", "href": "/", "description": "Вернуться на главную панель 15 линз." }
+          ]
+        }
+      ]
+    }
+  ]
+}

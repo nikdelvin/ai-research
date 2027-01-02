@@ -5,6 +5,9 @@ import HudSidebar from '@components/HudSidebar.astro'
 import HudTopbar from '@components/HudTopbar.astro'
 import type { OverviewPayload, SearchIndexPayload } from '@data/builders/overview'
 import overviewJson from '@data/generated/overview.json'
+import { getAllLocaleTooltipTemplates, getChromeMessages } from '@i18n/load'
+import { getLocaleDefinition, type LocaleCode, SUPPORTED_LOCALES } from '@i18n/locales'
+import { getHreflangAlternates, getLocaleSwitchItems, interpolate, isRouteLocalized, localizeHref, stripBasePath } from '@i18n/runtime'
 import { withBase } from '@lib/base-path'
 import '@styles/hud.css'
 import { ClientRouter } from 'astro:transitions'
@@ -18,13 +21,61 @@ interface Props {
   lensCount: number
   datasetVersion?: string
   searchIndex: SearchIndexPayload
-  lang?: 'en' | 'ru'
+  lang?: LocaleCode
+  showReadingProgress?: boolean
 }
 
-const { title, description, ringLabel, activeTitle, totalRows, lensCount, datasetVersion, searchIndex, lang = 'en' } =
-  Astro.props
+const {
+  title,
+  description,
+  ringLabel,
+  activeTitle,
+  totalRows,
+  lensCount,
+  datasetVersion,
+  searchIndex,
+  lang = 'en',
+  showReadingProgress = false
+} = Astro.props
+
+const routePath = stripBasePath(Astro.url.pathname)
+const activeLocale = getLocaleDefinition(lang)
+const chrome = getChromeMessages(lang)
+const tooltipTemplates = getAllLocaleTooltipTemplates()
+const localeItems = getLocaleSwitchItems(routePath, tooltipTemplates)
+const hreflangAlternates = getHreflangAlternates(routePath)
 const resolvedDatasetVersion = datasetVersion ?? (overviewJson as unknown as OverviewPayload).datasetVersion
 const totalRowsLabel = totalRows.toLocaleString('en-US')
+const topbarStatsLabel = interpolate(chrome.topbar.statsSummary, { totalRows: totalRowsLabel })
+
+const serializedLocaleTargets = JSON.stringify(
+  localeItems.map((item) => ({
+    code: item.code,
+    label: item.label,
+    href: withBase(item.href),
+    isFallback: item.isFallback,
+    tooltip: item.tooltip
+  }))
+)
+
+const serializedGuideHrefs = JSON.stringify(
+  Object.fromEntries(
+    SUPPORTED_LOCALES.map((loc) => [loc.code, withBase(isRouteLocalized('/guide', loc.code) ? localizeHref('/guide', loc.code) : '/guide')])
+  )
+)
+
+const serializedNavLabels = JSON.stringify({
+  navOverview: chrome.topbar.navOverview,
+  navGuide: chrome.topbar.navGuide,
+  navLenses: chrome.topbar.navLenses,
+  navPapers: chrome.topbar.navPapers,
+  railLensesTab: chrome.topbar.railLensesTab,
+  railPapersTab: chrome.topbar.railPapersTab,
+  railPapersHint: chrome.topbar.railPapersHint,
+  railExportsLabel: chrome.topbar.railExportsLabel
+})
+
+const serializedBaseRoot = withBase('/').replace(/\/+$/, '') || '/'
 const faviconHref = withBase('/favicon.svg')
 const outfitLatinHref = withBase('/fonts/outfit/latin.woff2')
 const outfitLatinExtHref = withBase('/fonts/outfit/latin-ext.woff2')
@@ -32,22 +83,21 @@ const outfitLatinExtRange =
   'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF'
 const outfitLatinRange =
   'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'
-const outfitFontCss = [200, 400, 600, 800]
-  .flatMap((weight) => [
-    `@font-face{font-family:"Outfit";font-style:normal;font-weight:${weight};font-display:swap;src:url("${outfitLatinExtHref}") format("woff2");unicode-range:${outfitLatinExtRange};}`,
-    `@font-face{font-family:"Outfit";font-style:normal;font-weight:${weight};font-display:swap;src:url("${outfitLatinHref}") format("woff2");unicode-range:${outfitLatinRange};}`
-  ])
-  .join('\n')
+const outfitFontCss = [
+  `@font-face{font-family:"Outfit";font-style:normal;font-weight:100 900;font-display:swap;src:url("${outfitLatinExtHref}") format("woff2");unicode-range:${outfitLatinExtRange};}`,
+  `@font-face{font-family:"Outfit";font-style:normal;font-weight:100 900;font-display:swap;src:url("${outfitLatinHref}") format("woff2");unicode-range:${outfitLatinRange};}`
+].join('\n')
 ---
 
 <!doctype html>
-<html lang={lang} data-theme="obsidian-hud">
+<html lang={activeLocale.code} dir={activeLocale.dir} data-theme="obsidian-hud">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {hreflangAlternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={withBase(alt.href)} />)}
     <link rel="preload" href={outfitLatinHref} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={outfitLatinExtHref} as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={outfitFontCss}></style>
@@ -56,16 +106,38 @@ const outfitFontCss = [200, 400, 600, 800]
   <body class="min-h-screen bg-base-100 text-base-content antialiased">
     <HudBackdrop />
 
-    <div class="drawer lg:drawer-open">
-      <input id="hud-nav-drawer" type="checkbox" class="drawer-toggle" />
+    <div id="hud-shell-drawer" class="drawer lg:drawer-open">
+      <input
+        id="hud-nav-drawer"
+        type="checkbox"
+        class="drawer-toggle"
+        aria-label={chrome.topbar.drawerToggleAria}
+      />
 
       <div class="drawer-content flex min-h-screen min-w-0 flex-col">
-        <HudTopbar totalRowsLabel={totalRowsLabel} activeRingLabel={ringLabel} activeTitle={activeTitle} />
+        <HudTopbar
+          totalRowsLabel={totalRowsLabel}
+          activeRingLabel={ringLabel}
+          activeTitle={activeTitle}
+          activeLocale={activeLocale}
+          localeItems={localeItems}
+          topbarMessages={chrome.topbar}
+        />
 
         <main
           class="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-5 lg:px-6"
           data-hud-ring={ringLabel}
           data-hud-title={activeTitle}
+          data-hud-lang={activeLocale.code}
+          data-hud-dir={activeLocale.dir}
+          data-hud-lang-label={activeLocale.label}
+          data-hud-stats={topbarStatsLabel}
+          data-hud-jump={chrome.topbar.jumpLabel}
+          data-hud-base-root={serializedBaseRoot}
+          data-hud-nav-labels={serializedNavLabels}
+          data-locale-targets={serializedLocaleTargets}
+          data-guide-hrefs={serializedGuideHrefs}
+          data-reading-progress={showReadingProgress ? '1' : undefined}
         >
           <slot />
         </main>
@@ -73,7 +145,12 @@ const outfitFontCss = [200, 400, 600, 800]
 
       <div class="drawer-side z-40">
         <label for="hud-nav-drawer" aria-label="Close navigation sidebar" class="drawer-overlay"></label>
-        <HudSidebar totalRowsLabel={totalRowsLabel} lensCount={lensCount} datasetVersion={resolvedDatasetVersion} />
+        <HudSidebar
+          totalRowsLabel={totalRowsLabel}
+          lensCount={lensCount}
+          datasetVersion={resolvedDatasetVersion}
+          topbarMessages={chrome.topbar}
+        />
       </div>
     </div>
 
@@ -82,27 +159,201 @@ const outfitFontCss = [200, 400, 600, 800]
     </div>
 
     <script is:inline>
+      function setRailTab(mode) {
+        const tabs = document.querySelectorAll('[data-rail-tab]')
+        const panels = document.querySelectorAll('[data-rail-panel]')
+        for (const tab of tabs) {
+          const active = tab.getAttribute('data-rail-tab') === mode
+          tab.classList.toggle('tab-active', active)
+          tab.setAttribute('aria-selected', active ? 'true' : 'false')
+        }
+        for (const panel of panels) {
+          const show = panel.getAttribute('data-rail-panel') === mode
+          panel.classList.toggle('hidden', !show)
+          panel.classList.toggle('flex', show)
+        }
+      }
+
+      function applyRailCollapsed(collapsed) {
+        const shell = document.getElementById('hud-shell-drawer')
+        const toggleBtn = document.querySelector('[data-toggle-rail]')
+        const drawerInput = document.getElementById('hud-nav-drawer')
+        if (shell) {
+          shell.classList.toggle('lg:drawer-open', !collapsed)
+        }
+        if (collapsed && drawerInput instanceof HTMLInputElement && window.innerWidth >= 1024) {
+          drawerInput.checked = false
+        }
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true')
+        }
+      }
+
       function syncHudChrome() {
         const path = window.location.pathname.replace(/\/+$/, '') || '/'
+        const mainEl = document.querySelector('main[data-hud-ring]')
+        const activeLang = (mainEl && mainEl.getAttribute('data-hud-lang')) || 'en'
+        const activeDir = (mainEl && mainEl.getAttribute('data-hud-dir')) || 'ltr'
+        const baseRoot = (mainEl && mainEl.getAttribute('data-hud-base-root')) || '/'
+        document.documentElement.lang = activeLang
+        document.documentElement.dir = activeDir
+
+        const storedCollapsed = window.localStorage.getItem('hud-rail-collapsed') === '1'
+        applyRailCollapsed(storedCollapsed)
+
+        let guideHrefs = {}
+        try {
+          guideHrefs = JSON.parse((mainEl && mainEl.getAttribute('data-guide-hrefs')) || '{}')
+        } catch {
+          guideHrefs = {}
+        }
+        const guidePaths = Object.values(guideHrefs).map((h) => String(h).replace(/\/+$/, '') || '/')
+        const isGuideActive = guidePaths.includes(path)
+        const activeGuideHref = guideHrefs[activeLang] || guideHrefs.en || '/guide'
+        const isOverviewActive = path === baseRoot
+        const isPapersActive = /\/papers(?:\/|$)/.test(path)
+        const isLensesActive = /\/lens(?:\/|$)/.test(path)
+
         const links = document.querySelectorAll('[data-nav-href]')
         for (const el of links) {
+          const isGuideNav = el.hasAttribute('data-guide-nav')
           const target = (el.getAttribute('data-nav-href') || '/').replace(/\/+$/, '') || '/'
-          const active = target === path
+          const active = isGuideNav ? isGuideActive : target === path
           el.classList.toggle('menu-active', active)
+          el.classList.toggle('bg-base-300', active)
+          el.classList.toggle('border-primary/45', active)
+          el.classList.toggle('text-base-content', active)
           el.classList.toggle('floating-underline', active)
           if (active) {
             el.setAttribute('aria-current', 'page')
           } else {
             el.removeAttribute('aria-current')
           }
+          if (isGuideNav && el instanceof HTMLAnchorElement) {
+            el.setAttribute('href', activeGuideHref)
+          }
         }
 
-        const mainEl = document.querySelector('main[data-hud-ring]')
+        const sectionNavs = document.querySelectorAll('[data-section-nav]')
+        for (const el of sectionNavs) {
+          const sec = el.getAttribute('data-section-nav')
+          const active =
+            (sec === 'overview' && isOverviewActive) ||
+            (sec === 'guide' && isGuideActive) ||
+            (sec === 'lenses' && isLensesActive) ||
+            (sec === 'papers' && isPapersActive)
+          el.classList.toggle('text-primary', active)
+          el.classList.toggle('bg-base-300/70', active)
+          el.classList.toggle('floating-underline', active)
+          el.classList.toggle('text-base-content/70', !active)
+          if (active && el instanceof HTMLAnchorElement) {
+            el.setAttribute('aria-current', 'page')
+          } else {
+            el.removeAttribute('aria-current')
+          }
+        }
+
+        const topGuideLinks = document.querySelectorAll('#hud-primary-nav [data-guide-nav]')
+        for (const el of topGuideLinks) {
+          if (el instanceof HTMLAnchorElement) {
+            el.setAttribute('href', activeGuideHref)
+          }
+        }
+
+        if (isPapersActive) {
+          setRailTab('papers')
+        } else if (isLensesActive) {
+          setRailTab('lenses')
+        }
+
         const ringEl = document.getElementById('hud-active-ring')
         const titleEl = document.getElementById('hud-active-title')
+        const statsEl = document.getElementById('hud-topbar-stats')
+        const jumpEl = document.getElementById('hud-topbar-jump')
         if (mainEl && ringEl && titleEl) {
           ringEl.textContent = mainEl.getAttribute('data-hud-ring') || 'Ring 00'
           titleEl.textContent = mainEl.getAttribute('data-hud-title') || 'Overview'
+          if (statsEl && mainEl.getAttribute('data-hud-stats')) {
+            statsEl.textContent = mainEl.getAttribute('data-hud-stats')
+          }
+          if (jumpEl && mainEl.getAttribute('data-hud-jump')) {
+            jumpEl.textContent = mainEl.getAttribute('data-hud-jump')
+          }
+        }
+
+        let navLabels = null
+        try {
+          navLabels = JSON.parse((mainEl && mainEl.getAttribute('data-hud-nav-labels')) || 'null')
+        } catch {
+          navLabels = null
+        }
+        if (navLabels) {
+          const textMap = {
+            'hud-nav-overview': navLabels.navOverview,
+            'hud-nav-guide': navLabels.navGuide,
+            'hud-nav-lenses': navLabels.navLenses,
+            'hud-nav-papers': navLabels.navPapers,
+            'hud-rail-overview': navLabels.navOverview,
+            'hud-rail-guide': navLabels.navGuide,
+            'hud-rail-lenses-tab': navLabels.railLensesTab,
+            'hud-rail-papers-tab': navLabels.railPapersTab,
+            'hud-rail-papers-hint': navLabels.railPapersHint,
+            'hud-rail-exports-label': navLabels.railExportsLabel
+          }
+          for (const [id, text] of Object.entries(textMap)) {
+            const node = document.getElementById(id)
+            if (node && typeof text === 'string') node.textContent = text
+          }
+        }
+
+        const progressTrack = document.getElementById('hud-reading-progress-track')
+        const progressBar = document.getElementById('hud-reading-progress')
+        const hasProgress = Boolean(mainEl && mainEl.hasAttribute('data-reading-progress'))
+        if (progressTrack) {
+          progressTrack.classList.toggle('opacity-100', hasProgress)
+          progressTrack.classList.toggle('opacity-0', !hasProgress)
+        }
+        if (!hasProgress && progressBar) {
+          progressBar.style.width = '0%'
+        }
+
+        let localeTargets = []
+        try {
+          localeTargets = JSON.parse((mainEl && mainEl.getAttribute('data-locale-targets')) || '[]')
+        } catch {
+          localeTargets = []
+        }
+        const targetByCode = new Map(localeTargets.map((item) => [item.code, item]))
+        const currentLangLabel = document.getElementById('hud-lang-current')
+        if (currentLangLabel && mainEl) {
+          currentLangLabel.textContent = mainEl.getAttribute('data-hud-lang-label') || activeLang.toUpperCase()
+        }
+        const switchLinks = document.querySelectorAll('[data-lang-switch]')
+        for (const sw of switchLinks) {
+          if (!(sw instanceof HTMLAnchorElement)) continue
+          const code = sw.getAttribute('data-lang-switch') || ''
+          const meta = targetByCode.get(code)
+          if (meta) {
+            const hash = !meta.isFallback ? window.location.hash || '' : ''
+            sw.setAttribute('href', `${meta.href}${hash}`)
+            sw.setAttribute('title', meta.tooltip)
+          }
+          const isActive = code === activeLang
+          sw.classList.toggle('bg-primary', isActive)
+          sw.classList.toggle('font-semibold', isActive)
+          sw.classList.toggle('text-primary-content', isActive)
+          sw.classList.toggle('text-base-content/65', !isActive)
+          sw.classList.toggle('hover:text-base-content', !isActive)
+          if (isActive) {
+            sw.setAttribute('aria-current', 'page')
+          } else {
+            sw.removeAttribute('aria-current')
+          }
+        }
+
+        const langMenu = document.getElementById('hud-lang-menu')
+        if (langMenu instanceof HTMLDetailsElement) {
+          langMenu.open = false
         }
 
         const drawer = document.getElementById('hud-nav-drawer')
@@ -111,7 +362,47 @@ const outfitFontCss = [200, 400, 600, 800]
         }
       }
 
-      document.addEventListener('astro:page-load', syncHudChrome)
+      if (!window.__hudChromeBound) {
+        window.__hudChromeBound = true
+        document.addEventListener('astro:page-load', syncHudChrome)
+        window.addEventListener('hashchange', syncHudChrome)
+        document.addEventListener('click', (event) => {
+          const target = event.target instanceof Element ? event.target : null
+          if (!target) return
+
+          const railTabBtn = target.closest('[data-rail-tab]')
+          if (railTabBtn) {
+            const mode = railTabBtn.getAttribute('data-rail-tab')
+            if (mode === 'lenses' || mode === 'papers') {
+              setRailTab(mode)
+            }
+            return
+          }
+
+          const toggleBtn = target.closest('[data-toggle-rail]')
+          if (toggleBtn) {
+            const currentlyCollapsed = window.localStorage.getItem('hud-rail-collapsed') === '1'
+            const nextCollapsed = !currentlyCollapsed
+            window.localStorage.setItem('hud-rail-collapsed', nextCollapsed ? '1' : '0')
+            applyRailCollapsed(nextCollapsed)
+            requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))
+            return
+          }
+
+          const openPapersBtn = target.closest('[data-open-papers-rail]')
+          if (openPapersBtn) {
+            setRailTab('papers')
+            if (window.innerWidth >= 1024) {
+              window.localStorage.setItem('hud-rail-collapsed', '0')
+              applyRailCollapsed(false)
+              requestAnimationFrame(() => window.dispatchEvent(new Event('resize')))
+            } else {
+              const drawer = document.getElementById('hud-nav-drawer')
+              if (drawer instanceof HTMLInputElement) drawer.checked = true
+            }
+          }
+        })
+      }
       syncHudChrome()
     </script>
   </body>

@@ -115,8 +115,8 @@ export const DualFrontSimulatorDeck = ({ data }: DualFrontSimulatorDeckProps) =>
     const pick = (e: string, y: 2035 | 2040) => sim.find((r) => r.economy === e && r.year === y)
     return {
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-      legend: { top: 2, textStyle: { fontSize: 10 } },
-      grid: { left: 48, right: 20, top: 34, bottom: 32 },
+      legend: { top: 2, type: 'scroll', textStyle: { fontSize: 10 } },
+      grid: { left: 48, right: 20, top: 52, bottom: 32 },
       xAxis: { type: 'category', data: econs },
       yAxis: { type: 'value', name: 'U-3 (%)' },
       series: [
